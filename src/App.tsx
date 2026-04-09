@@ -14,6 +14,8 @@ import Insights from "./pages/Insights.tsx";
 import Contact from "./pages/Contact.tsx";
 import Track from "./pages/Track.tsx";
 import NotFound from "./pages/NotFound.tsx";
+import ScrollToTop from "./components/layout/ScrollToTop.tsx";
+import CursorTracker from "./components/layout/CursorTracker.tsx";
 
 const queryClient = new QueryClient();
 
@@ -22,7 +24,10 @@ const App = () => (
     <TooltipProvider>
       <Toaster />
       <Sonner />
+      <CursorTracker />
       <BrowserRouter>
+        <ScrollToTop />
+        
         <Routes>
           <Route path="/" element={<Index />} />
           <Route path="/platform" element={<Platform />} />
