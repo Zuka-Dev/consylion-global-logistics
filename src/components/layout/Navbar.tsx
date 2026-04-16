@@ -24,10 +24,7 @@ const Navbar = () => {
       <div className="bg-navy text-white/90 text-[10px] py-2 hidden lg:block border-b border-white/5">
         <div className="container-wide flex justify-between items-center">
           <div className="flex gap-6 font-body font-bold capitalise tracking-widest">
-            <span className="flex items-center gap-2">Canada-Wide</span>
-            <span className="text-gold">•</span>
-            <span>Nigeria Origin</span>
-            <span className="text-gold">•</span>
+
             <span>Air</span>
             <span className="text-gold">•</span>
             <span>Ocean</span>
