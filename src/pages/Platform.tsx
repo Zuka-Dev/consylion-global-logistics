@@ -2,7 +2,17 @@ import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import Layout from "@/components/layout/Layout";
 import platformDashboard from "@/assets/platform-dashboard.jpg";
-
+import { motion } from "framer-motion";
+import { 
+  FileText, 
+  CheckCircle2, 
+  Package, 
+  Navigation, 
+  ShieldCheck, 
+  Truck, 
+  Archive, 
+  ArrowRight 
+} from "lucide-react";
 const modules = [
   { name: "FreightFlow™", tagline: "Quote, Book, and Control Freight Across Every Mode.", desc: "FreightFlow™ replaces manual quoting, opaque pricing, and email-based booking with a structured, intelligent workflow.", features: ["Instant quote generation across air, ocean, and land", "Pre-agreed rate frameworks for account holders", "Carrier assignment and booking confirmation", "Automated document initiation in Docs™", "Mode optimization recommendations", "Exception alerts from booking through delivery"] },
   { name: "Track™", tagline: "Real-Time Visibility. Every Stage. Every Milestone.", desc: "Track™ provides visibility that reflects actual operational data, not carrier-reported estimates.", features: ["Real-time milestone tracking with map visualization", "Dynamic ETA recalculation based on live events", "Customs status updates for export and import", "Cold chain temperature indicators", "Exception alerts with coordination response status", "Proof of delivery capture and archive"] },
@@ -13,13 +23,13 @@ const modules = [
 ];
 
 const workflow = [
-  { stage: "1 — Quote", action: "FreightFlow™ generates structured rate options", experience: "Instant rates; pre-agreed frameworks auto-load" },
-  { stage: "2 — Book", action: "Booking confirmed; carrier assigned; Docs™ initiated", experience: "Confirmation received; tracking live" },
-  { stage: "3 — Origin", action: "Origin-side pickup and export documentation logged", experience: "Pickup Confirmed → Docs Filed → Departed" },
-  { stage: "4 — Transit", action: "Track™ live; ColdChain™ active; ETA calculated", experience: "Map view, milestones, exception alerts" },
-  { stage: "5 — Customs", action: "Filing submitted; CFIA coordinated; clearance logged", experience: "Filed → Under Review → Cleared" },
-  { stage: "6 — Last Mile", action: "Carrier assigned; delivery scheduled", experience: "ETA to door; delivery details" },
-  { stage: "7 — Archive", action: "POD captured; Billing™ invoice generated", experience: "Full record retrievable; invoice available" },
+  { stage: "1 — Quote", action: "FreightFlow™ generates structured rate options", experience: "Instant rates; pre-agreed frameworks auto-load", icon: FileText },
+  { stage: "2 — Book", action: "Booking confirmed; carrier assigned; Docs™ initiated", experience: "Confirmation received; tracking live", icon: CheckCircle2 },
+  { stage: "3 — Origin", action: "Origin-side pickup and export documentation logged", experience: "Pickup Confirmed → Docs Filed → Departed", icon: Package },
+  { stage: "4 — Transit", action: "Track™ live; ColdChain™ active; ETA calculated", experience: "Map view, milestones, exception alerts", icon: Navigation },
+  { stage: "5 — Customs", action: "Filing submitted; CFIA coordinated; clearance logged", experience: "Filed → Under Review → Cleared", icon: ShieldCheck },
+  { stage: "6 — Last Mile", action: "Carrier assigned; delivery scheduled", experience: "ETA to door; delivery details", icon: Truck },
+  { stage: "7 — Archive", action: "POD captured; Billing™ invoice generated", experience: "Full record retrievable; invoice available", icon: Archive },
 ];
 
 const Platform = () => (
@@ -27,19 +37,22 @@ const Platform = () => (
     {/* Hero */}
     <section className="relative min-h-[70vh] flex items-center">
       <img src={platformDashboard} alt="Consylion Logistics OS dashboard" className="img-cinematic absolute inset-0 h-full" width={1920} height={1080} />
-      <div className="hero-overlay" />
-      <div className="relative z-10 container-wide py-20 max-w-3xl">
-        <p className="eyebrow mb-4">The Consylion Logistics OS™</p>
-        <h1 className="font-heading text-4xl md:text-5xl lg:text-6xl font-bold text-primary-foreground leading-tight mb-6">
-          The Operating System of Trade.
+      <div className="hero-overlay absolute inset-0 bg-gradient-to-r from-navy via-navy/80 to-transparent" />
+<div className="relative z-10 container-wide py-20 w-full">
+        {/* max-w-3xl is kept to maintain line length, but aligned left */}
+        <div className="max-w-3xl text-left flex flex-col items-start">
+                  <p className="eyebrow mb-4 text-gold font-bold uppercase tracking-widest text-xs">The Consylion Logistics OS™</p>
+          <h1 className="font-heading text-4xl md:text-5xl lg:text-6xl font-bold text-white leading-tight mb-6">
+          The Operating <br /> <span className="italic text-gold/90">System of Trade.</span>
         </h1>
-        <p className="font-body text-primary-foreground/80 leading-relaxed mb-8">
+          <p className="font-body text-white/80 text-lg md:text-xl leading-relaxed max-w-2xl py-2">
           The full-stack digital infrastructure that powers every shipment we execute. Not a tracking page, not a customer portal — the operational backbone of our entire logistics architecture.
         </p>
-        <div className="flex gap-3">
+        <div className="flex gap-3 py-3">
           <Button variant="hero" size="lg" asChild><Link to="/contact">Request Platform Access</Link></Button>
           <Button variant="hero-outline" size="lg" asChild><Link to="/contact">Book a Demonstration</Link></Button>
-        </div>
+          </div>
+          </div>
       </div>
     </section>
 
@@ -85,23 +98,78 @@ const Platform = () => (
     </section>
 
     {/* Workflow */}
-    <section className="section-padding bg-muted">
+    <section className="py-24 bg-ivory border-t border-divider overflow-hidden">
       <div className="container-wide">
-        <p className="eyebrow text-center mb-4">Workflow — Seven Stages</p>
-        <h2 className="font-heading text-3xl md:text-4xl font-bold text-foreground text-center mb-16">
-          From First Quote to Full Archive.
-        </h2>
-        <div className="space-y-4">
-          {workflow.map((w, i) => (
-            <div key={i} className="card-institutional grid md:grid-cols-3 gap-4">
-              <div className="font-body text-sm font-semibold text-accent">{w.stage}</div>
-              <div className="font-body text-sm text-foreground/70">{w.action}</div>
-              <div className="font-body text-sm text-foreground/50">{w.experience}</div>
-            </div>
-          ))}
+        <div className="max-w-3xl mx-auto text-center mb-20">
+          <p className="font-body text-xs font-bold uppercase tracking-[0.3em] text-gold mb-4">
+            Workflow — Seven Stages
+          </p>
+          <h2 className="font-heading text-4xl md:text-5xl font-bold text-navy">
+            From First Quote to <span className="italic">Full Archive.</span>
+          </h2>
         </div>
-        <div className="flex justify-center gap-4 mt-10">
-          <Button size="lg" asChild><Link to="/contact">Request Platform Access</Link></Button>
+
+        <div className="relative max-w-5xl mx-auto">
+          {/* THE MAP LINE (The "Track") */}
+          <div className="absolute left-8 md:left-1/2 top-0 bottom-0 w-px bg-divider md:-translate-x-1/2 z-0">
+            <motion.div 
+              initial={{ height: 0 }}
+              whileInView={{ height: "100%" }}
+              viewport={{ once: true }}
+              transition={{ duration: 2, ease: "easeInOut" }}
+              className="w-full bg-gold origin-top"
+            />
+          </div>
+
+          <div className="space-y-12 relative z-10">
+            {workflow.map((w, i) => (
+              <motion.div 
+                key={i}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: "-100px" }}
+                transition={{ delay: i * 0.1 }}
+                className={`flex flex-col md:flex-row items-center gap-8 ${
+                  i % 2 === 0 ? "md:flex-row" : "md:flex-row-reverse"
+                }`}
+              >
+                {/* Content Side */}
+                <div className={`flex-1 w-full ${i % 2 === 0 ? "md:text-right" : "md:text-left"}`}>
+                  <div className={`p-6 bg-white border border-divider shadow-sm hover:border-gold transition-colors duration-500`}>
+                    <h4 className="font-heading font-bold text-navy uppercase tracking-widest text-sm mb-2">{w.stage}</h4>
+                    <p className="font-body text-charcoal/80 text-sm mb-1 font-semibold">{w.action}</p>
+                    <p className="font-body text-muted-foreground text-xs italic">{w.experience}</p>
+                  </div>
+                </div>
+
+                {/* The "Map Pin" Node */}
+                <div className="relative flex items-center justify-center">
+                  <div className="w-16 h-16 rounded-full bg-navy border-4 border-ivory flex items-center justify-center text-gold shadow-xl z-20 transition-transform hover:scale-110 duration-300">
+                    <w.icon size={24} strokeWidth={1.5} />
+                  </div>
+                  {/* Pulse Effect for the Node */}
+                  <div className="absolute inset-0 w-16 h-16 rounded-full bg-gold/20 animate-ping z-10" />
+                </div>
+
+                {/* Empty Spacer Side */}
+                <div className="flex-1 hidden md:block" />
+              </motion.div>
+            ))}
+          </div>
+        </div>
+
+        <div className="flex flex-col items-center mt-24">
+          <div className="h-20 w-px bg-gradient-to-b from-gold to-transparent mb-8" />
+          <Button 
+            size="lg" 
+            className="bg-navy hover:bg-gold hover:text-navy text-white font-bold rounded-none px-12 h-16 transition-all group"
+            asChild
+          >
+            <Link to="/contact" className="flex items-center gap-3">
+              Request Platform Access 
+              <ArrowRight className="group-hover:translate-x-2 transition-transform" size={20} />
+            </Link>
+          </Button>
         </div>
       </div>
     </section>

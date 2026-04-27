@@ -39,7 +39,7 @@ const servicesList = [
     desc: "Customs is the point where logistics becomes compliance. Consylion ensures every shipment meets regulatory requirements on both ends of the movement.",
     delivers: ["Dual-jurisdiction customs brokerage", "HS code classification and duty optimization", "Denied-party screening", "Pre-arrival filing and documentation review", "Integrated customs visibility through Track™"],
     idealFor: ["Regulated industries: food, pharmaceutical, medical", "High-value cargo requiring compliance precision", "Dual-agency requirements", "First-time importers entering complex corridors"],
-    img: customs, cta: "Speak to a Trade Specialist",
+    img: "https://images.unsplash.com/photo-1580795478762-1f6b61f2fae7?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D", cta: "Speak to a Trade Specialist",
   },
   {
     eyebrow: "CONTROL. CONSOLIDATION. COORDINATION.",
@@ -62,17 +62,37 @@ const servicesList = [
 const Services = () => (
   <Layout>
     {/* Hero */}
-    <section className="relative min-h-[60vh] flex items-center">
-      <img src={airFreight} alt="Cargo plane at dawn" className="img-cinematic absolute inset-0 h-full" width={1920} height={1080} />
-      <div className="hero-overlay" />
-      <div className="relative z-10 container-wide py-20 max-w-3xl">
-        <p className="eyebrow mb-4">Full-Spectrum Logistics Infrastructure</p>
-        <h1 className="font-heading text-4xl md:text-5xl lg:text-6xl font-bold text-primary-foreground leading-tight mb-6">
-          Six Services. One Operator. One Standard.
-        </h1>
-        <p className="font-body text-primary-foreground/80 leading-relaxed">
-          Consylion's service lines are components of a unified logistics infrastructure — each executed through the Consylion Logistics OS™, each governed by the same institutional standard.
-        </p>
+  <section className="relative min-h-[60vh] flex items-center justify-start overflow-hidden">
+      {/* Cinematic Background */}
+      <img 
+        src={airFreight} 
+        alt="Cargo plane at dawn" 
+        className="img-cinematic absolute inset-0 h-full w-full object-cover" 
+        width={1920} 
+        height={1080} 
+      />
+      
+      {/* High-Contrast Overlay */}
+      <div className="hero-overlay absolute inset-0 bg-gradient-to-r from-navy via-navy/80 to-transparent" />
+      
+      <div className="relative z-10 container-wide py-20 w-full">
+        {/* max-w-3xl is kept to maintain line length, but aligned left */}
+        <div className="max-w-3xl text-left flex flex-col items-start">
+          <p className="eyebrow mb-4 text-gold font-bold uppercase tracking-widest text-xs">
+            Full-Spectrum Logistics Infrastructure
+          </p>
+          
+          <h1 className="font-heading text-4xl md:text-5xl lg:text-6xl font-bold text-white leading-tight mb-6">
+            Six Services. One Operator. <br />
+            <span className="italic text-gold/90">One Standard.</span>
+          </h1>
+          
+          <p className="font-body text-white/80 text-lg md:text-xl leading-relaxed max-w-2xl">
+            Consylion's service lines are components of a unified logistics infrastructure — 
+            each executed through the Consylion Logistics OS™, each governed by the same 
+            institutional standard.
+          </p>
+        </div>
       </div>
     </section>
 

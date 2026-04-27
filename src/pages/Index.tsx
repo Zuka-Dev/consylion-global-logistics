@@ -86,14 +86,14 @@ const Index = () => (
      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-1">
   {[
     { 
-      img: pic2, 
+      img: "https://images.unsplash.com/photo-1601901407385-b41051a01b7d?q=80&w=736&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D", 
       title: "Air Freight", 
       label: "Time-Critical", 
       path: "/services", 
       desc: "Consolidated and charter; certified origin handling; cold-chain air; pre-arrival customs filing." 
     },
     { 
-      img: pic3, 
+      img: "https://images.unsplash.com/photo-1670121180530-cfcba4438038?q=80&w=687&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D", 
       title: "Ocean Freight", 
       label: "Global Volume", 
       path: "/services", 
@@ -107,14 +107,14 @@ const Index = () => (
       desc: "Dual-corridor brokerage; Harmonized System code classification; duty optimization; 98%+ first-pass clearance." 
     },
     { 
-      img: pic11, 
+      img: "https://images.unsplash.com/photo-1672552226686-17ae189fbf2c?q=80&w=687&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D", 
       title: "Warehousing", 
       label: "Coordination", 
       path: "/services", 
       desc: "Origin consolidation; warehouse receipt; pick, pack, cross-dock; distribution." 
     },
     { 
-      img: pic8, 
+      img: "https://plus.unsplash.com/premium_photo-1764099530464-a1f933e98b08?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D", 
       title: "Cold Chain", 
       label: "Temperature Integrity", 
       path: "/services", 
@@ -206,9 +206,9 @@ const Index = () => (
       </div>
       <div className="grid grid-cols-1 md:grid-cols-3 gap-1">
         {[
-          { img: pic7, title: "Logistics OS™", desc: "The operational backbone of every shipment — a full-stack logistics operating system connecting every stage.", path: "/platform" },
+          { img: "https://plus.unsplash.com/premium_photo-1681487863055-6e87ed3c53b9?q=80&w=880&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D", title: "Logistics OS™", desc: "The operational backbone of every shipment — a full-stack logistics operating system connecting every stage.", path: "/platform" },
           { img: pic12, title: "Global Network", desc: "Named account managers and audit-ready documentation across our strategic carrier network.", path: "/about" },
-          { img: pic8, title: "Key Industries", desc: "Specialized logistics protocols for retail, industrial, healthcare, and technology sectors.", path: "/industries" },
+          { img: "https://images.unsplash.com/photo-1516937941344-00b4e0337589?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D", title: "Key Industries", desc: "Specialized logistics protocols for retail, industrial, healthcare, and technology sectors.", path: "/industries" },
         ].map((item, i) => (
           <Link to={item.path} key={i} className="group relative h-[550px] overflow-hidden bg-navy">
             <img src={item.img} className="absolute inset-0 w-full h-full object-cover transition-transform duration-1000 group-hover:scale-110 opacity-80" alt={item.title} />
@@ -243,8 +243,8 @@ const Index = () => (
         
         <div className="grid md:grid-cols-3 gap-12">
           {[
-            { img: pic10, title: "Engineered Flow", body: "We move beyond transaction-based shipping to provide a unified execution architecture for modern enterprise." },
-            { img: pic11, title: "Customs Advisory", body: "Our intelligence layer refines corridor execution, ensuring documentation is audit-ready and correctly filed the first time." },
+            { img: "https://images.unsplash.com/photo-1539186607619-df476afe6ff1?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D", title: "Engineered Flow", body: "We move beyond transaction-based shipping to provide a unified execution architecture for modern enterprise." },
+            { img: "https://images.unsplash.com/photo-1580795478762-1f6b61f2fae7?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D", title: "Customs Advisory", body: "Our intelligence layer refines corridor execution, ensuring documentation is audit-ready and correctly filed the first time." },
             { img: pic12, title: "Risk Governance", body: "Consylion operates under institutional governance, providing long-term capital orientation and corporate permanence." },
           ].map((item, i) => (
             <div key={i} className="space-y-6 group">
