@@ -112,9 +112,9 @@ const Footer = () => {
             © {new Date().getFullYear()} Consylion Global Logistics™, a division of Consylion Holdings Inc. All rights reserved.
           </p>
           <div className="flex gap-8 text-xs font-body text-primary-foreground/40">
-            <Link to="/legal/privacy" className="hover:text-gold transition-colors">Privacy Policy</Link>
-            <Link to="/legal/terms" className="hover:text-gold transition-colors">Terms of Service</Link>
-            <Link to="/compliance" className="hover:text-gold transition-colors">Compliance</Link>
+            <Link to="/legal" className="hover:text-gold transition-colors">Privacy Policy</Link>
+            <Link to="/legal" className="hover:text-gold transition-colors">Terms of Service</Link>
+            <Link to="/legal" className="hover:text-gold transition-colors">Compliance</Link>
           </div>
         </div>
       </div>
