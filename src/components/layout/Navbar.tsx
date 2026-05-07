@@ -5,11 +5,11 @@ import logo from "../../assets/minilogo.png";
 import { Button } from "../ui/button";
 
 const navLinks = [
+  { label: "About", href: "/about" },
   { label: "Platform", href: "/platform" },
   { label: "Services", href: "/services" },
   { label: "Industries", href: "/industries" },
   { label: "Case Studies", href: "/case-studies" },
-  { label: "About", href: "/about" },
   { label: "Insights", href: "/insights" },
   { label: "Contact", href: "/contact" },
 ];
