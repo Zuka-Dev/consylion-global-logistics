@@ -4,10 +4,10 @@ import Layout from "@/components/layout/Layout";
 import airFreight from "@/assets/air-freight.jpg";
 import oceanFreight from "@/assets/ocean-freight.jpg";
 import coldChainImg from "@/assets/cold-chain.jpg";
-import customs from "@/assets/customs.jpg";
+import { motion } from "framer-motion";
 import warehouse from "@/assets/warehouse.jpg";
 import lastMile from "@/assets/last-mile.jpg";
-
+import pic2 from "@/assets/pic2.png";
 const servicesList = [
   {
     eyebrow: "TIME-CRITICAL. PRECISION-EXECUTED.",
@@ -97,40 +97,109 @@ const Services = () => (
     </section>
 
     {/* Services */}
-    {servicesList.map((s, i) => (
-      <section key={i} className={`section-padding ${i % 2 === 0 ? 'bg-background' : 'bg-muted'}`}>
-        <div className="container-wide grid lg:grid-cols-2 gap-12 items-center">
-          <div className={i % 2 !== 0 ? 'lg:order-2' : ''}>
-            <p className="eyebrow mb-3">{s.eyebrow}</p>
-            <h2 className="font-heading text-2xl md:text-3xl font-bold text-foreground mb-4">{s.title}</h2>
-            <p className="font-body text-foreground/60 leading-relaxed mb-6">{s.desc}</p>
-            <h4 className="font-body text-sm font-semibold text-foreground mb-3">What We Deliver:</h4>
-            <ul className="space-y-2 mb-6">
-              {s.delivers.map((d, j) => (
-                <li key={j} className="font-body text-sm text-foreground/70 flex items-start gap-2">
-                  <span className="text-accent mt-0.5">✓</span>{d}
-                </li>
-              ))}
-            </ul>
-            <h4 className="font-body text-sm font-semibold text-foreground mb-3">Ideal For:</h4>
-            <ul className="space-y-1 mb-8">
-              {s.idealFor.map((f, j) => (
-                <li key={j} className="font-body text-sm text-foreground/50">· {f}</li>
-              ))}
-            </ul>
-            <Button asChild><Link to="/contact">{s.cta}</Link></Button>
+  {servicesList.map((s, i) => (
+  <section 
+    key={i} 
+    className={`py-24 overflow-hidden ${i % 2 === 0 ? 'bg-white' : 'bg-ivory border-y border-divider'}`}
+  >
+    <div className="container-wide">
+      <div className="grid lg:grid-cols-2 gap-16 items-center">
+        
+        {/* TEXT CONTENT */}
+        <motion.div 
+          initial={{ opacity: 0, x: i % 2 === 0 ? -50 : 50 }}
+          whileInView={{ opacity: 1, x: 0 }}
+          viewport={{ once: true, margin: "-100px" }}
+          transition={{ duration: 0.8, ease: "easeOut" }}
+          className={i % 2 !== 0 ? 'lg:order-2' : ''}
+        >
+          <p className="font-body text-[10px] font-bold uppercase tracking-[0.3em] text-gold mb-4">
+            {s.eyebrow}
+          </p>
+          <h2 className="font-heading text-3xl md:text-4xl font-bold text-navy mb-6">
+            {s.title}
+          </h2>
+          <p className="font-body text-charcoal/70 leading-relaxed text-lg mb-8">
+            {s.desc}
+          </p>
+
+          <div className="grid sm:grid-cols-2 gap-8 mb-10">
+            <div>
+              <h4 className="font-heading text-xs font-bold text-navy uppercase tracking-widest mb-4">
+                What We Deliver:
+              </h4>
+              <ul className="space-y-3">
+                {s.delivers.map((d, j) => (
+                  <li key={j} className="font-body text-sm text-charcoal/80 flex items-start gap-3">
+                    <span className="text-gold mt-1 shrink-0">✓</span>
+                    <span>{d}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <div>
+              <h4 className="font-heading text-xs font-bold text-navy uppercase tracking-widest mb-4">
+                Ideal For:
+              </h4>
+              <ul className="space-y-2">
+                {s.idealFor.map((f, j) => (
+                  <li key={j} className="font-body text-sm text-charcoal/50 flex items-start gap-2">
+                    <span className="text-divider mt-2 shrink-0">●</span>
+                    {f}
+                  </li>
+                ))}
+              </ul>
+            </div>
           </div>
-          <div className={i % 2 !== 0 ? 'lg:order-1' : ''}>
-            <img src={s.img} alt={s.title} className="img-cinematic rounded-sm shadow-xl" width={1920} height={1080} loading="lazy" />
+
+          <Button 
+            asChild 
+            className="bg-navy hover:bg-gold hover:text-navy text-white font-bold rounded-none px-8 h-12 transition-all"
+          >
+            <Link to="/contact">{s.cta}</Link>
+          </Button>
+        </motion.div>
+
+        {/* IMAGE CONTENT */}
+        <motion.div 
+          initial={{ opacity: 0, scale: 0.95, x: i % 2 === 0 ? 50 : -50 }}
+          whileInView={{ opacity: 1, scale: 1, x: 0 }}
+          viewport={{ once: true, margin: "-100px" }}
+          transition={{ duration: 0.8, ease: "easeOut" }}
+          className={i % 2 !== 0 ? 'lg:order-1' : ''}
+        >
+          <div className="relative group">
+            {/* Decorative Frame for the image */}
+            <div className="absolute -inset-4 border border-gold/20 translate-x-2 translate-y-2 group-hover:translate-x-0 group-hover:translate-y-0 transition-transform duration-500 hidden md:block" />
+            
+            <img 
+              src={s.img} 
+              alt={s.title} 
+              className="relative z-10 w-full grayscale-[50%] hover:grayscale-0 transition-all duration-700 shadow-2xl border border-divider" 
+              width={1920} 
+              height={1080} 
+              loading="lazy" 
+            />
+            
+            {/* Subtle Overlay Effect */}
+            <div className="absolute inset-0 bg-navy/10 group-hover:bg-transparent transition-colors duration-500 z-20" />
           </div>
-        </div>
-      </section>
-    ))}
+        </motion.div>
+
+      </div>
+    </div>
+  </section>
+))}
 
     {/* CTA */}
-    <section className="section-padding bg-primary">
-      <div className="container-wide text-center">
-        <h2 className="font-heading text-3xl font-bold text-primary-foreground mb-6">Ready to get started?</h2>
+    <section className="relative h-[80vh] flex items-center justify-center text-center">
+      <img src={pic2} alt="Lanes" className="absolute inset-0 w-full h-full object-cover" />
+      <div className="absolute inset-0 bg-navy/90 backdrop-blur-sm" />
+      <div className="relative z-10 max-w-3xl px-6">
+<p className="font-heading text-xs font-bold uppercase tracking-[0.5em] text-gold mb-6">The Infrastructure is Ready</p>
+        <h2 className="text-white font-heading text-4xl md:text-6xl font-bold mb-8">Move at the Standard of Modern Trade</h2>
+        <p className="text-white/60 font-body text-lg mb-10">
+          Ready to get started?</p>
         <div className="flex justify-center gap-4">
           <Button variant="hero" size="lg" asChild><Link to="/contact">Get a Quote</Link></Button>
           <Button variant="hero-outline" size="lg" asChild><Link to="/business-accounts">Open a Business Account</Link></Button>
