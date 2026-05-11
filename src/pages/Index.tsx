@@ -9,17 +9,13 @@ import { Typewriter } from "react-simple-typewriter";
 import heroImg from "@/assets/hero-terminal.jpg";
 import vid1 from "@/assets/vid1.mp4";
 import pic1 from "@/assets/pic1.png";
-import pic2 from "@/assets/pic2.png";
-import pic3 from "@/assets/pic3.png";
 import pic4 from "@/assets/pic4.png";
-import pic5 from "@/assets/pic5.png";
-import pic6 from "@/assets/pic6.png";
-import pic7 from "@/assets/pic7.png";
-import pic8 from "@/assets/pic8.png";
-import pic9 from "@/assets/pic9.png";
-import pic10 from "@/assets/pic10.png";
-import pic11 from "@/assets/pic11.png";
+import pic15 from "@/assets/pic15.png";
 import pic12 from "@/assets/pic12.png";
+import pic14 from "@/assets/pic14.png";
+import pic21 from "@/assets/pic21.png";
+import pic20 from "@/assets/pic20.png";
+import pic22 from "@/assets/pic22.png";
 
 const Index = () => (
   <Layout>
@@ -121,7 +117,7 @@ const Index = () => (
       desc: "Certified origin; over 1,300 data points per transit; CFIA and CBSA compliant; zero-deviation standard." 
     },
     { 
-      img: pic1, 
+      img: pic20, 
       title: "Last-Mile", 
       label: "Final Delivery", 
       path: "/services", 
@@ -207,7 +203,7 @@ const Index = () => (
       <div className="grid grid-cols-1 md:grid-cols-3 gap-1">
         {[
           { img: "https://plus.unsplash.com/premium_photo-1681487863055-6e87ed3c53b9?q=80&w=880&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D", title: "Logistics OS™", desc: "The operational backbone of every shipment — a full-stack logistics operating system connecting every stage.", path: "/platform" },
-          { img: pic12, title: "Global Network", desc: "Named account managers and audit-ready documentation across our strategic carrier network.", path: "/about" },
+          { img: pic14, title: "Global Network", desc: "Named account managers and audit-ready documentation across our strategic carrier network.", path: "/about" },
           { img: "https://images.unsplash.com/photo-1516937941344-00b4e0337589?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D", title: "Key Industries", desc: "Specialized logistics protocols for retail, industrial, healthcare, and technology sectors.", path: "/industries" },
         ].map((item, i) => (
           <Link to={item.path} key={i} className="group relative h-[550px] overflow-hidden bg-navy">
@@ -245,7 +241,7 @@ const Index = () => (
           {[
             { img: "https://images.unsplash.com/photo-1539186607619-df476afe6ff1?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D", title: "Engineered Flow", body: "We move beyond transaction-based shipping to provide a unified execution architecture for modern enterprise." },
             { img: "https://images.unsplash.com/photo-1580795478762-1f6b61f2fae7?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D", title: "Customs Advisory", body: "Our intelligence layer refines corridor execution, ensuring documentation is audit-ready and correctly filed the first time." },
-            { img: pic12, title: "Risk Governance", body: "Consylion operates under institutional governance, providing long-term capital orientation and corporate permanence." },
+            { img: pic21, title: "Risk Governance", body: "Consylion operates under institutional governance, providing long-term capital orientation and corporate permanence." },
           ].map((item, i) => (
             <div key={i} className="space-y-6 group">
               <div className="overflow-hidden border border-navy/5">
@@ -278,12 +274,12 @@ const Index = () => (
           {[
             { 
               name: "FreightFlow™", 
-              img: pic7, 
+              img: pic22, 
               d: "The core engine for global movement. Quote, book, and manage air, ocean, and land freight across every mode with carrier-direct capacity and automated exception handling." 
             },
             { 
               name: "Track™", 
-              img: pic9, 
+              img: pic15, 
               d: "Beyond simple milestones. Real-time visibility powered by verified GPS data, recalculated ETAs, and direct port-operation feeds for absolute certainty in transit." 
             },
             { 

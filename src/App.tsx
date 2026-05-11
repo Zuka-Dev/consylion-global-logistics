@@ -17,6 +17,7 @@ import NotFound from "./pages/NotFound.tsx";
 import ScrollToTop from "./components/layout/ScrollToTop.tsx";
 import CursorTracker from "./components/layout/CursorTracker.tsx";
 import Legal from "./pages/Legal.tsx";
+import Auth from "./pages/app/Auth.tsx";
 
 const queryClient = new QueryClient();
 
@@ -42,6 +43,11 @@ const App = () => (
           <Route path="/track" element={<Track />} />
           <Route path="/legal" element={<Legal />} />
           <Route path="*" element={<NotFound />} />
+          {/* Application */}
+          <Route path="/app/auth" element={<Auth />} />
+{/* Optional: Redirect legacy or direct /app/login paths */}
+<Route path="/app/login" element={<Auth defaultView="login" />} />
+<Route path="/app/register" element={<Auth defaultView="register" />} />
         </Routes>
       </BrowserRouter>
     </TooltipProvider>

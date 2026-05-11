@@ -9,7 +9,6 @@ const contactPaths = [
   { purpose: "General Inquiries", path: "Direct access to coordination and client support teams", response: "Within 4 business hours" },
   { purpose: "Business Accounts", path: "Account specialist for structured pricing and platform onboarding", response: "Within 1 business day" },
   { purpose: "Platform Access", path: "Request full Consylion Logistics OS™ access", response: "Within 1 business day" },
-  { purpose: "Cold Chain & Regulated Cargo", path: "Connect with compliance and temperature specialists", response: "Within 2 business hours" },
   { purpose: "Partnerships & Integrations", path: "Engage with Connect™ and API integration teams", response: "Within 2 business days" },
   { purpose: "Active Shipment Support", path: "Shipment coordination team for in-transit queries", response: "Within 1 hour" },
 ];

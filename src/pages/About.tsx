@@ -9,23 +9,19 @@ import aboutHero from "@/assets/about-hero.jpg";
 import globalRoutes from "@/assets/global-routes.jpg";
 import pic1 from "@/assets/pic1.png"; // Used for Canadian Governance
 import pic2 from "@/assets/pic2.png"; // Used for Nigerian Operations
-import pic3 from "@/assets/pic3.png";
-import pic4 from "@/assets/pic4.png";
-import pic5 from "@/assets/pic5.png";
+import pic17 from "@/assets/pic17.png";
 import pic6 from "@/assets/pic6.png";
 import pic7 from "@/assets/pic7.png";
-import pic8 from "@/assets/pic8.png";
-import pic9 from "@/assets/pic9.png";
-import pic10 from "@/assets/pic10.png";
-import pic11 from "@/assets/pic11.png";
-import pic12 from "@/assets/pic12.png";
+import pic16 from "@/assets/pic16.png";
+import pic19 from "@/assets/pic19.png";
+import pic18 from "@/assets/pic18.png";
 const values = [
-  {img:pic4, name: "Precision", meaning: "Every document, milestone, and temperature log must be correct the first time.", icon: Fingerprint },
+  {img:pic17, name: "Precision", meaning: "Every document, milestone, and temperature log must be correct the first time.", icon: Fingerprint },
   {img:pic6, name: "Visibility", meaning: "Clients see what we see — in real time, without delay or interpretation.", icon: Globe },
   { img:pic7,name: "Accountability", meaning: "Named responsibility for every account, every shipment, every outcome.", icon: ShieldCheck },
-  { img:pic8,name: "Integrity", meaning: "Compliance is not optional. Documentation is not negotiable.", icon: Scale },
-  { img:pic11,name: "Scalability", meaning: "Infrastructure must grow without compromising quality.", icon: Zap },
-  { img:pic9,name: "Permanence", meaning: "We build systems designed to last, not temporary solutions.", icon: Landmark },
+  { img:pic18,name: "Integrity", meaning: "Compliance is not optional. Documentation is not negotiable.", icon: Scale },
+  { img:pic19,name: "Scalability", meaning: "Infrastructure must grow without compromising quality.", icon: Zap },
+  { img:pic16,name: "Permanence", meaning: "We build systems designed to last, not temporary solutions.", icon: Landmark },
 ];
 
 const pillars = [
