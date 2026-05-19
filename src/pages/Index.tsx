@@ -4,7 +4,13 @@ import Layout from "@/components/layout/Layout";
 import SectionHeading from "../components/SectionHeading";
 import { 
   ArrowRight, Play, Globe, Shield, Cpu, 
-  CheckCircle2, FileText, Zap, Clock, Users, Building 
+  CheckCircle2, FileText, Zap, Clock, Users, Building, 
+  Warehouse,
+  Truck,
+  ShieldAlert,
+  Thermometer,
+  Ship,
+  Plane
 } from "lucide-react";
 import { Typewriter } from "react-simple-typewriter";
 import { motion } from "framer-motion";
@@ -118,7 +124,7 @@ const Index = () => (
           <div className="absolute bottom-6 right-6 border-r border-b border-gold/40 w-12 h-12" />
           
           <div className="absolute bottom-8 left-8 font-mono text-xs text-white/70 uppercase tracking-[0.3em] bg-navy/90 px-4 py-2 border border-white/10 backdrop-blur-md">
-            Execution Infrastructure // Phase 02
+            Execution Infrastructure
           </div>
         </div>
 
@@ -285,7 +291,7 @@ const Index = () => (
             desc: "Air, ocean, and land freight managed as a complete movement — booking, carrier coordination, documentation, and exception handling. One operator. Full accountability." 
           },
           { 
-            img: pic4, 
+            img: "https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D", 
             title: "Trade Intelligence", 
             desc: "Customs advisory, HS code classification, duty optimization, denied-party screening, and regulatory intelligence." 
           },
@@ -332,7 +338,7 @@ const Index = () => (
         {[
           { img: "https://images.unsplash.com/photo-1601901407385-b41051a01b7d?q=80&w=500&auto=format&fit=crop", title: "Air Freight", label: "Time-Critical", desc: "Consolidated and charter; certified origin handling; cold-chain air; pre-arrival customs filing." },
           { img: "https://images.unsplash.com/photo-1670121180530-cfcba4438038?q=80&w=500&auto=format&fit=crop", title: "Ocean Freight", label: "Global Volume", desc: "Full Container Load and Less than Container Load; port operations; Bill of Lading management; inland coordination." },
-          { img: pic4, title: "Customs and Trade", label: "Compliance", desc: "Dual-corridor brokerage; Harmonized System code classification; duty optimization; 98%+ first-pass clearance." },
+          { img: "https://images.unsplash.com/photo-1713859272766-76751031af78?q=80&w=1974&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D", title: "Customs and Trade", label: "Compliance", desc: "Dual-corridor brokerage; Harmonized System code classification; duty optimization; 98%+ first-pass clearance." },
           { img: "https://images.unsplash.com/photo-1672552226686-17ae189fbf2c?q=80&w=500&auto=format&fit=crop", title: "Warehousing", label: "Coordination", desc: "Origin consolidation; warehouse receipt; pick, pack, cross-dock; distribution." },
           { img: "https://plus.unsplash.com/premium_photo-1764099530464-a1f933e98b08?q=80&w=500&auto=format&fit=crop", title: "Cold Chain", label: "Temperature Integrity", desc: "Certified origin; over 1,300 data points per transit; CFIA and CBSA compliant; zero-deviation standard." },
           { img: pic20, title: "Last-Mile", label: "Final Delivery", desc: "National coverage; cold-chain options; proof of delivery archived in Docs™ for institutional accountability." },
@@ -702,12 +708,36 @@ const CorridorScale = () => {
   const [activeModule, setActiveModule] = useState<number>(0);
 
   const modules = [
-    { label: "Air Freight", value: "Consolidated and full-charter; IATA-certified origin handling; cold-chain air options." },
-    { label: "Ocean Freight", value: "FCL and LCL; all major port operations; Bill of Lading management." },
-    { label: "Cold Chain", value: "Continuous 15-minute monitoring; CFIA and CBSA documentation auto-generated." },
-    { label: "Customs and Trade", value: "Dual-corridor brokerage; HS code classification; denied-party screening." },
-    { label: "Warehousing", value: "Origin consolidation; warehouse receipt; pick, pack, cross-dock." },
-    { label: "Last-Mile", value: "National coverage; cold-chain options; proof of delivery archived in Docs™." },
+    { 
+      label: "Air Freight", 
+      value: "Consolidated and full-charter; IATA-certified origin handling; cold-chain air options.",
+      icon: <Plane size={18} />
+    },
+    { 
+      label: "Ocean Freight", 
+      value: "FCL and LCL; all major port operations; Bill of Lading management.",
+      icon: <Ship size={18} />
+    },
+    { 
+      label: "Cold Chain", 
+      value: "Continuous 15-minute monitoring; CFIA and CBSA documentation auto-generated.",
+      icon: <Thermometer size={18} />
+    },
+    { 
+      label: "Customs and Trade", 
+      value: "Dual-corridor brokerage; HS code classification; denied-party screening.",
+      icon: <ShieldAlert size={18} />
+    },
+    { 
+      label: "Warehousing", 
+      value: "Origin consolidation; warehouse receipt; pick, pack, cross-dock.",
+      icon: <Warehouse size={18} />
+    },
+    { 
+      label: "Last-Mile", 
+      value: "National coverage; cold-chain options; proof of delivery archived in Docs™.",
+      icon: <Truck size={18} />
+    },
   ];
 
   return (
@@ -738,9 +768,8 @@ const CorridorScale = () => {
             </div>
           </div>
 
-          {/* Upgraded High-Status Dual Corridor Banner Container */}
+          {/* High-Status Dual Corridor Banner Container */}
           <div className="lg:col-span-6 grid grid-cols-1 sm:grid-cols-12 items-stretch bg-cream border border-divider shadow-xl overflow-hidden min-h-[220px]">
-            {/* Visual Aspect */}
             <div className="sm:col-span-4 relative min-h-[150px] bg-navy overflow-hidden">
               <img 
                 src={pic5} 
@@ -749,7 +778,6 @@ const CorridorScale = () => {
               />
               <div className="absolute inset-0 bg-gradient-to-r from-navy/30 to-cream/10" />
             </div>
-            {/* Context Aspect */}
             <div className="sm:col-span-8 p-8 flex flex-col justify-center space-y-3">
               <div className="flex items-center gap-3">
                 <span className="bg-navy text-gold font-mono font-bold text-[10px] tracking-widest px-2 py-1 uppercase">
@@ -767,20 +795,20 @@ const CorridorScale = () => {
           </div>
         </div>
 
-        {/* Bottom Segment: Interactive Capability Architecture (Replaces Boring Table) */}
+        {/* Bottom Segment: Interactive Capability Architecture */}
         <div className="border-t border-navy/20 pt-8">
           <div className="flex items-center justify-between mb-8">
             <span className="font-mono text-xs uppercase text-navy/60 tracking-widest">
-              [ 01 // Operational Architecture Capabilities ]
+              [ Operational Architecture Capabilities ]
             </span>
             <span className="font-mono text-[10px] uppercase text-gold tracking-widest hidden sm:block">
-              Click Modules to Inspect Core Systems
+              Select Modules to Inspect Core Systems
             </span>
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
             
-            {/* Interactive Left Stack Selectors */}
+            {/* Interactive Left Stack Selectors (Updated to handle icons) */}
             <div className="lg:col-span-5 space-y-2">
               {modules.map((row, idx) => (
                 <button
@@ -793,7 +821,9 @@ const CorridorScale = () => {
                   }`}
                 >
                   <div className="flex items-center gap-4">
-                    <span className="font-mono text-xs text-gold font-bold">0{idx + 1}.</span>
+                    <span className={`transition-colors duration-300 ${activeModule === idx ? "text-gold" : "text-navy/40"}`}>
+                      {row.icon}
+                    </span>
                     <span className="uppercase text-xs font-bold tracking-widest">{row.label}</span>
                   </div>
                   <span className={`font-mono text-xs transition-transform duration-300 ${activeModule === idx ? "text-gold rotate-90" : "text-navy/30"}`}>
@@ -804,16 +834,19 @@ const CorridorScale = () => {
             </div>
 
             {/* Micro Dynamic Details Display Box */}
-            <div className="lg:col-span-7 bg-cream/30 border border-divider p-8 min-h-[280px] flex flex-col justify-between relative overflow-hidden">
-              {/* Subtle visual accent behind text */}
-              <div className="absolute right-0 top-0 font-mono text-[14rem] text-navy/[0.01] leading-none font-bold select-none pointer-events-none translate-x-10 -translate-y-10">
-                0{activeModule + 1}
+            <div className="lg:col-span-7 bg-cream/30 border border-divider p-8 min-h-[340px] flex flex-col justify-between relative overflow-hidden">
+              {/* Dynamic Icon Silhouette Watermark */}
+              <div className="absolute right-6 bottom-6 text-navy/[0.02] scale-[6] select-none pointer-events-none transform origin-bottom-right transition-all duration-500">
+                {modules[activeModule].icon}
               </div>
 
               <div className="space-y-4 relative z-10">
-                <span className="text-[10px] font-mono text-gold uppercase tracking-[0.3em] block">
-                  Active Operational Scope // Module 0{activeModule + 1}
-                </span>
+                <div className="flex items-center gap-2 text-gold">
+                  {modules[activeModule].icon}
+                  <span className="text-[10px] font-mono uppercase tracking-[0.3em] block">
+                    Active Operational Scope // Architecture
+                  </span>
+                </div>
                 <h3 className="text-2xl font-serif text-navy font-medium italic border-b border-divider pb-4">
                   {modules[activeModule].label}
                 </h3>
@@ -822,7 +855,7 @@ const CorridorScale = () => {
                 </p>
               </div>
 
-              <div className="pt-6 border-t border-divider/60 flex items-center justify-between font-mono text-[10px] text-navy/40 uppercase tracking-widest">
+              <div className="pt-6 border-t border-divider/60 flex items-center justify-between font-mono text-[10px] text-navy/40 uppercase tracking-widest relative z-10">
                 <span>System Verified // Institutional Standard</span>
                 <span>Consylion OS V3.2</span>
               </div>
