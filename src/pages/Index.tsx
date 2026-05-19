@@ -51,7 +51,7 @@ const Index = () => (
       <div className="relative z-10 container-wide w-full">
         <div className="max-w-4xl text-left flex flex-col items-start">
           <p className="font-heading text-xs font-bold uppercase tracking-[0.5em] text-gold mb-6">
-            Execution Infrastructure
+GLOBAL TRADE. DIGITALLY ORCHESTRATED.
           </p>
           
           <h1 className="font-heading text-5xl md:text-8xl font-bold text-white leading-[1.1] mb-6">
@@ -105,7 +105,7 @@ const Index = () => (
     <section className="relative py-32 bg-cream overflow-hidden border-y border-divider">
     {/* Large Structural Ghost Watermark */}
     <div className="absolute left-12 bottom-6 font-heading text-[12vw] font-black text-navy/[0.02] tracking-tighter select-none pointer-events-none uppercase font-mono">
-      SYSTEM // OS
+      A NEW STANDARD FOR GLOBAL LOGISTICS
     </div>
 
     <div className="container-wide relative z-10">
@@ -182,7 +182,7 @@ const Index = () => (
     <div className="container-wide relative z-10">
       <div className="mb-16">
         <SectionHeading 
-          eyebrow="SLA Accountability" 
+          eyebrow="The Standard" 
           title="The Consylion Standard — Quantified"
           light={true}
           centered={false}
@@ -198,7 +198,7 @@ const Index = () => (
           { 
             metric: "98%+", 
             title: "Customs First-Pass Rate", 
-            desc: "Every shipment filed correctly the first time. Zero delays at customs borders.", 
+            desc: "Every shipment filed correctly the first time — no holds caused by documentation error.", 
             img: "https://images.unsplash.com/photo-1578575437130-527eed3abbec?q=80&w=600&auto=format&fit=crop" 
           },
           { 
@@ -210,25 +210,25 @@ const Index = () => (
           { 
             metric: "100%", 
             title: "Shipment Visibility", 
-            desc: "Every movement tracked continuously from origin pickup through to digital proof of delivery.", 
+            desc: "Every movement tracked from origin pickup through to proof of delivery.", 
             img: pic15 
           },
           { 
             metric: "First Submission", 
             title: "Documentation Accuracy", 
-            desc: "No returns, no re-filings, and absolutely no holds caused by documentation errors.", 
+            desc: "No returns, no re-filings, no holds caused by documentation error",
             img: "https://images.unsplash.com/photo-1451187580459-43490279c0fa?q=80&w=600&auto=format&fit=crop" 
           },
           { 
             metric: "Within One Hour", 
             title: "Account Manager Response", 
-            desc: "Named enterprise professional response for all active business account shipment and operational matters.", 
+            desc: "Named professional response for all active business account shipment matters.", 
             img: "https://images.unsplash.com/photo-1600880292203-757bb62b4baf?q=80&w=600&auto=format&fit=crop" 
           },
           { 
             metric: "99.9% Uptime", 
             title: "Platform Availability", 
-            desc: "The Consylion Logistics OS™ operates continuously across all modules to manage trade corridors globally.", 
+            desc: "The Consylion Logistics OS™ operates continuously across all six modules", 
             img: "https://images.unsplash.com/photo-1518770660439-4636190af475?q=80&w=600&auto=format&fit=crop" 
           }
         ].map((item, i) => (
@@ -293,12 +293,12 @@ const Index = () => (
           { 
             img: "https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D", 
             title: "Trade Intelligence", 
-            desc: "Customs advisory, HS code classification, duty optimization, denied-party screening, and regulatory intelligence." 
+            desc: "Customs advisory, Harmonized System code classification, duty optimization, denied-party screening, and regulatory intelligence. Delivered by specialists with operational depth on this corridor." 
           },
           { 
             img: "https://images.unsplash.com/photo-1451187580459-43490279c0fa?q=80&w=600&auto=format&fit=crop", 
             title: "Platform Infrastructure", 
-            desc: "The Consylion Logistics OS™ — six integrated modules providing quoting, tracking, cold chain monitoring, document management, ERP and WMS integration, and consolidated billing." 
+            desc: "The Consylion Logistics OS™ — six integrated modules providing quoting, tracking, cold chain monitoring, document management, Enterprise Resource Planning and Warehouse Management System integration, and consolidated billing in one interface." 
           },
           { 
             img: pic20, 
@@ -337,10 +337,10 @@ const Index = () => (
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-1">
         {[
           { img: "https://images.unsplash.com/photo-1601901407385-b41051a01b7d?q=80&w=500&auto=format&fit=crop", title: "Air Freight", label: "Time-Critical", desc: "Consolidated and charter; certified origin handling; cold-chain air; pre-arrival customs filing." },
-          { img: "https://images.unsplash.com/photo-1670121180530-cfcba4438038?q=80&w=500&auto=format&fit=crop", title: "Ocean Freight", label: "Global Volume", desc: "Full Container Load and Less than Container Load; port operations; Bill of Lading management; inland coordination." },
+          { img: "https://images.unsplash.com/photo-1670121180530-cfcba4438038?q=80&w=500&auto=format&fit=crop", title: "Ocean Freight", label: "Global Volume", desc: "Full Container Load and Less than Container Load; port operations; Bill of Lading management; inland coordination" },
           { img: "https://images.unsplash.com/photo-1713859272766-76751031af78?q=80&w=1974&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D", title: "Customs and Trade", label: "Compliance", desc: "Dual-corridor brokerage; Harmonized System code classification; duty optimization; 98%+ first-pass clearance." },
           { img: "https://images.unsplash.com/photo-1672552226686-17ae189fbf2c?q=80&w=500&auto=format&fit=crop", title: "Warehousing", label: "Coordination", desc: "Origin consolidation; warehouse receipt; pick, pack, cross-dock; distribution." },
-          { img: "https://plus.unsplash.com/premium_photo-1764099530464-a1f933e98b08?q=80&w=500&auto=format&fit=crop", title: "Cold Chain", label: "Temperature Integrity", desc: "Certified origin; over 1,300 data points per transit; CFIA and CBSA compliant; zero-deviation standard." },
+          { img: "https://plus.unsplash.com/premium_photo-1764099530464-a1f933e98b08?q=80&w=500&auto=format&fit=crop", title: "Cold Chain", label: "Temperature Integrity", desc: "Certified origin; over 1,300 data points per transit; Canadian Food Inspection Agency and Canada Border Services Agency compliant; zero-deviation standard" },
           { img: pic20, title: "Last-Mile", label: "Final Delivery", desc: "National coverage; cold-chain options; proof of delivery archived in Docs™ for institutional accountability." },
         ].map((item, i) => (
           <Link to="/services" key={i} className="group relative h-[450px] overflow-hidden bg-navy">
@@ -369,17 +369,46 @@ const Index = () => (
 
     {/* SECTION 7: OPERATIONAL VISIBILITY (VIDEO) */}
     <section className="relative py-32 bg-navy overflow-hidden">
-      <div className="container-wide grid lg:grid-cols-2 gap-20 items-center">
-        <div className="relative aspect-video bg-black rounded-sm overflow-hidden group shadow-2xl border border-white/10">
-          <video autoPlay muted loop playsInline className="w-full h-full object-cover opacity-60 group-hover:opacity-90 transition-opacity">
-            <source src={vid1} type="video/mp4" />
-          </video>
-          <div className="absolute inset-0 flex items-center justify-center">
-             <div className="w-20 h-20 border border-gold/50 rounded-full flex items-center justify-center backdrop-blur-sm group-hover:scale-110 transition-transform">
-                <Play className="text-gold fill-gold" size={32} />
-             </div>
+    {/* Large Structural Background Ghost Watermark */}
+    <div className="absolute left-6 top-1/2 -translate-y-1/2 font-heading text-[12vw] font-black text-white/[0.01] tracking-widest select-none pointer-events-none uppercase ">
+      PROTOCOL // LIVE
+    </div>
+
+    <div className="container-wide grid grid-cols-1 lg:grid-cols-12 gap-20 items-center relative z-10">
+      
+      {/* Left Column: Fixed Video Housing (No Cropping) */}
+      <div className="lg:col-span-6 relative flex items-center justify-center bg-black/40 border border-white/10 p-2 shadow-2xl group min-h-[350px] md:min-h-[400px]">
+        
+        {/* Subtle Tech Sight-lines Framing the Video */}
+        <div className="absolute top-0 left-0 border-t border-l border-gold/30 w-8 h-8 pointer-events-none m-4" />
+        <div className="absolute bottom-0 right-0 border-b border-r border-gold/30 w-8 h-8 pointer-events-none m-4" />
+        
+        {/* object-contain completely stops the asset from cropping */}
+        <video 
+          autoPlay 
+          muted 
+          loop 
+          playsInline 
+          className="w-full h-full max-h-[480px] object-contain opacity-70 group-hover:opacity-95 transition-opacity duration-700"
+        >
+          <source src={vid1} type="video/mp4" />
+        </video>
+
+        {/* Play Action Layer */}
+        <div className="absolute inset-0 flex items-center justify-center bg-navy/10 group-hover:bg-transparent transition-colors duration-500">
+          <div className="w-16 h-16 border border-gold/40 rounded-full flex items-center justify-center backdrop-blur-md group-hover:scale-110 group-hover:border-gold transition-all duration-500 cursor-pointer shadow-lg bg-navy/40">
+            <Play className="text-gold fill-gold ml-1" size={24} />
           </div>
         </div>
+
+        {/* Monospaced Metadata Label */}
+        <div className="absolute bottom-6 left-6 font-mono text-[9px] text-white/40 uppercase tracking-widest bg-navy/80 px-2 py-1 border border-white/5">
+          Stream // Continuous_Execution
+        </div>
+      </div>
+
+      {/* Right Column: Editorial Copy & Metrics */}
+      <div className="lg:col-span-6 space-y-8">
         <div>
           <SectionHeading 
             eyebrow="The Protocol" 
@@ -387,26 +416,42 @@ const Index = () => (
             centered={false}
             light={true}
           />
-          <p className="text-white/70 font-body text-lg leading-relaxed mb-8 mt-4">
+          <p className="text-white/70 font-body text-base leading-relaxed mt-4">
             Consylion transforms logistics from a fragmented service into a fully orchestrated system of execution. 
             Our platform provides 15-minute temperature logging and real-time deviation alerts for sensitive pharma and perishable goods.
           </p>
-          <div className="grid grid-cols-2 gap-6 mb-8">
-             <div className="p-6 bg-white/5 border border-white/10">
-                <Shield className="text-gold mb-4" size={24} />
-                <h4 className="text-white font-bold mb-2">Integrity Verified</h4>
-                <p className="text-white/50 text-xs">100% product integrity documented across every transit.</p>
-             </div>
-             <div className="p-6 bg-white/5 border border-white/10">
-                <Globe className="text-gold mb-4" size={24} />
-                <h4 className="text-white font-bold mb-2">Global Reach</h4>
-                <p className="text-white/50 text-xs">Connected infrastructure across all major trade lanes.</p>
-             </div>
+        </div>
+
+        {/* Minimal High-Contrast Metric Blocks */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div className="p-6 bg-white/[0.02] border border-white/10 relative group hover:border-gold/30 transition-colors duration-300">
+            <div className="flex items-center gap-3 text-gold mb-3">
+              <Shield size={18} />
+              <h4 className="text-white font-heading text-xs font-bold uppercase tracking-wider">Integrity Verified</h4>
+            </div>
+            <p className="text-white/50 text-xs font-body leading-relaxed">100% product integrity documented across every transit layer.</p>
           </div>
-          <Button variant="hero" asChild><Link to="/case-studies">View Case Study</Link></Button>
+
+          <div className="p-6 bg-white/[0.02] border border-white/10 relative group hover:border-gold/30 transition-colors duration-300">
+            <div className="flex items-center gap-3 text-gold mb-3">
+              <Globe size={18} />
+              <h4 className="text-white font-heading text-xs font-bold uppercase tracking-wider">Global Reach</h4>
+            </div>
+            <p className="text-white/50 text-xs font-body leading-relaxed">Connected infrastructure operating across all major maritime and air corridors.</p>
+          </div>
+        </div>
+
+        <div className="pt-2">
+          <Button variant="hero" asChild>
+            <Link to="/case-studies" className="font-mono text-xs uppercase tracking-widest">
+              View Case Study →
+            </Link>
+          </Button>
         </div>
       </div>
-    </section>
+
+    </div>
+  </section>
 
     {/* SECTION 8: WHY CONSYLION (STORYBOARD PATTERN) */}
     <section className="py-24 bg-white">
@@ -419,32 +464,37 @@ const Index = () => (
       </div>
       <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-5 gap-1 bg-white/5 p-1 border border-white/10">
   {[
-    { 
-      title: "Infrastructure Model", 
-      desc: "We operate logistics infrastructure. The platform, the protocol, the coordination model, and the governance operate as one engineered system.",
-      img: "https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?q=80&w=600&auto=format&fit=crop" // Global distribution container architecture
-    },
-    { 
-      title: "Digital-Physical Integration", 
-      desc: "Platform intelligence and human coordination operate as one layer. Exceptions are managed in real time. Clients see what our team sees.",
-      img: "https://images.unsplash.com/photo-1551434678-e076c223a692?q=80&w=600&auto=format&fit=crop" // Tech-driven command center workflow
-    },
-    { 
-      title: "Institutional Accountability", 
-      desc: "Named account managers. Audit-ready documentation. SLA-grade response standards. Structured pricing. Consolidated billing. No opaque fees.",
-      img: "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?q=80&w=600&auto=format&fit=crop" // Corporate/institutional operations
-    },
-    { 
-      title: "Intelligence Layer", 
-      desc: "Every shipment generates structured data: clearance timelines, temperature compliance, carrier performance. This intelligence refines corridor execution continuously.",
-      img: "https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?q=80&w=600&auto=format&fit=crop" // Abstract data infrastructure / matrix
-    },
-    { 
-      title: "Holdings Governance", 
-      desc: "Consylion Global Logistics Inc. operates as a division of Consylion Holdings Inc. — institutional governance, long-term capital orientation, and corporate permanence.",
-      img: "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?q=80&w=600&auto=format&fit=crop" // Clean high-rise/architectural structural lines
-    }
-  ].map((item, idx) => (
+  { 
+    title: "Infrastructure Model", 
+    desc: "We operate logistics infrastructure. The platform, the protocol, the coordination model, and the governance operate as one engineered system.",
+    img: "https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?q=80&w=600&auto=format&fit=crop",
+    icon: <Building size={20} />
+  },
+  { 
+    title: "Digital-Physical Integration", 
+    desc: "Platform intelligence and human coordination operate as one layer. Exceptions are managed in real time. Clients see what our team sees.",
+    img: "https://images.unsplash.com/photo-1551434678-e076c223a692?q=80&w=600&auto=format&fit=crop",
+    icon: <Cpu size={20} />
+  },
+  { 
+    title: "Institutional Accountability", 
+    desc: "Named account managers. Audit-ready documentation. Service Level Agreement-grade response standards. Structured pricing. Consolidated billing. No opaque fees.",
+    img: "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?q=80&w=600&auto=format&fit=crop",
+    icon: <Users size={20} />
+  },
+  { 
+    title: "Intelligence Layer", 
+    desc: "Every shipment generates structured data: clearance timelines, temperature compliance, carrier performance. This intelligence refines corridor execution continuously.",
+    img: "https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?q=80&w=600&auto=format&fit=crop",
+    icon: <Zap size={20} />
+  },
+  { 
+    title: "Holdings-Grade Governance", 
+    desc: "Consylion Global Logistics Inc. operates as a division of Consylion Holdings Inc. — a structure that provides institutional governance, long-term capital orientation, and corporate permanence across all registered entities, including Consylion Global Logistics Ltd. in Nigeria.",
+    img: "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?q=80&w=600&auto=format&fit=crop",
+    icon: <Shield size={20} />
+  }
+].map((item, idx) => (
     <div key={idx} className="group relative h-[480px] overflow-hidden bg-navy border border-white/5">
       {/* Background Storyboard Image */}
       <img 
@@ -461,7 +511,7 @@ const Index = () => (
 
       {/* Structural Ghost Tracking Number instead of Icon Box */}
       <div className="absolute top-8 right-8 z-10 font-mono text-xs font-bold tracking-widest text-gold/40 group-hover:text-gold transition-colors duration-500">
-        // 0{idx + 1}
+        {item.icon}
       </div>
 
       {/* Dynamic Slide-Up Content Block */}
@@ -496,8 +546,18 @@ const Index = () => (
               "A temperature-sensitive shipment requiring continuous 2°C–4°C control across a multi-modal international movement."
             </p>
             <p className="font-body text-navy/80 text-base leading-relaxed">
-              Consylion executed the full operation — certified origin pickup, continuous ColdChain™ monitoring, pre-arrival CFIA documentation, first-pass clearance, and temperature-controlled last-mile delivery.
+Consylion executed the full operation — certified origin pickup, continuous ColdChain™ monitoring, pre-arrival Canadian Food Inspection Agency documentation, first-pass clearance, and temperature-controlled last-mile delivery.
             </p>
+
+            <li className="font-body text-sm text-foreground/70 flex items-start gap-2">
+                      <span className="text-accent mt-0.5">✓</span>Zero Deviations
+                    </li>
+            <li className="font-body text-sm text-foreground/70 flex items-start gap-2">
+                      <span className="text-accent mt-0.5">✓</span>100% product integrity.
+                    </li>
+            <li className="font-body text-sm text-foreground/70 flex items-start gap-2">
+                      <span className="text-accent mt-0.5">✓</span>Quarterly recurring shipments under a structured Business Account.
+                    </li>
             <div className="flex flex-wrap gap-4 pt-4">
               <Button variant="default" asChild><Link to="/case-studies">Read Full Case Study</Link></Button>
               <Button variant="outline" asChild><Link to="/contact">Start Your Shipment</Link></Button>
@@ -711,31 +771,37 @@ const CorridorScale = () => {
     { 
       label: "Air Freight", 
       value: "Consolidated and full-charter; IATA-certified origin handling; cold-chain air options.",
+      standard:"Pre-arrival Canada Border Services Agency filing; Track™ visibility from acceptance to delivery",
       icon: <Plane size={18} />
     },
     { 
       label: "Ocean Freight", 
-      value: "FCL and LCL; all major port operations; Bill of Lading management.",
+      value: "Full Container Load and Less than Container Load; all major port operations; Bill of Lading management",
+      standard:"Container tracking via Track™; inland coordination to final delivery point",
       icon: <Ship size={18} />
     },
     { 
       label: "Cold Chain", 
-      value: "Continuous 15-minute monitoring; CFIA and CBSA documentation auto-generated.",
+      value: "Continuous 15-minute monitoring; Canadian Food Inspection Agency and Canada Border Services Agency documentation auto-generated",
+      standard:"Zero-deviation target; threshold alerts; full temperature archive",
       icon: <Thermometer size={18} />
     },
     { 
       label: "Customs and Trade", 
-      value: "Dual-corridor brokerage; HS code classification; denied-party screening.",
+      value: "Dual-corridor brokerage; Harmonized System code classification; denied-party screening.",
+      standard:"98%+ first-pass clearance; pre-arrival filing standard",
       icon: <ShieldAlert size={18} />
     },
     { 
       label: "Warehousing", 
       value: "Origin consolidation; warehouse receipt; pick, pack, cross-dock.",
+      standard:"Inventory visibility via Connect™; full Docs™ integration",
       icon: <Warehouse size={18} />
     },
-    { 
-      label: "Last-Mile", 
-      value: "National coverage; cold-chain options; proof of delivery archived in Docs™.",
+    {
+      label: "Last-Mile",
+      value: "National coverage; cold-chain options; scheduled delivery",
+      standard:"Proof of delivery captured and archived in Docs™ within minutes of confirmation",
       icon: <Truck size={18} />
     },
   ];
@@ -763,7 +829,8 @@ const CorridorScale = () => {
               </p>
               <p>
                 Our operating model supports any origin, any destination, across air, ocean, cold chain, and last-mile networks — 
-                with institutional-grade execution at every stage.
+                with institutional-grade execution at every stage. We built for complexity so we could operate anywhere. The
+infrastructure is proven. The scalability is inherent.
               </p>
             </div>
           </div>
@@ -780,16 +847,12 @@ const CorridorScale = () => {
             </div>
             <div className="sm:col-span-8 p-8 flex flex-col justify-center space-y-3">
               <div className="flex items-center gap-3">
-                <span className="bg-navy text-gold font-mono font-bold text-[10px] tracking-widest px-2 py-1 uppercase">
-                  NG // CA
-                </span>
                 <h4 className="font-heading text-sm font-bold text-navy uppercase tracking-wider">
-                  Nigeria Origin Presence
+                  Nigeria Origin Presence — Consylion Global Logistics Ltd.
                 </h4>
               </div>
               <p className="font-body text-navy/70 text-xs leading-relaxed">
-                Consylion Global Logistics Inc. (Canada) and its Nigerian subsidiary Consylion Global Logistics Ltd. provide 
-                permanent, locally governed operations on both ends of the Nigeria–Canada trade corridor.
+                Consylion Global Logistics Inc. (Canada) and its Nigerian subsidiary Consylion Global Logistics Ltd. provide permanent, locally governed operations on both ends of the Nigeria–Canada trade corridor — delivering freight forwarding, customs clearing, warehousing, and last-mile execution with institutional-grade precision at origin and destination.
               </p>
             </div>
           </div>
@@ -853,11 +916,13 @@ const CorridorScale = () => {
                 <p className="text-navy/80 font-mono text-sm leading-relaxed pt-2">
                   {modules[activeModule].value}
                 </p>
+                <p className="font-mono italic text-gold/90 text-sm leading-relaxed pt-2">
+                  {modules[activeModule].standard}
+                </p>
               </div>
 
               <div className="pt-6 border-t border-divider/60 flex items-center justify-between font-mono text-[10px] text-navy/40 uppercase tracking-widest relative z-10">
                 <span>System Verified // Institutional Standard</span>
-                <span>Consylion OS V3.2</span>
               </div>
             </div>
 
