@@ -1,6 +1,5 @@
 import axios from "axios";
 
-// Access the base URL from your .env (VITE_API_URL=http://localhost:5000/api)
 const API_URL = import.meta.env.VITE_API_URL || "http://localhost:5000/api";
 
 export const api = axios.create({
@@ -27,4 +26,32 @@ export const authService = {
     api.post("/auth/verify-email", { email, otp }),
     
   login: (data: any) => api.post("/auth/login", data),
+  forgotPassword: (email: string) =>
+  api.post("/auth/forgot-password", { email }),
+
+resetPassword: (email: string, otp: string, password: string) =>
+  api.post("/auth/reset-password", { email, otp, password }),
+};
+
+// Dashboard / User related API calls
+
+export const userService = {
+  getProfile: () => api.get("/user"),
+};
+
+export const shipmentService = {
+ create: (data: any) => api.post("/shipment", data),
+  getMy: () => api.get("/shipment/my"),
+  getAll: (params?: any) => api.get("/shipment", { params }),
+  getByTracking: (trackingNumber: string) =>
+    api.get(`/admin/tracking/${trackingNumber}`),
+  getById:(id: string) =>
+    api.get(`/shipment/${id}`),
+};
+
+export const addressService = {
+  create: (data: any) => api.post("/user/address", data),
+  update: (id: string, data: any) =>
+    api.patch(`/user/address/${id}`, data),
+  get: (id: string) => api.get(`/user/address/${id}`),
 };

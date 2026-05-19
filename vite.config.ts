@@ -11,12 +11,30 @@ export default defineConfig(({ mode }) => ({
     hmr: {
       overlay: false,
     },
+    proxy: {
+  '/tomtom-proxy': { // This MUST match the beginning of your URL
+    target: 'https://api.tomtom.com',
+    changeOrigin: true,
+    rewrite: (path) => path.replace(/^\/tomtom-proxy/, ''),
+    secure: true,
   },
-  plugins: [react(), mode === "development" && componentTagger()].filter(Boolean),
+}, // This closing brace was missing
+  },
+  plugins: [
+    react(), 
+    mode === "development" && componentTagger()
+  ].filter(Boolean),
   resolve: {
     alias: {
       "@": path.resolve(__dirname, "./src"),
     },
-    dedupe: ["react", "react-dom", "react/jsx-runtime", "react/jsx-dev-runtime", "@tanstack/react-query", "@tanstack/query-core"],
+    dedupe: [
+      "react", 
+      "react-dom", 
+      "react/jsx-runtime", 
+      "react/jsx-dev-runtime", 
+      "@tanstack/react-query", 
+      "@tanstack/query-core"
+    ],
   },
 }));

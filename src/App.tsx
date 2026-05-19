@@ -18,6 +18,11 @@ import ScrollToTop from "./components/layout/ScrollToTop.tsx";
 import CursorTracker from "./components/layout/CursorTracker.tsx";
 import Legal from "./pages/Legal.tsx";
 import Auth from "./pages/app/Auth.tsx";
+import Dashboard from "./pages/app/Dashboard.tsx";
+import ProtectedRoute from "./components/ProtectedRoute.tsx";
+import Shipments from "./pages/app/Shipments.tsx";
+import ShipmentDetails from "./pages/app/ShipmentDetails.tsx";
+import TrackShipment from "./pages/app/TrackShipment.tsx";
 
 const queryClient = new QueryClient();
 
@@ -45,9 +50,15 @@ const App = () => (
           <Route path="*" element={<NotFound />} />
           {/* Application */}
           <Route path="/app/auth" element={<Auth />} />
-{/* Optional: Redirect legacy or direct /app/login paths */}
-<Route path="/app/login" element={<Auth defaultView="login" />} />
-<Route path="/app/register" element={<Auth defaultView="register" />} />
+          {/* Optional: Redirect legacy or direct /app/login paths */}
+          <Route path="/app/login" element={<Auth defaultView="login" />} />
+          <Route path="/app/register" element={<Auth defaultView="register" />} />
+          <Route path="/app/verify" element={<Auth defaultView="verify" />} />
+          
+          <Route path="/app/dashboard" element={<ProtectedRoute><Dashboard /></ProtectedRoute>} />
+          <Route path="/app/shipments" element={<ProtectedRoute><Shipments /></ProtectedRoute>} />
+          <Route path="/app/shipments/:id" element={<ProtectedRoute><ShipmentDetails /></ProtectedRoute>} />
+          <Route path="/app/track" element={<ProtectedRoute><TrackShipment /></ProtectedRoute>} />
         </Routes>
       </BrowserRouter>
     </TooltipProvider>
