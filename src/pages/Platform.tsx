@@ -44,11 +44,18 @@ const Platform = () => (
                   <p className="eyebrow mb-4 text-gold font-bold uppercase tracking-widest text-xs">The Consylion Logistics OS™</p>
           <h1 className="font-heading text-4xl md:text-5xl lg:text-6xl font-bold text-white leading-tight mb-6">
           The Operating <br /> <span className="italic text-gold/90">System of Trade.</span>
-        </h1>
-          <p className="font-body text-white/80 text-lg md:text-xl leading-relaxed max-w-2xl py-2">
-          The full-stack digital infrastructure that powers every shipment we execute. Not a tracking page, not a customer portal — the operational backbone of our entire logistics architecture.
-        </p>
-        <div className="flex gap-3 py-3">
+          </h1>
+          <div className="text-white/90 font-body text-lg md:text-xl mb-6 max-w-3xl leading-relaxed space-y-4">
+            <p>
+            The Consylion Logistics OS™ is the full-stack digital infrastructure that powers every shipment we execute. It is the operational backbone of our entire logistics architecture — connecting freight execution, customs coordination, cold chain monitoring, documentation, Enterprise Resource Planning and Warehouse Management System integration, and account finance into one unified system.</p>
+            <p className=" border-l border-gold/40 pl-4 font-mono font-bold text-sm italic text-gold/90 tracking-wider">
+                "Clients do not simply ship through Consylion."
+            </p>
+            <p className="text-white/80 text-base">
+              They operate their supply chains on Consylion — with the same visibility, intelligence, and control our internal coordination teams use to run global movements.
+              </p>
+          </div>
+          <div className="flex gap-3 py-3">
           <Button variant="hero" size="lg" asChild><Link to="/contact">Request Platform Access</Link></Button>
           <Button variant="hero-outline" size="lg" asChild><Link to="/contact">Book a Demonstration</Link></Button>
           </div>
@@ -158,17 +165,25 @@ const Platform = () => (
           </div>
         </div>
 
-        <div className="flex flex-col items-center mt-24">
-          <div className="h-20 w-px bg-gradient-to-b from-gold to-transparent mb-8" />
-          <Button 
-            size="lg" 
-            className="bg-navy hover:bg-gold hover:text-navy text-white font-bold rounded-none px-12 h-16 transition-all group"
-            asChild
-          >
-            <Link to="/contact" className="flex items-center gap-3">
+      </div>
+    </section>
+    <section className="py-24 bg-navy text-white text-center relative overflow-hidden">
+      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[1000px] h-[1000px] bg-gold/5 rounded-full blur-[120px] pointer-events-none" />
+      
+      <div className="container-wide relative z-10">
+          <h2 className="font-heading text-4xl md:text-6xl font-bold mb-8 italic text-gold">The Operating System of Trade is Ready</h2>
+        <p className="font-body text-white/60 text-lg max-w-2xl mx-auto mb-12">
+Consylion Logistics OS™ is the infrastructure beneath every shipment we manage — engineered for organizations that require precision, compliance, and complete visibility.
+        </p>
+        <div className="flex flex-wrap justify-center gap-4">
+          <Button size="lg" className="bg-gold text-navy hover:bg-white rounded-none px-12 h-16 font-bold" asChild>
+<Link to="/contact" className="flex items-center gap-3">
               Request Platform Access 
               <ArrowRight className="group-hover:translate-x-2 transition-transform" size={20} />
             </Link>
+          </Button>
+          <Button size="lg" variant="outline" className="border-white/20 text-white hover:bg-white hover:text-navy rounded-none px-12 h-16 font-bold" asChild>
+            <Link to="/business-accounts">Book a Demonstration</Link>
           </Button>
         </div>
       </div>

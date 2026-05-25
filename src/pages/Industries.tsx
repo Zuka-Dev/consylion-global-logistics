@@ -112,11 +112,7 @@ const Industries = () => (
               />
               <div className={`absolute inset-0 ${isEven ? 'bg-navy/10' : 'bg-gold/5'}`} />
               
-              <div className="absolute top-8 left-8 z-20">
-                <span className="bg-gold text-navy font-bold text-[10px] uppercase tracking-widest px-4 py-2">
-                  Sector {i + 1} // 06
-                </span>
-              </div>
+              
             </motion.div>
 
             {/* TEXT SIDE */}

@@ -2,7 +2,7 @@ import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import Layout from "@/components/layout/Layout";
-import { ShieldCheck, Globe, Scale, Fingerprint, Zap, Landmark, ArrowRight } from "lucide-react";
+import { ShieldCheck, Globe, Scale, Fingerprint, Zap, Landmark, ArrowRight, Eye, Activity, Layers } from "lucide-react";
 
 // Asset Imports
 import aboutHero from "@/assets/about-hero.jpg";
@@ -17,9 +17,9 @@ import pic19 from "@/assets/pic19.png";
 import pic18 from "@/assets/pic18.png";
 const values = [
   {img:pic17, name: "Precision", meaning: "Every document, milestone, and temperature log must be correct the first time.", icon: Fingerprint },
-  {img:pic6, name: "Visibility", meaning: "Clients see what we see — in real time, without delay or interpretation.", icon: Globe },
-  { img:pic7,name: "Accountability", meaning: "Named responsibility for every account, every shipment, every outcome.", icon: ShieldCheck },
-  { img:pic18,name: "Integrity", meaning: "Compliance is not optional. Documentation is not negotiable.", icon: Scale },
+  {img:"https://images.unsplash.com/photo-1593487063876-6814c04c665c?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D", name: "Visibility", meaning: "Clients see what we see — in real time, without delay or interpretation.", icon: Globe },
+  { img:"https://ceriusexecutives.com/wp-content/uploads/2020/10/Accountability-In-The-Workplace-1920x1280.jpg",name: "Accountability", meaning: "Named responsibility for every account, every shipment, every outcome.", icon: ShieldCheck },
+  { img:"https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTDKZ43DtvY_vgjoogF9MobWowxKnsgibtQ1w&s",name: "Integrity", meaning: "Compliance is not optional. Documentation is not negotiable.", icon: Scale },
   { img:pic19,name: "Scalability", meaning: "Infrastructure must grow without compromising quality.", icon: Zap },
   { img:pic16,name: "Permanence", meaning: "We build systems designed to last, not temporary solutions.", icon: Landmark },
 ];
@@ -64,9 +64,11 @@ const About = () => (
             We Orchestrate <br />
             <span className="italic text-gold/90">Global Trade.</span>
           </h1>
-          <p className="font-body text-white/70 text-lg md:text-xl leading-relaxed max-w-2xl mb-8">
-            Consylion Global Logistics™ is the trade execution infrastructure company built for the world’s most complex and strategically significant supply chains.
-          </p>
+          <p className="font-body text-white/70 text-lg md:text-xl leading-relaxed max-w-4xl mb-4">
+Consylion Global Logistics™ is the trade execution infrastructure company built for the world’s most complex and strategically significant supply chains. We operate at the intersection of logistics execution, digital systems engineering, and corridor-level intelligence — delivering a unified operating model that replaces fragmentation with orchestration          </p>
+         <p className=" border-l border-gold/40 pl-4 font-mono font-bold text-sm italic text-gold/90 tracking-wider mb-8">
+              "Our mandate is not to move freight. Our mandate is to run the system that moves global trade."
+            </p>
           <div className="flex flex-wrap gap-4">
             <Button className="bg-gold text-navy hover:bg-white rounded-none px-8 h-14 font-bold" asChild>
               <Link to="/platform">Explore the Platform</Link>
@@ -95,9 +97,7 @@ const About = () => (
             <p className="font-body text-charcoal/70 leading-relaxed mb-6">
               Consylion was founded on a simple premise: global trade requires infrastructure, not improvisation. We built a coherent, engineered, institutional-grade operating system that governs every stage of the shipment lifecycle.
             </p>
-            <p className="font-body font-bold text-navy italic">
-              "Our mandate is not to move freight. Our mandate is to run the system that moves global trade."
-            </p>
+            
           </motion.div>
 
           <motion.div 
@@ -114,7 +114,7 @@ const About = () => (
                 "Temperature-controlled logistics",
                 "Documentation and compliance",
                 "Last-mile delivery",
-                "ERP/WMS integration",
+                "Enterprise Resource Planning and Warehouse Management System integration",
                 "Financial governance and cost control"
               ].map((item, i) => (
                 <li key={i} className="flex items-start gap-3 font-body text-sm text-charcoal/80">
@@ -132,34 +132,103 @@ const About = () => (
     </section>
 
     {/* PURPOSE BANNER */}
-    <section className="relative py-32 overflow-hidden">
-      <img src={globalRoutes} alt="Global trade routes" className="absolute inset-0 w-full h-full object-cover grayscale" />
-      <div className="absolute inset-0 bg-navy/90" />
-      <div className="relative z-10 container-wide text-center">
-        <motion.div
-          initial={{ opacity: 0, scale: 0.95 }}
-          whileInView={{ opacity: 1, scale: 1 }}
-          viewport={{ once: true }}
-          className="max-w-4xl mx-auto"
-        >
-          <h2 className="font-heading text-3xl md:text-5xl font-bold text-white mb-8">
-            Raising the Global Standard of Logistics Execution.
-          </h2>
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
+    <section className="relative py-32 bg-navy text-white overflow-hidden border-t border-divider">
+      <div className="container-wide relative z-10">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-16 items-start">
+          
+          {/* Left Column: The Purpose Manifesto Statement */}
+          <div className="lg:col-span-5 space-y-8 sticky top-32">
+            <div className="space-y-3">
+              <span className="font-mono text-xs text-gold uppercase tracking-[0.3em] block">
+                Our Purpose
+              </span>
+              <h2 className="font-heading text-3xl md:text-5xl font-bold tracking-tight text-white uppercase leading-tight">
+                To Raise the <br />
+                Global Standard of <br />
+                <span className="text-gold">Logistics Execution.</span>
+              </h2>
+            </div>
+
+            <div className="space-y-4 font-body text-white/70 text-sm leading-relaxed border-l border-white/10 pl-6 py-2">
+              <p>
+                Global supply chains are becoming more regulated, more temperature-sensitive, more compliance-driven, and more operationally complex. Yet the logistics industry remains fragmented, inconsistent, and dependent on manual processes. Consylion exists to close that gap — permanently.
+              </p>
+            </div>
+
+            {/* Custom Signature Editorial Block containing the exact first bullet point definition */}
+            <div className="pt-4 border-t border-gold/20">
+              <span className="font-mono text-[10px] text-gold uppercase tracking-[0.2em] block mb-2">The Consylion Standard</span>
+              <p className="font-serif italic text-md text-gold leading-relaxed">
+                "Infrastructure — platform, protocol, and people operating as one system"
+              </p>
+              <p className="text-white/50 text-xs font-body mt-2">
+                Full-spectrum service lines unified under one platform and one standard
+              </p>
+            </div>
+          </div>
+
+          {/* Right Column: The Consylion Standard Storyboard Matrix */}
+          <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-2 bg-white/5 p-2 border border-white/10">
             {[
-              { label: "Infrastructure", alt: "Services" },
-              { label: "Visibility", alt: "Uncertainty" },
-              { label: "Compliance", alt: "Risk" },
-              { label: "Governance", alt: "Ad-hoc" }
-            ].map((item, i) => (
-              <div key={i} className="space-y-2">
-                <p className="text-gold font-bold uppercase tracking-widest text-xs">{item.label}</p>
-                <div className="h-px bg-white/20 w-12 mx-auto" />
-                <p className="text-white/40 text-[10px] uppercase">Not {item.alt}</p>
+              {
+                title: "Visibility",
+                desc: "Complete real-time visibility at every stage",
+                img: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=600&auto=format&fit=crop",
+                icon: <Eye size={18} />
+              },
+              {
+                title: "Compliance",
+                desc: "Institutional-grade compliance — first-submission standard",
+                img: "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?q=80&w=600&auto=format&fit=crop",
+                icon: <ShieldCheck size={18} />
+              },
+              {
+                title: "Execution discipline",
+                desc: "Execution discipline — coordinated, verified, and archived",
+                img: "https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?q=80&w=600&auto=format&fit=crop",
+                icon: <Activity size={18} />
+              },
+              {
+                title: "Institutional governance",
+                desc: "Named accountability at every account and every shipment",
+                img: "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?q=80&w=600&auto=format&fit=crop",
+                icon: <Landmark size={18} />
+              }
+            ].map((item, idx) => (
+              <div key={idx} className="group relative h-[380px] overflow-hidden bg-navy border border-white/5">
+                {/* Storyboard Background Image Layer */}
+                <img 
+                  src={item.img} 
+                  alt={item.title} 
+                  className="absolute inset-0 w-full h-full object-cover opacity-35 group-hover:opacity-15 group-hover:scale-105 transition-all duration-700 grayscale"
+                />
+                
+                {/* Cinematic Text-Shield Gradient */}
+                <div className="absolute inset-0 bg-gradient-to-t from-navy via-navy/60 to-transparent opacity-95" />
+                
+                {/* Top Metatag Anchor - Replaced numbers with corresponding Lucide Icons */}
+                <div className="absolute top-6 left-6 text-gold/50 group-hover:text-gold transition-colors duration-300">
+                  {item.icon}
+                </div>
+
+                {/* Interactive Dynamic Slide-Up Content Container */}
+                <div className="absolute inset-0 p-6 flex flex-col justify-end translate-y-6 group-hover:translate-y-0 transition-transform duration-500">
+                  <h3 className="text-white font-heading text-lg font-bold uppercase tracking-wider mb-2">
+                    {item.title}
+                  </h3>
+                  
+                  <p className="text-white/0 group-hover:text-white/60 font-body text-xs leading-relaxed transition-opacity duration-500 delay-75">
+                    {item.desc}
+                  </p>
+
+                  {/* Architecture Accent Line */}
+                  <div className="h-[2px] w-8 bg-gold mt-4 scale-x-0 group-hover:scale-x-100 transition-transform origin-left duration-500" />
+                </div>
               </div>
             ))}
           </div>
-        </motion.div>
+
+        </div>
       </div>
     </section>
 
@@ -241,10 +310,9 @@ const About = () => (
             <p className="text-gold font-bold uppercase tracking-widest text-xs mb-4">Consylion Holdings Inc.</p>
             <h2 className="font-heading text-3xl md:text-5xl text-white font-bold mb-8">Holdings-Grade Governance.</h2>
             <p className="font-body text-white/70 leading-relaxed mb-6">
-              Consylion Global Logistics Inc. is federally incorporated under the Canada Business Corporations Act. This structure provides long-term capital orientation, institutional governance, and enterprise-grade risk management.
-            </p>
+Consylion Global Logistics Inc. is federally incorporated under the Canada Business Corporations Act and provincially registered in Alberta, operating as a division of Consylion Holdings Inc. This structure provides long-term capital orientation, institutional governance, compliance discipline, strategic oversight, and enterprise-grade risk management across the full Consylion logistics network.</p>
             <p className="font-body text-white/70 leading-relaxed mb-8">
-              The three registered entities — <span className="italic text-gold/90">Consylion Holdings Inc., Consylion Global Logistics Inc. (Canada), and Consylion Global Logistics Ltd. (Nigeria)</span> — form a unified corporate structure designed for permanence.
+              The three registered entities — <span className="italic text-gold/90">Consylion Holdings Inc., Consylion Global Logistics Inc. (Canada), and Consylion Global Logistics Ltd. (Nigeria)</span> —  form a unified corporate structure designed for permanence, institutional accountability, and cross-border operational authority. This governance model ensures that our logistics infrastructure is built for permanence, not short-term optimization.
             </p>
           </motion.div>
         </div>
@@ -254,61 +322,85 @@ const About = () => (
       </div>
 
       {/* Nigerian Operations */}
-      <div className="grid lg:grid-cols-2 items-stretch overflow-hidden relative">
-  {/* Left Side: Image */}
-  <div className="relative min-h-[400px] lg:order-1 order-2">
-    <img 
-      src={pic2} 
-      alt="Nigerian Logistics Operations" 
-      className="absolute inset-0 w-full h-full object-cover grayscale-[20%]" 
-    />
-    <div className="absolute inset-0 bg-navy/20" />
-  </div>
-
-  {/* Right Side: Content with Ghost Watermark */}
-  <div className="p-12 lg:p-24 flex flex-col justify-center bg-ivory text-navy lg:order-2 order-1 relative overflow-hidden">
-    
-    {/* GHOST MAP WATERMARK */}
-    <div className="absolute right-[-10%] bottom-[-10%] w-2/3 opacity-[0.2] pointer-events-none select-none">
-      <img src="https://images-wixmp-ed30a86b8c4ca887773594c2.wixmp.com/f/2f70b0b4-f5dd-4cdb-8474-5b3ac75c2101/dghdyhm-eed6077b-1bb1-499d-bb59-9ab7ca5a525b.png?token=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ1cm46YXBwOjdlMGQxODg5ODIyNjQzNzNhNWYwZDQxNWVhMGQyNmUwIiwiaXNzIjoidXJuOmFwcDo3ZTBkMTg4OTgyMjY0MzczYTVmMGQ0MTVlYTBkMjZlMCIsIm9iaiI6W1t7InBhdGgiOiIvZi8yZjcwYjBiNC1mNWRkLTRjZGItODQ3NC01YjNhYzc1YzIxMDEvZGdoZHlobS1lZWQ2MDc3Yi0xYmIxLTQ5OWQtYmI1OS05YWI3Y2E1YTUyNWIucG5nIn1dXSwiYXVkIjpbInVybjpzZXJ2aWNlOmZpbGUuZG93bmxvYWQiXX0.cUIb4i8MaFRttEPppXQ3BDpuDnYzJ8gHf-EhlH4dOM8" alt="nig" />
+      <div className="grid grid-cols-1 lg:grid-cols-2 items-stretch overflow-hidden relative border-y border-divider">
+    {/* Left Side: Asymmetric High-Contrast Cinematic Image */}
+    <div className="relative min-h-[500px] lg:order-1 order-2 bg-navy">
+      <img 
+        src={pic2} 
+        alt="Nigerian Logistics Operations" 
+        className="absolute inset-0 w-full h-full object-cover grayscale-[20%]" 
+      />
+      <div className="absolute inset-0 bg-navy/20" />
+      {/* Top Left Structural Marker Frame Accent */}
+      <div className="absolute top-6 left-6 border-l border-t border-gold/40 w-12 h-12 pointer-events-none" />
     </div>
 
-    <motion.div 
-      initial={{ opacity: 0, x: 30 }} 
-      whileInView={{ opacity: 1, x: 0 }} 
-      viewport={{ once: true }}
-      className="relative z-10" // Ensures text stays above the ghost image
-    >
-      <p className="text-gold font-bold uppercase tracking-[0.3em] text-[10px] mb-4">
-        Lagos — Calgary Corridor
-      </p>
-      <h2 className="font-heading text-3xl md:text-5xl font-bold mb-8">
-        Nigerian Operations.
-      </h2>
-      <p className="font-body text-charcoal/70 leading-relaxed mb-8 text-lg">
-        Consylion Global Logistics Ltd. is our Nigerian-incorporated subsidiary, formally registered to execute the full spectrum of international and domestic logistics services within Nigeria.
-      </p>
+    {/* Right Side: Content with Ghost Map Watermark */}
+    <div className="p-12 lg:p-24 flex flex-col justify-center bg-ivory text-navy lg:order-2 order-1 relative overflow-hidden">
       
-      <div className="space-y-4">
-        <div className="flex gap-6 p-6 bg-white/60 backdrop-blur-sm border border-divider hover:border-gold transition-colors duration-500">
-          <Globe className="text-gold shrink-0" size={24} strokeWidth={1.5} />
-          <div>
-            <h4 className="text-xs font-bold uppercase tracking-widest mb-1">Operational Authority</h4>
-            <p className="text-sm font-body text-charcoal/80">Authorized for freight forwarding, haulage, customs clearing, and last-mile delivery.</p>
-          </div>
-        </div>
-        
-        <div className="flex gap-6 p-6 bg-white/60 backdrop-blur-sm border border-divider hover:border-gold transition-colors duration-500">
-          <Landmark className="text-gold shrink-0" size={24} strokeWidth={1.5} />
-          <div>
-            <h4 className="text-xs font-bold uppercase tracking-widest mb-1">Local Governance</h4>
-            <p className="text-sm font-body text-charcoal/80">Establishment of a permanent, locally governed operating presence at the origin end of the Nigeria–Canada trade corridor.</p>
-          </div>
-        </div>
+      {/* GHOST MAP WATERMARK */}
+      <div className="absolute right-[-10%] bottom-[-10%] w-2/3 opacity-[0.15] pointer-events-none select-none mix-blend-multiply">
+          <img src="https://images-wixmp-ed30a86b8c4ca887773594c2.wixmp.com/f/2f70b0b4-f5dd-4cdb-8474-5b3ac75c2101/dghdyhm-eed6077b-1bb1-499d-bb59-9ab7ca5a525b.png?token=eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ1cm46YXBwOjdlMGQxODg5ODIyNjQzNzNhNWYwZDQxNWVhMGQyNmUwIiwiaXNzIjoidXJuOmFwcDo3ZTBkMTg4OTgyMjY0MzczYTVmMGQ0MTVlYTBkMjZlMCIsIm9iaiI6W1t7InBhdGgiOiIvZi8yZjcwYjBiNC1mNWRkLTRjZGItODQ3NC01YjNhYzc1YzIxMDEvZGdoZHlobS1lZWQ2MDc3Yi0xYmIxLTQ5OWQtYmI1OS05YWI3Y2E1YTUyNWIucG5nIn1dXSwiYXVkIjpbInVybjpzZXJ2aWNlOmZpbGUuZG93bmxvYWQiXX0.cUIb4i8MaFRttEPppXQ3BDpuDnYzJ8gHf-EhlH4dOM8" alt="nig" />
       </div>
-    </motion.div>
+
+      <motion.div 
+        initial={{ opacity: 0, x: 30 }} 
+        whileInView={{ opacity: 1, x: 0 }} 
+        viewport={{ once: true }}
+        transition={{ duration: 0.6 }}
+        className="relative z-10 space-y-8"
+      >
+        <div>
+          <p className="text-gold font-mono font-bold uppercase tracking-[0.3em] text-[10px] mb-3">
+            Consylion Global Logistics Limited
+          </p>
+          <h2 className="font-heading text-3xl md:text-5xl font-bold tracking-tight text-navy capitalise">
+            Nigerian Operations — Consylion Global Logistics Ltd.
+          </h2>
+        </div>
+
+        {/* First Paragraph Definition Block */}
+        <p className="font-body text-navy/90 leading-relaxed text-sm bg-white/30 p-4 border-l-2 border-gold/40">
+          Consylion Global Logistics Ltd. is our Nigerian-incorporated subsidiary, operating as a division of Consylion Global Logistics Inc. and formally registered to execute the full spectrum of international and domestic logistics services within and through Nigeria. The entity operates under Nigerian law and is authorized to carry out freight forwarding, haulage, cargo handling, customs clearing and forwarding, import and export agency services, warehousing, storage, packaging, and distribution of goods and commodities.
+        </p>
+        
+        {/* Architectural Two-Part Sub-Bullet Structural Layout containing exact paragraph clauses */}
+        <div className="space-y-4">
+          
+          {/* Card Module 01: Scope Authority */}
+          <div className="flex gap-6 p-6 bg-white/60 backdrop-blur-sm border border-divider hover:border-gold/40 transition-colors duration-500">
+            <div className="text-gold shrink-0 pt-0.5">
+              <Scale size={20} strokeWidth={1.5} />
+            </div>
+            <div className="space-y-1">
+              <h4 className="text-[10px] font-mono font-bold uppercase tracking-widest text-navy/50">
+                Extended Scope and Operations
+              </h4>
+              <p className="text-xs font-body text-navy/80 leading-relaxed">
+                The subsidiary is further authorized to engage in supply chain management, procurement, and logistics consulting; operate courier, express delivery, and last-mile delivery services locally and internationally; enter into contracts, partnerships, and agency arrangements with local and international organizations; and acquire, lease, or own vehicles, vessels, aircraft, equipment, and facilities necessary for its operations.
+              </p>
+            </div>
+          </div>
+          
+          {/* Card Module 02: Strategic Architecture Placement */}
+          <div className="flex gap-6 p-6 bg-white/60 backdrop-blur-sm border border-divider hover:border-gold/40 transition-colors duration-500">
+            <div className="text-gold shrink-0 pt-0.5">
+              <Layers size={20} strokeWidth={1.5} />
+            </div>
+            <div className="space-y-1">
+              <h4 className="text-[10px] font-mono font-bold uppercase tracking-widest text-navy/50">
+                Corridor Governance Alignment
+              </h4>
+              <p className="text-xs font-body text-navy/80 leading-relaxed">
+                This Nigerian incorporation establishes a permanent, locally governed operating presence at the origin end of the Nigeria–Canada trade corridor — enabling customs coordination, freight origination, last-mile execution, and regulatory compliance to be managed with institutional precision from within Nigeria itself. Consylion Global Logistics Ltd. reports within the corporate structure of Consylion Global Logistics Inc., which in turn operates as a division of Consylion Holdings Inc.
+              </p>
+            </div>
+          </div>
+
+        </div>
+      </motion.div>
+    </div>
   </div>
-</div>
     </section>
 
     {/* VALUES SECTION */}

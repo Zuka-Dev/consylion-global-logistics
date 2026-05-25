@@ -215,7 +215,7 @@ const CaseStudies = () => (
       <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[1000px] h-[1000px] bg-gold/5 rounded-full blur-[120px] pointer-events-none" />
       
       <div className="container-wide relative z-10">
-        <h2 className="font-heading text-4xl md:text-6xl font-bold mb-8">
+        <h2 className="font-heading text-4xl md:text-6xl font-bold mb-8 text-white">
           The Infrastructure is Proven. <br />
           <span className="italic text-gold">Your Supply Chain Can Run On It.</span>
         </h2>

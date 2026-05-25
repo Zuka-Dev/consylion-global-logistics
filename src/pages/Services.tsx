@@ -12,39 +12,39 @@ const servicesList = [
   {
     eyebrow: "TIME-CRITICAL. PRECISION-EXECUTED.",
     title: "Air Freight at Institutional Standard",
-    desc: "Air freight is the backbone of time-sensitive global trade — but speed without coordination is risk. Consylion manages air freight as a complete movement, not a booking transaction.",
+    desc: "Air freight is the backbone of time-sensitive global trade — but speed without coordination is risk. Consylion manages air freight as a complete movement, not a booking transaction. From origin facility to final delivery, every stage is coordinated, documented, and visible in real time.",
     delivers: ["Consolidated and full-charter options", "IATA-certified cargo handling at origin", "Pre-arrival customs filing", "Real-time visibility via Track™", "Cold-chain air options with ColdChain™ monitoring"],
     idealFor: ["Perishables and pharmaceuticals", "High-value or high-urgency cargo", "Time-definite delivery windows", "Temperature-controlled shipments"],
     img: airFreight, cta: "Get a Quote for Air Freight",
   },
   {
     eyebrow: "VOLUME. RELIABILITY. GLOBAL REACH.",
-    title: "FCL and LCL Ocean Freight — Engineered for Predictability",
-    desc: "Ocean freight remains the most efficient mode for high-volume cargo — but only when documentation, coordination, and inland movement are executed with precision.",
-    delivers: ["FCL and LCL booking and management", "Port operations at global terminals", "Bill of Lading issuance and control", "Container tracking via Track™", "Inland rail and trucking coordination"],
+    title: "Full Container Load and Less than Container Load Ocean Freight — Engineered for Predictability",
+    desc: "Ocean freight remains the most efficient mode for high-volume cargo — but only when documentation, coordination, and inland movement are executed with precision. Consylion manages Full Container Load and Less than Container Load shipments as end-to-end operations, not isolated port-to-port movements",
+    delivers: ["Full Container Load and Less than Container Load booking and management", "Port operations at global terminals", "Bill of Lading issuance and control", "Container tracking via Track™", "Inland rail and trucking coordination","Exception management and proactive communication"],
     idealFor: ["Consumer goods and textiles in volume", "Industrial equipment and machinery", "Commodities and agricultural products", "Retail inventory programs"],
     img: oceanFreight, cta: "Get a Quote for Ocean Freight",
   },
   {
     eyebrow: "TEMPERATURE INTEGRITY. END-TO-END.",
     title: "Cold Chain Logistics Built for Zero Deviation",
-    desc: "Cold chain logistics is a specialized operating discipline. Consylion's infrastructure is engineered for industries where temperature control is mission-critical.",
-    delivers: ["Certified origin pickup and pre-conditioning", "Continuous ColdChain™ monitoring at 15-minute intervals", "Automated deviation alerts and escalation", "Regulatory documentation aligned with global standards", "Cold-chain last-mile delivery"],
+    desc: "Cold chain logistics is not a modification of standard freight — it is a specialized operating discipline. Consylion’s cold chain infrastructure is engineered for industries where temperature control is mission-critical and regulatory compliance is non-negotiable.",
+    delivers: ["Certified origin pickup and pre-conditioning","Temperature-controlled air and ocean freight", "Continuous ColdChain™ monitoring at 15-minute intervals", "Automated deviation alerts and escalation workflows", "Regulatory documentation aligned with global food and pharmaceutical standards", "Cold-chain last-mile delivery with proof of delivery and full temperature archive"],
     idealFor: ["Pharmaceuticals and biologics", "Perishable food products", "Biotech and life sciences", "Temperature-sensitive industrial materials"],
     img: coldChainImg, cta: "Request Cold Chain Coordination",
   },
   {
     eyebrow: "COMPLIANCE WITHOUT COMPROMISE.",
     title: "Customs and Trade — Precision at Every Border",
-    desc: "Customs is the point where logistics becomes compliance. Consylion ensures every shipment meets regulatory requirements on both ends of the movement.",
-    delivers: ["Dual-jurisdiction customs brokerage", "HS code classification and duty optimization", "Denied-party screening", "Pre-arrival filing and documentation review", "Integrated customs visibility through Track™"],
+    desc: "Customs is the point where logistics becomes compliance. Consylion’s customs and trade advisory service ensures that every shipment meets regulatory requirements on both ends of the movement — eliminating preventable holds, re-filings, and compliance exposure.",
+    delivers: ["Dual-jurisdiction customs brokerage", "Harmonized System code classification and duty optimization", "Denied-party screening and regulatory checks", "Pre-arrival filing and documentation review","First-submission accuracy standard", "Integrated customs visibility through Track™"],
     idealFor: ["Regulated industries: food, pharmaceutical, medical", "High-value cargo requiring compliance precision", "Dual-agency requirements", "First-time importers entering complex corridors"],
     img: "https://images.unsplash.com/photo-1580795478762-1f6b61f2fae7?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D", cta: "Speak to a Trade Specialist",
   },
   {
     eyebrow: "CONTROL. CONSOLIDATION. COORDINATION.",
     title: "Warehousing and Distribution — Integrated with the Platform",
-    desc: "Warehousing is not storage — it is a strategic control point. Consylion integrates origin consolidation, warehouse receipt, and distribution into the same operating system.",
+    desc: "Warehousing is not storage — it is a strategic control point. Consylion integrates origin consolidation, warehouse receipt, and distribution into the same operating system that manages freight, customs, and last-mile.",
     delivers: ["Origin consolidation and cargo preparation", "Warehouse receipt and inventory control", "Pick, pack, and cross-dock operations", "Cold-chain warehousing options", "Full visibility through Docs™ and Track™"],
     idealFor: ["Retail and e-commerce operators", "Food and beverage distributors", "Industrial supply chains", "Multi-SKU distribution programs"],
     img: warehouse, cta: "Request Warehousing Support",
@@ -52,9 +52,9 @@ const servicesList = [
   {
     eyebrow: "THE FINAL MILE. SAME STANDARD.",
     title: "National Last-Mile Delivery — Cold Chain Optional",
-    desc: "The final mile is where logistics becomes customer experience. Consylion delivers with the same precision and compliance standard applied to every other stage.",
-    delivers: ["National delivery coverage — all provinces and territories", "Cold-chain last-mile options", "Delivery scheduling and client notification", "Proof of delivery captured in Docs™", "Integrated billing and documentation"],
-    idealFor: ["Food and pharmaceutical delivery", "Retail distribution with confirmed windows", "B2B replenishment requiring POD", "Temperature-controlled final-mile"],
+    desc: "The final mile is where logistics becomes customer experience. Consylion’s last-mile network delivers with the same precision, visibility, and compliance standard applied to every other stage of the movement.",
+    delivers: ["National delivery coverage — all provinces and territories", "Cold-chain last-mile options with temperature continuity through delivery", "Delivery scheduling and client notification", "Proof of delivery captured in Docs™", "Integrated billing and documentation"],
+    idealFor: ["Food and pharmaceutical delivery", "Retail distribution with confirmed windows", "Business-to-business replenishment requiring proof of delivery and audit records", "Temperature-controlled final-mile"],
     img: lastMile, cta: "Arrange Last-Mile Delivery",
   },
 ];
@@ -197,12 +197,14 @@ const Services = () => (
       <div className="absolute inset-0 bg-navy/90 backdrop-blur-sm" />
       <div className="relative z-10 max-w-3xl px-6">
 <p className="font-heading text-xs font-bold uppercase tracking-[0.5em] text-gold mb-6">The Infrastructure is Ready</p>
-        <h2 className="text-white font-heading text-4xl md:text-6xl font-bold mb-8">Move at the Standard of Modern Trade</h2>
+        <h2 className="text-white font-heading text-4xl md:text-6xl font-bold mb-8">One Infrastrcture. Six capabilities. Global execution.
+</h2>
         <p className="text-white/60 font-body text-lg mb-10">
-          Ready to get started?</p>
+          Consylion’s service lines operate as a single, orchestrated system — powered by the Consylion Logistics OS™ and executed to institutional standard.</p>
         <div className="flex justify-center gap-4">
           <Button variant="hero" size="lg" asChild><Link to="/contact">Get a Quote</Link></Button>
           <Button variant="hero-outline" size="lg" asChild><Link to="/business-accounts">Open a Business Account</Link></Button>
+          <Button variant="hero-outline" size="lg" asChild><Link to="/platform">Explore the Platform</Link></Button>
         </div>
       </div>
     </section>
