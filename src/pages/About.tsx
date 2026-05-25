@@ -13,6 +13,7 @@ import pic17 from "@/assets/pic17.png";
 import pic6 from "@/assets/pic6.png";
 import pic7 from "@/assets/pic7.png";
 import pic16 from "@/assets/pic16.png";
+import pic23 from "@/assets/pic23.png";
 import pic19 from "@/assets/pic19.png";
 import pic18 from "@/assets/pic18.png";
 const values = [
@@ -326,7 +327,7 @@ Consylion Global Logistics Inc. is federally incorporated under the Canada Busin
     {/* Left Side: Asymmetric High-Contrast Cinematic Image */}
     <div className="relative min-h-[500px] lg:order-1 order-2 bg-navy">
       <img 
-        src={pic2} 
+        src={pic23} 
         alt="Nigerian Logistics Operations" 
         className="absolute inset-0 w-full h-full object-cover grayscale-[20%]" 
       />

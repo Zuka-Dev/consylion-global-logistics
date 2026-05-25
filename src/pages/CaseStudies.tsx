@@ -154,21 +154,21 @@ const CaseStudies = () => (
               points: ["Continuous temp logging", "Auto-generated Docs™"] 
             },
             { 
-              img: pic8, 
+              img: "https://images.unsplash.com/photo-1493946740644-2d8a1f1a6aff?q=80&w=1190&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D", 
               category: "Industrial", 
               title: "Supply Chain Stabilization", 
               outcome: "Lead time variability reduced by 42%. Production delays eliminated.",
               points: ["Track™ real-time tracing", "ERP Integration"] 
             },
             { 
-              img: pic9, 
+              img: "https://images.unsplash.com/photo-1627915589334-14a3c3e3a741?q=80&w=1237&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D", 
               category: "Retail", 
               title: "Distribution Optimization", 
               outcome: "Inventory accuracy increased. Delivery windows tightened. Costs reduced.",
               points: ["SKU-level visibility", "Docs™ POD Archive"] 
             },
             { 
-              img: pic10, 
+              img: "https://images.unsplash.com/photo-1607349913338-fca6f7fc42d0?q=80&w=1074&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D", 
               category: "Perishables", 
               title: "Regulatory Precision", 
               outcome: "Zero spoilage. First-submission compliance. Expanded seasonal volumes.",
