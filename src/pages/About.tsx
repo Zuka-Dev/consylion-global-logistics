@@ -16,6 +16,8 @@ import pic16 from "@/assets/pic16.png";
 import pic23 from "@/assets/pic23.png";
 import pic19 from "@/assets/pic19.png";
 import pic18 from "@/assets/pic18.png";
+import SectionHeading from "@/components/SectionHeading";
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 const values = [
   {img:pic17, name: "Precision", meaning: "Every document, milestone, and temperature log must be correct the first time.", icon: Fingerprint },
   {img:"https://images.unsplash.com/photo-1593487063876-6814c04c665c?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D", name: "Visibility", meaning: "Clients see what we see — in real time, without delay or interpretation.", icon: Globe },
@@ -24,7 +26,16 @@ const values = [
   { img:pic19,name: "Scalability", meaning: "Infrastructure must grow without compromising quality.", icon: Zap },
   { img:pic16,name: "Permanence", meaning: "We build systems designed to last, not temporary solutions.", icon: Landmark },
 ];
-
+const items = [
+    { title: "A Unified Operating System", desc: "Consolidating fragmented logistical networks, multi-modal workflows, and system data into a single, highly accountable environment." },
+    { title: "Institutional-Grade Governance", desc: "Rigorous corporate oversight, regulatory alignment, and risk mitigation strategies tailored for complex enterprise supply chains." },
+    { title: "Corridor-Level Intelligence", desc: "Deep operational insight, localized trade infrastructure networks, and strategic presence on critical international trade lanes." },
+    { title: "Digital-Physical Integration", desc: "Bridging real-world field logistics directly with core application layers using enterprise-grade sensors and software frameworks." },
+    { title: "Zero-Deviation Cold Chain", desc: "Continuous 15-minute climate logs, immediate threshold warnings, and automated environmental reporting for sensitive cargo." },
+    { title: "98%+ First-Pass Customs Clearance", desc: "Accelerated international import and export workflows leveraging meticulous pre-arrival document filing and classification architecture." },
+    { title: "Audit-Ready Documentation", desc: "Instantly generated, structural version-controlled document repositories accessible for compliance brokers and corporate regulators." },
+    { title: "Named Accountability", desc: "Complete transparency with verified ownership metrics tracking every shipment stage, event milestone, and physical handoff." }
+  ];
 const pillars = [
   { 
     name: "Platform Architecture", 
@@ -68,7 +79,7 @@ const About = () => (
           <p className="font-body text-white/70 text-lg md:text-xl leading-relaxed max-w-4xl mb-4">
 Consylion Global Logistics™ is the trade execution infrastructure company built for the world’s most complex and strategically significant supply chains. We operate at the intersection of logistics execution, digital systems engineering, and corridor-level intelligence — delivering a unified operating model that replaces fragmentation with orchestration          </p>
          <p className=" border-l border-gold/40 pl-4 font-mono font-bold text-sm italic text-gold/90 tracking-wider mb-8">
-              "Our mandate is not to move freight. Our mandate is to run the system that moves global trade."
+              "Our mandate is not to move freight.<br/>{" "} Our mandate is to run the system that moves global trade."
             </p>
           <div className="flex flex-wrap gap-4">
             <Button className="bg-gold text-navy hover:bg-white rounded-none px-8 h-14 font-bold" asChild>
@@ -302,6 +313,53 @@ Consylion Global Logistics™ is the trade execution infrastructure company buil
         </div>
       </div>
     </section>
+    {/* SECTION: GLOBAL STANDARD - STORYBOARD PATTERN */}
+    <section className="relative py-32 bg-cream overflow-hidden">
+
+      <div className="container-wide relative z-10">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-20 items-center">
+          
+          {/* Left Column: Narrative Content & Core Architecture */}
+          <div className="lg:col-span-6 space-y-8">
+            <div>
+              <SectionHeading 
+                eyebrow="Global Standard" 
+                title="Engineered for Complexity. Built for Scale." 
+                centered={false}
+                light={false}
+              />
+              <div className="mt-6 space-y-6 font-body text-navy/90 text-base leading-relaxed max-w-2xl">
+                <p>
+                  Consylion’s infrastructure was designed to perform in environments where precision is non-negotiable — high-regulation, high-temperature-sensitivity, high-documentation-burden supply chains. This foundation is not tied to a geography. It is tied to a standard.
+                </p>
+                <p>
+                  Our architecture scales horizontally across new corridors, new regulatory environments, new industries, new partners, and new volumes — without redesign or dilution of quality.
+                </p>
+              </div>
+            </div>
+
+            {/* High-Status Blockquote Frame */}
+            <div className="relative pl-6 border-l-2 border-gold/70 py-3 bg-navy/[0.02]">
+            <p className=" text-xl md:text-2xl font-normal italic tracking-wide text-gold font-serif leading-relaxed">
+                "We built for complexity so we could operate anywhere. The infrastructure is proven. The scalability is inherent."
+              </p>
+            </div>
+          </div>
+
+          {/* Right Column: Premium Frameless Image Container */}
+          <div className="lg:col-span-6 w-full h-[500px] relative group overflow-hidden shadow-2xl">
+            <img 
+              src="https://images.unsplash.com/photo-1603604342747-b285bb892e2f?q=80&w=1173&auto=format&fit=crop" 
+              alt="Consylion global infrastructure scale" 
+              className="w-full h-full object-cover opacity-60 grayscale group-hover:grayscale-0 group-hover:scale-110 transition-all duration-1000 ease-out"
+            />
+            {/* Ambient vignette overlay matching the premium design language */}
+            <div className="absolute inset-0 bg-gradient-to-t from-navy/40 via-transparent to-transparent pointer-events-none" />
+          </div>
+
+        </div>
+      </div>
+    </section>
     {/* GOVERNANCE & NIGERIAN OPERATIONS - ALTERNATING */}
     <section className="bg-white">
       {/* Canadian/Holdings Governance */}
@@ -309,7 +367,7 @@ Consylion Global Logistics™ is the trade execution infrastructure company buil
         <div className="p-12 lg:p-24 flex flex-col justify-center bg-navy text-white">
           <motion.div initial={{ opacity: 0, x: -30 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }}>
             <p className="text-gold font-bold uppercase tracking-widest text-xs mb-4">Consylion Holdings Inc.</p>
-            <h2 className="font-heading text-3xl md:text-5xl text-white font-bold mb-8">Holdings-Grade Governance.</h2>
+            <h2 className="font-heading text-3xl md:text-5xl text-white font-bold mb-8">Holdings-Grade Governance and Corporate Structure.</h2>
             <p className="font-body text-white/70 leading-relaxed mb-6">
 Consylion Global Logistics Inc. is federally incorporated under the Canada Business Corporations Act and provincially registered in Alberta, operating as a division of Consylion Holdings Inc. This structure provides long-term capital orientation, institutional governance, compliance discipline, strategic oversight, and enterprise-grade risk management across the full Consylion logistics network.</p>
             <p className="font-body text-white/70 leading-relaxed mb-8">
@@ -412,7 +470,7 @@ Consylion Global Logistics Inc. is federally incorporated under the Canada Busin
             Our Foundation
           </p>
           <h2 className="font-heading text-4xl md:text-5xl font-bold text-navy">
-            The Consylion Standard
+            The Consylion Values
           </h2>
         </div>
 
@@ -474,6 +532,79 @@ Consylion Global Logistics Inc. is federally incorporated under the Canada Busin
       </div>
     </section>
 
+    <section className="relative py-32 bg-navy overflow-hidden">
+      {/* Structural Background Ghost Watermark */}
+      <div className="absolute left-6 top-1/2 -translate-y-1/2 font-heading text-[12vw] font-black text-white/[0.01] tracking-widest select-none pointer-events-none uppercase">
+        GOVERNANCE // VALUE
+      </div>
+
+      <div className="container-wide relative z-10">
+        
+        {/* Top Segment: Asymmetric Section Heading and High-Status Quote */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 mb-24 items-end">
+          <div className="lg:col-span-12 text-center ">
+            <SectionHeading 
+              eyebrow="Why Organizations Choose Consylion" 
+              title="The Difference Is Structural." 
+              centered={true}
+              light={true}
+            />
+            <p className="text-white/60 font-body text-center mt-6 leading-relaxed">
+              Organizations choose Consylion for the underlying infrastructure, technical precision,<br /> and absolute corporate governance we deliver across every movement.
+            </p>
+          </div>
+          
+          
+        </div>
+
+        {/* Bottom Segment: Controlled Component Accordion Stack */}
+        <div className="max-w-4xl mx-auto border-t border-white/10">
+          <Accordion type="single" collapsible defaultValue="item-0" className="w-full divide-y divide-white/10">
+            {items.map((item, idx) => (
+              <AccordionItem 
+                key={idx} 
+                value={`item-${idx}`}
+                className="border-none group transition-colors duration-500 hover:bg-white/[0.01]"
+              >
+                {/* Trigger header manages its own open/close state transitions internally */}
+                <AccordionTrigger className="w-full py-8 flex items-center justify-between text-left px-4 hover:no-underline [&_svg]:hidden">
+                  <div className="flex items-center gap-8">
+                    {/* Monospaced Blueprint Index Indicator */}
+
+                    <h3 className="text-white font-heading text-lg md:text-xl font-bold uppercase tracking-wider group-data-[state=open]:text-gold group-hover:text-gold transition-colors duration-300">
+                      {item.title}
+                    </h3>
+                  </div>
+                  
+                  {/* Premium Cross-Mechanical Icon Customization */}
+                  <div className="relative w-6 h-6 flex items-center justify-center border border-white/10 group-data-[state=open]:border-gold/40 group-hover:border-gold/40 transition-colors duration-300 shrink-0">
+                    <div className="absolute w-3 h-[1px] bg-white/60 group-data-[state=open]:bg-gold group-hover:bg-gold transition-colors duration-300" />
+                    <div className="absolute w-[1px] h-3 bg-white/60 group-data-[state=open]:scale-y-0 group-hover:bg-gold transition-all duration-300 ease-in-out" />
+                  </div>
+                </AccordionTrigger>
+
+                {/* Content containment utilizing internal state-driven max-height transitions */}
+                <AccordionContent className="pb-8 pt-0 px-4 border-none">
+                  <div className="pl-16 md:pl-20 pr-4 md:pr-12">
+                    <p className="text-white/60 font-body text-sm md:text-base leading-relaxed max-w-2xl">
+                      {item.desc}
+                    </p>
+                  </div>
+                </AccordionContent>
+              </AccordionItem>
+            ))}
+          </Accordion>
+          <div className="lg:col-span-5 w-full text-center mt-6">
+            <div className="relative pl-6 border-l-2 border-gold/70 py-3 bg-white/[0.02] pr-4 border-y border-r border-white/5">
+              <p className="text-xl md:text-2xl font-normal italic tracking-wide text-gold font-serif leading-relaxed">
+                "This is logistics infrastructure."
+              </p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
     {/* FINAL FOOTER CTA */}
      <section className="relative h-[80vh] flex items-center justify-center text-center">
       <img src={pic2} alt="Lanes" className="absolute inset-0 w-full h-full object-cover" />
@@ -483,14 +614,18 @@ Consylion Global Logistics Inc. is federally incorporated under the Canada Busin
 <h2 className="text-white font-heading text-4xl md:text-6xl font-bold mb-8">          The Infrastructure of Global Trade.
         </h2>
         <p className="font-body text-white/60 mb-12 text-lg">
-          If your organization requires precision, compliance, and complete visibility — the infrastructure is ready.
-        </p>
+         Consylion is the institution behind the operating system that moves global supply chains.
+If your organization requires precision, compliance, and complete visibility — the infrastructure is ready.
+</p>
         <div className="flex flex-wrap justify-center gap-6">
           <Button size="lg" className="bg-gold text-navy hover:bg-white rounded-none px-12 h-16 font-bold flex items-center gap-2" asChild>
-            <Link to="/contact">Contact Our Team <ArrowRight size={18}/></Link>
+            <Link to="/track">Contact Our Team <ArrowRight size={18}/></Link>
           </Button>
           <Button variant="outline" size="lg" className="border-white/20 text-white hover:bg-white hover:text-navy rounded-none px-12 h-16 font-bold" asChild>
             <Link to="/business-accounts">Open Business Account</Link>
+          </Button>
+          <Button variant="outline" size="lg" className="border-white/20 text-white hover:bg-white hover:text-navy rounded-none px-12 h-16 font-bold" asChild>
+            <Link to="/contact">Contact Our Team</Link>
           </Button>
         </div>
       </div>

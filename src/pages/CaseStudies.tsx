@@ -3,15 +3,11 @@ import { Link } from "react-router-dom";
 import { motion, useInView, animate } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import Layout from "@/components/layout/Layout";
-import { ArrowRight, BarChart3, ShieldCheck, Thermometer, Globe, Zap } from "lucide-react";
+import { ArrowRight, BarChart3, ShieldCheck, Thermometer } from "lucide-react";
 
 // Asset Imports
-import globalRoutes from "@/assets/global-routes.jpg";
 import coldChain from "@/assets/cold-chain.jpg";
 import pic7 from "@/assets/pic7.png";
-import pic8 from "@/assets/pic8.png";
-import pic9 from "@/assets/pic9.png";
-import pic10 from "@/assets/pic10.png";
 
 // --- REUSABLE COUNTER COMPONENT ---
 const Counter = ({ value, duration = 2 }: { value: string; duration?: number }) => {
@@ -59,15 +55,17 @@ const CaseStudies = () => (
           className="max-w-4xl text-left"
         >
           <p className="font-body text-[10px] font-bold uppercase tracking-[0.4em] text-gold mb-6">
-            Real Operations. // Real Data. // Real Results.
+            REAL OPERATIONS | REAL DATA | REAL RESULTS
           </p>
           <h1 className="font-heading text-5xl md:text-7xl lg:text-8xl font-bold text-white leading-[1.1] mb-8">
             Execution You <br />
             <span className="italic text-gold/90">Can Verify.</span>
           </h1>
           <p className="font-body text-white/70 text-lg md:text-xl leading-relaxed max-w-2xl">
-            Consylion’s infrastructure is built to perform under the highest levels of regulatory pressure. 
-            Our case studies are documented records of execution, supported by full audit trails.
+            Consylion’s infrastructure is built to perform under the highest levels of regulatory, operational, and temperature-sensitive pressure. Our case studies are not marketing stories — they are documented records of execution, supported by platform data, compliance logs, and full audit trails.
+          </p>
+          <p className="font-body text-gold font-mono italic text-sm mt-4">
+            When logistics is treated as infrastructure, outcomes become predictable.
           </p>
         </motion.div>
       </div>
@@ -83,28 +81,49 @@ const CaseStudies = () => (
           viewport={{ once: true }}
           transition={{ duration: 0.8 }}
         >
-          <p className="text-gold font-bold uppercase tracking-widest text-[10px] mb-4">Featured Case Study — Cold Chain</p>
-          <h2 className="font-heading text-3xl md:text-5xl font-bold text-navy mb-8 leading-tight">
-            Zero Deviation Cold Chain — Documented End to End.
+          <p className="text-gold font-bold uppercase tracking-widest text-[10px] mb-4">FEATURED CASE STUDY — COLD CHAIN</p>
+          <h2 className="font-heading text-3xl md:text-5xl font-bold text-navy mb-4 leading-tight">
+            ZERO DEVIATION COLD CHAIN — DOCUMENTED END TO END
           </h2>
-          <p className="font-body text-charcoal/70 text-lg leading-relaxed mb-10">
-            A temperature-sensitive food shipment requiring continuous 2°C–4°C control across a multi-modal international movement involving certified origin pickup and air freight.
+          <h4 className="font-heading text-sm font-semibold text-navy/80 uppercase tracking-wider mb-8">
+            Cold Chain Integrity Across a Multi-Modal International Movement.
+          </h4>
+          <p className="font-body text-charcoal/70 text-base leading-relaxed mb-10">
+            A temperature-sensitive food shipment required continuous 2°C–4°C control across a multi-modal international movement involving certified origin pickup, air freight, customs coordination, and cold chain last-mile delivery.
           </p>
           
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-10">
             <div className="space-y-4">
               <h4 className="font-heading text-xs font-bold text-navy uppercase tracking-widest border-b border-divider pb-2">The Challenge</h4>
-              <p className="text-sm text-charcoal/60 font-body">Previous providers failed to maintain temperature continuity across multi-modal handoffs, triggering regulatory holds.</p>
+              <ul className="text-xs text-charcoal/60 font-body space-y-2 list-disc pl-4">
+                <li>Previous providers failed to maintain temperature continuity across multi-modal handoffs</li>
+                <li>Documentation errors triggered regulatory holds at border agencies</li>
+                <li>Multi-modal handoffs created repeated risk of deviation</li>
+                <li>Strict compliance requirements from food safety authorities</li>
+              </ul>
             </div>
             <div className="space-y-4">
-              <h4 className="font-heading text-xs font-bold text-navy uppercase tracking-widest border-b border-divider pb-2">The Approach</h4>
-              <p className="text-sm text-charcoal/60 font-body">Continuous ColdChain™ monitoring with 1,347 data points and pre-arrival documentation submitted 48h prior.</p>
+              <h4 className="font-heading text-xs font-bold text-navy uppercase tracking-widest border-b border-divider pb-2">Consylion’s Approach</h4>
+              <ul className="text-xs text-charcoal/60 font-body space-y-2 list-disc pl-4">
+                <li>Certified origin pickup and pre-conditioning to specification before departure</li>
+                <li>Continuous ColdChain™ monitoring — 1,347 data points logged across full transit</li>
+                <li>Pre-arrival documentation submitted 48 hours before landing</li>
+                <li>Real-time exception monitoring and escalation by coordination team</li>
+                <li>Cold chain last-mile delivery with proof of delivery and full temperature archive in Docs™</li>
+              </ul>
             </div>
           </div>
 
-          <Button className="bg-navy text-white hover:bg-gold hover:text-navy rounded-none px-10 h-16 font-bold uppercase tracking-widest text-[10px]" asChild>
-            <Link to="/contact">Discuss Your Shipment <ArrowRight size={14} className="ml-2" /></Link>
-          </Button>
+          <div className="flex flex-wrap gap-4 mt-8">
+            <Button className="bg-navy text-white hover:bg-gold hover:text-navy rounded-none px-8 h-14 font-bold uppercase tracking-widest text-[10px]" asChild>
+              <Link to="/contact" className="flex items-center gap-2">
+                Read Full Case Study <ArrowRight size={14} />
+              </Link>
+            </Button>
+            <Button variant="outline" className="rounded-none px-8 h-14 font-bold uppercase tracking-widest text-[10px] border-divider" asChild>
+              <Link to="/business-accounts">Open a Business Account</Link>
+            </Button>
+          </div>
         </motion.div>
 
         <div className="relative group">
@@ -118,17 +137,19 @@ const CaseStudies = () => (
           />
 
           {/* COUNTER BOX */}
-          <div className="absolute inset-x-0 bottom-0 p-8 grid grid-cols-3 gap-4 bg-navy text-white shadow-2xl translate-y-6 group-hover:translate-y-0 transition-transform duration-500">
+          <div className="absolute inset-x-0 bottom-0 p-8 grid grid-cols-5 gap-2 bg-navy text-white shadow-2xl translate-y-6 group-hover:translate-y-0 transition-transform duration-500">
             {[
-              { val: "1,347", label: "Data Points", icon: BarChart3 },
-              { val: "0", label: "Deviations", icon: Thermometer },
-              { val: "100%", label: "Integrity", icon: ShieldCheck },
+              { val: "0", label: "Temperature Deviations", icon: Thermometer },
+              { val: "1,347", label: "Data Points Logged", icon: BarChart3 },
+              { val: "100%", label: "Canada Border Services Agency Clearance", icon: ShieldCheck },
+              { val: "100%", label: "Canadian Food Inspection Agency Clearance", icon: ShieldCheck },
+              { val: "100%", label: "Product Integrity", icon: ShieldCheck },
             ].map((stat, idx) => (
-              <div key={idx} className="text-center">
-                <p className="font-heading text-2xl md:text-3xl font-bold text-gold">
-                  {stat.val === "0" ? "0" : <Counter value={stat.val} />}
+              <div key={idx} className="text-center border-r last:border-none border-white/10 px-1">
+                <p className="font-heading text-lg md:text-xl font-bold text-gold">
+                  {stat.val === "0" ? "Zero" : stat.val === "100%" && idx !== 4 ? "First-pass" : stat.val === "100%" ? "100%" : <Counter value={stat.val} />}
                 </p>
-                <p className="font-body text-[9px] uppercase tracking-widest text-white/50 mt-1">{stat.label}</p>
+                <p className="font-body text-[8px] uppercase tracking-wider text-white/50 mt-1 line-clamp-2 h-6">{stat.label}</p>
               </div>
             ))}
           </div>
@@ -140,7 +161,7 @@ const CaseStudies = () => (
     <section className="py-24 bg-ivory border-y border-divider">
       <div className="container-wide">
         <div className="text-center max-w-2xl mx-auto mb-20">
-          <p className="font-body text-[10px] font-bold text-gold uppercase tracking-[0.4em] mb-4 text-center">Ecosystem Records</p>
+          <p className="font-body text-[10px] font-bold text-gold uppercase tracking-[0.4em] mb-4 text-center">CASE STUDY GRID</p>
           <h2 className="font-heading text-3xl md:text-5xl font-bold text-navy">Execution Across Industries.</h2>
         </div>
 
@@ -148,31 +169,51 @@ const CaseStudies = () => (
           {[
             { 
               img: pic7, 
-              category: "Pharmaceutical", 
-              title: "Biologics Transport", 
-              outcome: "Zero deviations. Full audit archive. Approved for recurring clinical shipments.",
-              points: ["Continuous temp logging", "Auto-generated Docs™"] 
+              category: "Pharmaceutical Cold Chain", 
+              title: "BIOLOGICS TRANSPORT WITH ZERO DEVIATION PROTOCOL", 
+              outcome: "Outcome: Zero deviations. Full audit archive. Approved for recurring clinical shipments.",
+              points: [
+                "Continuous temperature logging throughout transit",
+                "Automated deviation alerts with escalation",
+                "Regulatory documentation auto-generated in Docs™",
+                "Cold chain last-mile delivery to certified facility"
+              ] 
             },
             { 
               img: "https://images.unsplash.com/photo-1493946740644-2d8a1f1a6aff?q=80&w=1190&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D", 
-              category: "Industrial", 
-              title: "Supply Chain Stabilization", 
-              outcome: "Lead time variability reduced by 42%. Production delays eliminated.",
-              points: ["Track™ real-time tracing", "ERP Integration"] 
+              category: "Industrial Supply Chain Stabilization", 
+              title: "PREDICTABLE LEAD TIMES FOR MANUFACTURING INPUTS", 
+              outcome: "Outcome: Lead time variability reduced by 42%. Production delays eliminated.",
+              points: [
+                "Full Container Load ocean freight with inland coordination",
+                "Real-time tracking and exception alerts via Track™",
+                "Structured documentation for industrial cargo",
+                "Connect™ integration with client Enterprise Resource Planning system"
+              ] 
             },
             { 
               img: "https://images.unsplash.com/photo-1627915589334-14a3c3e3a741?q=80&w=1237&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D", 
-              category: "Retail", 
-              title: "Distribution Optimization", 
-              outcome: "Inventory accuracy increased. Delivery windows tightened. Costs reduced.",
-              points: ["SKU-level visibility", "Docs™ POD Archive"] 
+              category: "Retail Distribution Optimization", 
+              title: "STOCK KEEPING UNIT-LEVEL VISIBILITY ACROSS MULTI-NODE MOVEMENTS", 
+              outcome: "Outcome: Inventory accuracy increased. Delivery windows tightened. Costs reduced.",
+              points: [
+                "Origin consolidation and export preparation",
+                "Warehouse receipt and cross-dock coordination",
+                "National distribution with proof of delivery archive in Docs™",
+                "Inventory data via Connect™"
+              ] 
             },
             { 
               img: "https://images.unsplash.com/photo-1607349913338-fca6f7fc42d0?q=80&w=1074&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D", 
-              category: "Perishables", 
-              title: "Regulatory Precision", 
-              outcome: "Zero spoilage. First-submission compliance. Expanded seasonal volumes.",
-              points: ["Pre-arrival CFIA filing", "Cold chain last-mile"] 
+              category: "Perishable Food Logistics", 
+              title: "LONG-DISTANCE COLD CHAIN WITH REGULATORY PRECISION", 
+              outcome: "Outcome: Zero spoilage. First-submission compliance. Expanded seasonal volumes.",
+              points: [
+                "Temperature-controlled air freight",
+                "Pre-arrival Canadian Food Inspection Agency documentation",
+                "Cold chain last-mile delivery",
+                "Full compliance archive"
+              ] 
             },
           ].map((cs, i) => (
             <motion.div 
@@ -180,7 +221,7 @@ const CaseStudies = () => (
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              className="group relative h-[500px] overflow-hidden bg-navy"
+              className="group relative h-[520px] overflow-hidden bg-navy"
             >
               <img 
                 src={cs.img} 
@@ -190,7 +231,7 @@ const CaseStudies = () => (
               
               <div className="absolute inset-0 p-12 flex flex-col justify-end z-10">
                 <p className="text-gold font-bold text-[10px] uppercase tracking-widest mb-2">{cs.category}</p>
-                <h3 className="font-heading text-2xl font-bold text-white mb-6 max-w-xs">{cs.title}</h3>
+                <h3 className="font-heading text-xl font-bold text-white mb-6 uppercase tracking-wider">{cs.title}</h3>
                 
                 <div className="space-y-2 mb-8 opacity-0 group-hover:opacity-100 transition-opacity duration-500 delay-100">
                   {cs.points.map((p, idx) => (
@@ -201,7 +242,7 @@ const CaseStudies = () => (
                 </div>
 
                 <div className="pt-6 border-t border-white/10 translate-y-4 group-hover:translate-y-0 transition-transform duration-500">
-                  <p className="font-body text-sm text-accent font-bold italic">{cs.outcome}</p>
+                  <p className="font-body text-sm text-accent font-bold italic text-gold/90">{cs.outcome}</p>
                 </div>
               </div>
             </motion.div>
@@ -216,18 +257,21 @@ const CaseStudies = () => (
       
       <div className="container-wide relative z-10">
         <h2 className="font-heading text-4xl md:text-6xl font-bold mb-8 text-white">
-          The Infrastructure is Proven. <br />
-          <span className="italic text-gold">Your Supply Chain Can Run On It.</span>
+          The Infrastructure is proven. <br />
+          <span className="italic text-gold">Your Supply Chain can run on it.</span>
         </h2>
         <p className="font-body text-white/60 text-lg max-w-2xl mx-auto mb-12">
-          Consylion delivers documented, repeatable, institutional-grade logistics execution across global industries and corridors.
+          Consylion delivers documented, repeatable, institutional-grade logistics execution across industries and corridors.
         </p>
         <div className="flex flex-wrap justify-center gap-4">
-          <Button size="lg" className="bg-gold text-navy hover:bg-white rounded-none px-12 h-16 font-bold" asChild>
+          <Button size="lg" className="bg-gold text-navy hover:bg-white rounded-none px-12 h-16 font-bold uppercase tracking-wider text-xs" asChild>
             <Link to="/contact">Start Your Shipment</Link>
           </Button>
-          <Button size="lg" variant="outline" className="border-white/20 text-white hover:bg-white hover:text-navy rounded-none px-12 h-16 font-bold" asChild>
-            <Link to="/business-accounts">Open Account</Link>
+          <Button size="lg" variant="outline" className="border-white/20 text-white hover:bg-white hover:text-navy rounded-none px-12 h-16 font-bold uppercase tracking-wider text-xs" asChild>
+            <Link to="/business-accounts">Open a Business Account</Link>
+          </Button>
+          <Button size="lg" variant="outline" className="border-white/20 text-white hover:bg-white hover:text-navy rounded-none px-12 h-16 font-bold uppercase tracking-wider text-xs" asChild>
+            <Link to="/platform">Explore the Platform</Link>
           </Button>
         </div>
       </div>

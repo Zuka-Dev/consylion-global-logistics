@@ -9,37 +9,43 @@ const CorridorScale = () => {
       label: "Air Freight", 
       value: "Consolidated and full-charter; IATA-certified origin handling; cold-chain air options.",
       standard: "Pre-arrival Canada Border Services Agency filing; Track™ visibility from acceptance to delivery",
-      icon: <Plane size={20} />
+      icon: <Plane size={20} />,
+      img:"https://images.unsplash.com/photo-1628354215124-dd0ab72828ac?q=80&w=1113&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
     },
     { 
       label: "Ocean Freight", 
       value: "Full Container Load and Less than Container Load; all major port operations; Bill of Lading management",
       standard: "Container tracking via Track™; inland coordination to final delivery point",
-      icon: <Ship size={20} />
+      icon: <Ship size={20} />,
+      img:"https://images.unsplash.com/photo-1606185540834-d6e7483ee1a4?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
     },
     { 
       label: "Cold Chain", 
       value: "Continuous 15-minute monitoring; Canadian Food Inspection Agency and Canada Border Services Agency documentation auto-generated",
       standard: "Zero-deviation target; threshold alerts; full temperature archive",
-      icon: <Thermometer size={20} />
+      icon: <Thermometer size={20} />,
+      img:"https://images.unsplash.com/photo-1720811559371-7b0ebd219127?q=80&w=1171&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
     },
     { 
       label: "Customs and Trade", 
       value: "Dual-corridor brokerage; Harmonized System code classification; denied-party screening.",
       standard: "98%+ first-pass clearance; pre-arrival filing standard",
-      icon: <ShieldAlert size={20} />
+      icon: <ShieldAlert size={20} />,
+      img:"https://images.unsplash.com/photo-1615992174118-9b8e9be025e7?q=80&w=2070&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
     },
     { 
       label: "Warehousing", 
       value: "Origin consolidation; warehouse receipt; pick, pack, cross-dock.",
       standard: "Inventory visibility via Connect™; full Docs™ integration",
-      icon: <Warehouse size={20} />
+      icon: <Warehouse size={20} />,
+      img:"https://images.unsplash.com/photo-1644079446600-219068676743?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
     },
     {
       label: "Last-Mile",
       value: "National coverage; cold-chain options; scheduled delivery",
       standard: "Proof of delivery captured and archived in Docs™ within minutes of confirmation",
-      icon: <Truck size={20} />
+      icon: <Truck size={20} />,
+      img:"https://images.unsplash.com/photo-1501700493788-fa1a4fc9fe62?q=80&w=1089&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
     },
   ];
 
@@ -90,58 +96,55 @@ const CorridorScale = () => {
           </div>
         </div>
 
-        {/* Bottom Segment: Editorial System Matrix */}
-        <div className="border-t border-navy/10 pt-12">
-          
-          {/* Clean 3-Column Layout Grid */}
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {modules.map((mod, idx) => (
-              <motion.div
-                key={idx}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.5, delay: idx * 0.05 }}
-                className="bg-gradient-to-b from-cream/30 to-cream/5 border border-divider p-8 lg:p-10 flex flex-col justify-between relative overflow-hidden group hover:border-gold/30 hover:bg-white transition-all duration-500 border-l-4 border-l-navy/20 hover:border-l-gold shadow-[0_4px_30px_rgba(0,0,0,0.01)] backdrop-blur-sm"
-              >
-                {/* Top-Right Decorative Fine Mechanical Circle Ring */}
-                <div className="absolute top-6 right-6 w-12 h-12 rounded-full border border-navy/[0.04] group-hover:border-gold/20 flex items-center justify-center transition-colors duration-500">
-                  <div className="w-8 h-8 rounded-full border border-dashed border-navy/[0.06] group-hover:border-gold/30 animate-[spin_20s_linear_infinite]" />
-                </div>
-
-                {/* Subtle Inline Large Watermark Background Icon */}
-                <div className="absolute right-4 bottom-4 text-navy/[0.01] scale-[4] pointer-events-none select-none group-hover:text-gold/[0.02] group-hover:scale-[4.2] transition-all duration-700 ease-out">
-                  {mod.icon}
-                </div>
-
-                <div className="space-y-6 relative z-10">
-                  {/* Icon Branding Container */}
-                  <div className="text-navy/80 group-hover:text-gold transition-colors duration-300">
-                    <div className="w-10 h-10 border border-navy/10 bg-white shadow-xs flex items-center justify-center group-hover:border-gold/30 group-hover:bg-gold/5 transition-all duration-500">
-                      {mod.icon}
-                    </div>
-                  </div>
-
-                  {/* Header */}
-                  <h3 className="text-lg font-heading font-bold text-navy uppercase tracking-widest group-hover:translate-x-1 transition-transform duration-300">
-                    {mod.label}
-                  </h3>
-                  
-                  {/* Detailed Specifications */}
-                  <div className="space-y-3">
-                    <p className="text-navy/70 font-body text-xs leading-relaxed min-h-[55px]">
-                      {mod.value}
-                    </p>
-
-                    <p className="font-mono italic text-gold/90 text-xs leading-relaxed pt-2 border-t border-divider/40">
-                      {mod.standard}
-                    </p>
+        {/* Bottom Segment: Storyboard Grid Pattern (No Gaps, Unified Frame) */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3 border border-navy/10 bg-cream/20">
+          {modules.map((mod, idx) => (
+            <motion.div
+              key={idx}
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.5, delay: idx * 0.05 }}
+              className="group relative h-[520px] overflow-hidden bg-navy border border-navy/5"
+            >
+              {/* Asset Layer */}
+              <img 
+                src={mod.img} 
+                className="absolute inset-0 w-full h-full object-cover opacity-40 grayscale group-hover:grayscale-0 group-hover:scale-110 transition-all duration-1000" 
+                alt={mod.label} 
+              />
+              
+              {/* Deep Premium Gradient Shield */}
+              <div className="absolute inset-0 bg-gradient-to-t from-navy via-navy/50 to-transparent opacity-95 group-hover:opacity-85 transition-opacity" />
+              
+              {/* Context Block Layer */}
+              <div className="absolute inset-0 p-10 flex flex-col justify-end translate-y-16 group-hover:translate-y-0 transition-transform duration-500">
+                
+                {/* Micro Tech Branding Badge */}
+                <div className="w-10 h-10 bg-gold/10 flex items-center justify-center mb-6 border border-gold/30">
+                  <div className="text-gold">
+                    {mod.icon}
                   </div>
                 </div>
+                
+                {/* Structural Heading */}
+                <h3 className="text-white font-heading text-2xl font-bold mb-4 uppercase tracking-wider">{mod.label}</h3>
+                
+                {/* Narrative Parameters */}
+                <p className="text-white/0 group-hover:text-white/80 font-body text-sm leading-relaxed transition-opacity duration-500 delay-100">
+                  {mod.value}
+                </p>
+                
+                {/* Operational Standard Label */}
+                <div className="mt-6 pt-4 border-t border-white/10 opacity-0 group-hover:opacity-100 transition-opacity duration-500 delay-150">
+                  <p className="font-mono italic text-gold/90 text-xs leading-relaxed">
+                    {mod.standard}
+                  </p>
+                </div>
 
-              </motion.div>
-            ))}
-          </div>
+              </div>
+            </motion.div>
+          ))}
         </div>
 
       </div>
@@ -150,3 +153,5 @@ const CorridorScale = () => {
 };
 
 export default CorridorScale;
+
+

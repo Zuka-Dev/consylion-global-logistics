@@ -9,6 +9,7 @@ const navLinks = [
   { label: "Platform", href: "/platform" },
   { label: "Services", href: "/services" },
   { label: "Industries", href: "/industries" },
+  { label: "Enterprise", href: "/business-accounts" },
   { label: "Case Studies", href: "/case-studies" },
   { label: "Insights", href: "/insights" },
   { label: "Contact", href: "/contact" },
@@ -58,7 +59,7 @@ const Navbar = () => {
           </Link>
 
           {/* Desktop Links (Holdings Style Hover) */}
-          <div className="hidden lg:flex items-center gap-8">
+          <div className="hidden lg:flex items-center gap-7">
             {navLinks.map((l) => (
               <Link
                 key={l.href}

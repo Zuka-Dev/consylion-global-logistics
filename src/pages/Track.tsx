@@ -7,10 +7,12 @@ import { MapPin, ShieldAlert, Thermometer, ChevronRight, UserPlus, PhoneCallIcon
 import globalRoutes from "@/assets/pic5.png";
 
 const trackingFeatures = [
-  { state: "In Transit", desc: "Live route visualization & milestones", icon: MapPin },
-  { state: "Customs", desc: "Filing reference & clearance windows", icon: ChevronRight },
-  { state: "Cold Chain", desc: "Real-time temperature telemetry", icon: Thermometer },
-  { state: "Exceptions", desc: "Instant alert & coordination status", icon: ShieldAlert },
+  { state: "In Transit", desc: "Map-based route visualization; real-time milestone timeline; dynamic Estimated Time of Arrival; mode badge; cold chain badge", icon: MapPin },
+  { state: "Customs Interface", desc: "Customs status badge; filing reference; estimated clearance window; exception support call to action", icon: ChevronRight },
+  { state: "Cleared — Last Mile", desc: "Carrier details; confirmed delivery window; cold chain temperature status", icon: Thermometer },
+  { state: "Delivered", desc: "Delivered badge with timestamp; proof of delivery link; document download access", icon: ShieldAlert },
+  { state: "Exception", desc: "Alert badge with description; coordination response status; direct support access", icon: ShieldAlert },
+  { state: "Not Found", desc: "Clear message; alternative search options; email, phone, and messaging call to actions", icon: Info },
 ];
 
 const Track = () => {
@@ -41,17 +43,16 @@ const Track = () => {
             className="max-w-3xl"
           >
             <p className="font-body text-[10px] font-bold uppercase tracking-[0.4em] text-gold mb-6">
-              Consylion Track™ // Infrastructure Visibility
+              REAL-TIME VISIBILITY THROUGH THE CONSYLION LOGISTICS OS™
             </p>
             
             <h1 className="font-heading text-5xl md:text-6xl font-bold text-white leading-tight mb-8">
-              Real-Time <br />
-              <span className="italic text-gold/90 text-4xl md:text-5xl">Institutional Visibility.</span>
+              Real-Time Visibility. <br />
+              <span className="italic text-gold/90 text-4xl md:text-5xl">Every Shipment. Every Milestone.</span>
             </h1>
             
             <p className="font-body text-white/70 text-lg leading-relaxed max-w-xl">
-              Access end-to-end shipment telemetry through the Consylion Logistics OS™. 
-              Every milestone is verified, time-stamped, and audited in real time.
+              Track your shipment through the Consylion Logistics OS™ — the same system our coordination teams use internally. Every milestone is verified, time-stamped, and updated in real time.
             </p>
           </motion.div>
         </div>
@@ -95,10 +96,29 @@ const Track = () => {
             {/* RIGHT: TRACKING CAPABILITIES */}
             <div className="lg:col-span-3">
               <div className="mb-12">
-                <h3 className="font-heading text-sm font-bold text-gold uppercase tracking-[0.3em] mb-4">OS™ Capabilities</h3>
-                <p className="font-body text-white/40 text-sm leading-relaxed">
-                  The platform provides more than a location marker. It delivers a comprehensive audit trail 
-                  of the shipment life cycle.
+                <h3 className="font-heading text-sm font-bold text-gold uppercase tracking-[0.3em] mb-4">Complete Visibility Includes:</h3>
+                <ul className="font-body text-white/60 text-sm space-y-3 list-none pl-0 mb-8">
+                  <li className="flex items-start gap-2">
+                    <span className="text-gold mt-1">▪</span> Real-time milestone updates — verified, not carrier-reported
+                  </li>
+                  <li className="flex items-start gap-2">
+                    <span className="text-gold mt-1">▪</span> Map-based route visualization with animated corridor display
+                  </li>
+                  <li className="flex items-start gap-2">
+                    <span className="text-gold mt-1">▪</span> Dynamic Estimated Time of Arrival recalculation based on live transit data
+                  </li>
+                  <li className="flex items-start gap-2">
+                    <span className="text-gold mt-1">▪</span> Customs status for both export and import clearance
+                  </li>
+                  <li className="flex items-start gap-2">
+                    <span className="text-gold mt-1">▪</span> Temperature status and compliance badge for cold chain cargo
+                  </li>
+                  <li className="flex items-start gap-2">
+                    <span className="text-gold mt-1">▪</span> Proof of delivery and full document access via Docs™ integration
+                  </li>
+                </ul>
+                <p className="font-body text-gold text-xs font-bold uppercase tracking-wider italic">
+                  This is not carrier-reported data. This is platform-verified operational intelligence.
                 </p>
               </div>
 

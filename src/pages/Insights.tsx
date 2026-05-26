@@ -6,12 +6,36 @@ import { ArrowRight, Search, Filter } from "lucide-react";
 import globalRoutes from "@/assets/last-mile.jpg";
 
 const categories = [
-  { name: "All", focus: "All intelligence reports" },
-  { name: "Trade Strategy", focus: "Macro trends, corridor analysis, and emerging risks" },
-  { name: "Cold Chain", focus: "Temperature integrity and monitoring protocols" },
-  { name: "Import Readiness", focus: "Documentation and border agency preparation" },
-  { name: "Logistics Technology", focus: "Platform architecture and API integration" },
-  { name: "Operational Excellence", focus: "Execution discipline and cost optimization" },
+  { 
+    name: "All", 
+    focus: "All intelligence reports",
+    img: "https://images.unsplash.com/photo-1451187580459-43490279c0fa?q=80&w=1172&auto=format&fit=crop" 
+  },
+  { 
+    name: "Trade Strategy", 
+    focus: "Macro trends, corridor analysis, regulatory shifts, and emerging supply chain risks",
+    img: "https://images.unsplash.com/photo-1578575437130-527eed3abbec?q=80&w=1170&auto=format&fit=crop" 
+  },
+  { 
+    name: "Cold Chain", 
+    focus: "Temperature integrity, compliance standards, monitoring protocols, and deviation prevention",
+    img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcROMKd5qyv8UaIYpqjKskrtYRDhF-EAQK7W9Q&s" 
+  },
+  { 
+    name: "Import Readiness", 
+    focus: "Documentation, customs classification, border agency preparation, and first-pass clearance",
+    img: "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?q=80&w=1170&auto=format&fit=crop" 
+  },
+  { 
+    name: "Logistics Technology", 
+    focus: "Platform architecture, Application Programming Interface integration, digital orchestration, and supply chain automation",
+    img: "https://images.unsplash.com/photo-1551434678-e076c223a692?q=80&w=1170&auto=format&fit=crop" 
+  },
+  { 
+    name: "Operational Excellence", 
+    focus: "Execution discipline, exception management, carrier performance, and cost optimization",
+    img: "https://images.unsplash.com/photo-1521898284481-a5ec348cb555?q=80&w=1170&auto=format&fit=crop" 
+  },
 ];
 
 const articles = [
@@ -67,18 +91,23 @@ const Insights = () => {
     return articles.filter(a => a.category === activeFilter);
   }, [activeFilter]);
 
+  // Exclude "All" to strictly show editorial focus modules
+  const editorialCategories = useMemo(() => {
+    return categories.filter(c => c.name !== "All");
+  }, []);
+
   return (
     <Layout>
       {/* 01. HERO */}
-  <section className="relative min-h-[60vh] flex items-center justify-start overflow-hidden">
+      <section className="relative min-h-[60vh] flex items-center justify-start overflow-hidden">
         <img 
           src={globalRoutes} 
           alt="Intelligence Desk" 
           className="absolute inset-0 w-full h-full object-cover grayscale-[30%] scale-105" 
         />
-      <div className="absolute inset-0 bg-gradient-to-r from-navy via-navy/85 to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-r from-navy via-navy/85 to-transparent" />
         
-      <div className="relative z-10 container-wide py-20 w-full">
+        <div className="relative z-10 container-wide py-20 w-full">
           <motion.div 
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
@@ -86,21 +115,90 @@ const Insights = () => {
             className="max-w-3xl"
           >
             <p className="font-body text-[10px] font-bold uppercase tracking-[0.4em] text-gold mb-6">
-              Consylion Intelligence Desk
+              THE CONSYLION INTELLIGENCE DESK
             </p>
             <h1 className="font-heading text-5xl md:text-6xl font-bold text-white leading-tight mb-8">
               Trade Intelligence. <br />
               <span className="italic text-gold/90 text-4xl md:text-5xl">Delivered with Institutional Depth.</span>
             </h1>
-            <p className="font-body text-white/70 text-lg leading-relaxed max-w-xl">
-              Analysis, regulatory updates, and operational guidance informed by real-world 
-              data from the Consylion Logistics OS™.
+            <p className="font-body text-white/70 text-lg leading-relaxed max-w-2xl mb-8">
+              The Consylion Intelligence Desk provides analysis, regulatory updates, and operational guidance for organizations navigating complex international trade environments. Our insights are written by logistics, compliance, and supply chain specialists — informed by real operational data from the Consylion Logistics OS™.
             </p>
+            <div className="flex flex-wrap gap-4">
+              <Button variant="hero" size="xl" className="px-10" onClick={() => {
+                document.getElementById("articles-grid")?.scrollIntoView({ behavior: "smooth" });
+              }}>
+                View All Articles
+              </Button>
+              <Button variant="hero-outline" size="xl" className="px-10" onClick={() => {
+                document.getElementById("subscribe-section")?.scrollIntoView({ behavior: "smooth" });
+              }}>
+                Subscribe to Updates
+              </Button>
+            </div>
           </motion.div>
         </div>
       </section>
 
-      {/* 02. FILTER BAR */}
+      {/* 02. CATEGORIES STORYBOARD FRAMEWORK */}
+      <section className="py-24 bg-white border-b border-divider">
+        <div className="container-wide">
+          <div className="mb-20">
+            <p className="font-body text-[10px] font-bold text-gold uppercase tracking-[0.4em] mb-4">EDITORIAL STRUCTURE</p>
+            <h2 className="font-heading text-4xl font-bold text-navy">Intelligence Framework.</h2>
+          </div>
+
+          <div className="space-y-1">
+            {editorialCategories.map((c, i) => (
+              <motion.div 
+                key={c.name}
+                initial={{ opacity: 0, x: -20 }}
+                whileInView={{ opacity: 1, x: 0 }}
+                viewport={{ once: true }}
+                className="flex flex-col md:flex-row items-stretch h-auto md:h-48 group border-b border-divider"
+              >
+                {/* Image Segment */}
+                <div className="w-full md:w-1/3 relative overflow-hidden h-48 md:h-full">
+                  <img 
+                    src={c.img} 
+                    alt={c.name} 
+                    className="absolute inset-0 w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-700" 
+                  />
+                  <div className="absolute inset-0 bg-navy/20 group-hover:bg-transparent transition-colors" />
+                </div>
+
+                {/* Text Segment */}
+                <div className="w-full md:w-2/3 bg-white p-10 flex flex-col justify-center transition-colors group-hover:bg-navy">
+                  <div className="flex items-center gap-6">
+                    <span className="font-heading text-4xl font-bold text-gold/20 group-hover:text-gold/40">0{i+1}</span>
+                    <div className="flex-1 flex flex-col md:flex-row md:items-center justify-between gap-4">
+                      <div>
+                        <h3 className="font-heading text-xl font-bold text-navy group-hover:text-gold transition-colors mb-2">
+                          {c.name}
+                        </h3>
+                        <p className="font-body text-charcoal/60 group-hover:text-white/60 text-sm leading-relaxed max-w-xl">
+                          {c.focus}
+                        </p>
+                      </div>
+                      <button 
+                        onClick={() => {
+                          setActiveFilter(c.name);
+                          document.getElementById("articles-grid")?.scrollIntoView({ behavior: "smooth" });
+                        }}
+                        className="text-[10px] font-bold uppercase tracking-widest text-gold opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center gap-2 shrink-0"
+                      >
+                        Filter Intel <ArrowRight size={12} />
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </motion.div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 03. FILTER BAR */}
       <section className="sticky top-20 z-40 bg-white border-b border-divider shadow-sm">
         <div className="container-wide py-4">
           <div className="flex flex-col md:flex-row items-center justify-between gap-6">
@@ -127,9 +225,16 @@ const Insights = () => {
         </div>
       </section>
 
-      {/* 03. ARTICLES GRID */}
-      <section className="py-24 bg-ivory min-h-[800px]">
+      {/* 04. ARTICLES GRID */}
+      <section id="articles-grid" className="py-24 bg-ivory min-h-[800px]">
         <div className="container-wide">
+          <div className="mb-12">
+            <p className="font-body text-[10px] font-bold text-gold uppercase tracking-[0.4em] mb-4">FILTERED INTELLIGENCE</p>
+            <h2 className="font-heading text-3xl font-bold text-navy">
+              {activeFilter === "All" ? "All Briefings & Reports" : `${activeFilter} Reports`}
+            </h2>
+          </div>
+
           <motion.div 
             layout
             className="grid md:grid-cols-2 lg:grid-cols-3 gap-10"
@@ -189,8 +294,8 @@ const Insights = () => {
         </div>
       </section>
 
-      {/* 04. NEWSLETTER / FOOTER CTA */}
-      <section className="py-24 bg-navy text-white text-center border-t border-gold/20">
+      {/* 05. NEWSLETTER / FOOTER CTA */}
+      <section id="subscribe-section" className="py-24 bg-navy text-white text-center border-t border-gold/20">
         <div className="container-wide max-w-2xl">
           <p className="font-body text-gold text-xs font-bold uppercase tracking-widest mb-6">Stay Informed</p>
           <h2 className="font-heading text-3xl text-white md:text-4xl font-bold mb-8">
