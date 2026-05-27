@@ -49,9 +49,12 @@ const Footer = () => {
                 "ColdChain™", "Docs™", "Connect™", "Billing™"
               ].map((item) => (
                 <li key={item}>
-                  <span className="font-body text-sm text-primary-foreground/60 transition-all duration-200 hover:text-gold cursor-default">
+                  <Link
+                    to="/platform"
+                    className="font-body text-sm text-primary-foreground/60 transition-all duration-200 hover:text-gold hover:pl-1"
+                  >
                     {item}
-                  </span>
+                  </Link>
                 </li>
               ))}
             </ul>

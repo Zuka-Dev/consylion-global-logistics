@@ -88,10 +88,11 @@ const Services = () => (
           </h1>
           
           <p className="font-body text-white/80 text-lg md:text-xl leading-relaxed max-w-2xl">
-            Consylion's service lines are components of a unified logistics infrastructure — 
-            each executed through the Consylion Logistics OS™, each governed by the same 
-            institutional standard.
+            Consylion’s service lines are not a menu of disconnected offerings. They are components of a unified logistics infrastructure — each executed through the Consylion Logistics OS™, each governed by the same institutional standard, and each designed to operate in the world’s most demanding supply chains.
           </p>
+                      <p className="border-l border-gold/40 pl-4 font-mono font-bold text-sm italic text-gold/90 tracking-wider mt-8">
+Clients do not coordinate between vendors. They operate within a single, orchestrated system.
+</p>
         </div>
       </div>
     </section>

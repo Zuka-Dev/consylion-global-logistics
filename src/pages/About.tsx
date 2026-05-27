@@ -18,6 +18,7 @@ import pic19 from "@/assets/pic19.png";
 import pic18 from "@/assets/pic18.png";
 import SectionHeading from "@/components/SectionHeading";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
+import StructuralDifferenceSlider from "@/components/StructuralDifferenceSlider";
 const values = [
   {img:pic17, name: "Precision", meaning: "Every document, milestone, and temperature log must be correct the first time.", icon: Fingerprint },
   {img:"https://images.unsplash.com/photo-1593487063876-6814c04c665c?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D", name: "Visibility", meaning: "Clients see what we see — in real time, without delay or interpretation.", icon: Globe },
@@ -109,7 +110,9 @@ Consylion Global Logistics™ is the trade execution infrastructure company buil
             <p className="font-body text-charcoal/70 leading-relaxed mb-6">
               Consylion was founded on a simple premise: global trade requires infrastructure, not improvisation. We built a coherent, engineered, institutional-grade operating system that governs every stage of the shipment lifecycle.
             </p>
-            
+                                  <p className="border-l border-gold/40 pl-4 font-mono font-bold text-sm italic text-gold/90 tracking-wider">
+We are the operating system of trade.
+</p>
           </motion.div>
 
           <motion.div 
@@ -136,7 +139,7 @@ Consylion Global Logistics™ is the trade execution infrastructure company buil
               ))}
             </ul>
             <div className="mt-8 pt-6 border-t border-divider">
-              <p className="font-heading text-xs font-bold text-gold uppercase tracking-tighter">Powered By Consylion Logistics OS™</p>
+              <p className="font-heading text-xs font-bold text-gold uppercase tracking-tighter">All unified through the Consylion Logistics OS™</p>
             </div>
           </motion.div>
         </div>
@@ -208,35 +211,43 @@ Consylion Global Logistics™ is the trade execution infrastructure company buil
               }
             ].map((item, idx) => (
               <div key={idx} className="group relative h-[380px] overflow-hidden bg-navy border border-white/5">
-                {/* Storyboard Background Image Layer */}
-                <img 
-                  src={item.img} 
-                  alt={item.title} 
-                  className="absolute inset-0 w-full h-full object-cover opacity-35 group-hover:opacity-15 group-hover:scale-105 transition-all duration-700 grayscale"
-                />
-                
-                {/* Cinematic Text-Shield Gradient */}
-                <div className="absolute inset-0 bg-gradient-to-t from-navy via-navy/60 to-transparent opacity-95" />
-                
-                {/* Top Metatag Anchor - Replaced numbers with corresponding Lucide Icons */}
-                <div className="absolute top-6 left-6 text-gold/50 group-hover:text-gold transition-colors duration-300">
-                  {item.icon}
-                </div>
+  {/* Storyboard Background Image Layer */}
+  <img 
+    src={item.img} 
+    alt={item.title} 
+    className="absolute inset-0 w-full h-full object-cover opacity-35 group-hover:opacity-15 group-hover:scale-105 transition-all duration-700 grayscale"
+  />
+  
+  {/* Cinematic Text-Shield Gradient */}
+  <div className="absolute inset-0 bg-gradient-to-t from-navy via-navy/60 to-transparent opacity-95" />
+  
+  {/* Top Metatag Anchor - Replaced numbers with corresponding Lucide Icons */}
+  <div className="absolute top-6 left-6 text-gold/50 group-hover:text-gold transition-colors duration-300">
+    {item.icon}
+  </div>
 
-                {/* Interactive Dynamic Slide-Up Content Container */}
-                <div className="absolute inset-0 p-6 flex flex-col justify-end translate-y-6 group-hover:translate-y-0 transition-transform duration-500">
-                  <h3 className="text-white font-heading text-lg font-bold uppercase tracking-wider mb-2">
-                    {item.title}
-                  </h3>
-                  
-                  <p className="text-white/0 group-hover:text-white/60 font-body text-xs leading-relaxed transition-opacity duration-500 delay-75">
-                    {item.desc}
-                  </p>
+  {/* Interactive Dynamic Slide-Up Content Container */}
+  <div className="absolute inset-0 p-6 flex flex-col justify-end translate-y-6 group-hover:translate-y-0 transition-transform duration-500">
+    
+    {/* FIX: Title block explicitly locked to a 2-line height baseline. 
+       This prevents 1-line titles from falling lower than 2-line titles. */}
+    <div className="w-full min-h-[56px] flex flex-col justify-start mb-2">
+      <h3 className="text-white font-heading text-lg font-bold uppercase tracking-wider line-clamp-2 leading-snug">
+        {item.title}
+      </h3>
+    </div>
+    
+    {/* Bounding wrapper keeps varying description text out of the card's main flex flow */}
+    <div className="relative min-h-[65px]">
+      <p className="text-white/0 group-hover:text-white/60 font-body text-xs leading-relaxed transition-opacity duration-500 delay-75 absolute top-0 left-0 right-0">
+        {item.desc}
+      </p>
+    </div>
 
-                  {/* Architecture Accent Line */}
-                  <div className="h-[2px] w-8 bg-gold mt-4 scale-x-0 group-hover:scale-x-100 transition-transform origin-left duration-500" />
-                </div>
-              </div>
+    {/* Architecture Accent Line */}
+    <div className="h-[2px] w-8 bg-gold mt-4 scale-x-0 group-hover:scale-x-100 transition-transform origin-left duration-500" />
+  </div>
+</div>
             ))}
           </div>
 
@@ -532,79 +543,9 @@ Consylion Global Logistics Inc. is federally incorporated under the Canada Busin
       </div>
     </section>
 
-    <section className="relative py-32 bg-navy overflow-hidden">
-      {/* Structural Background Ghost Watermark */}
-      <div className="absolute left-6 top-1/2 -translate-y-1/2 font-heading text-[12vw] font-black text-white/[0.01] tracking-widest select-none pointer-events-none uppercase">
-        GOVERNANCE // VALUE
-      </div>
-
-      <div className="container-wide relative z-10">
-        
-        {/* Top Segment: Asymmetric Section Heading and High-Status Quote */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 mb-24 items-end">
-          <div className="lg:col-span-12 text-center ">
-            <SectionHeading 
-              eyebrow="Why Organizations Choose Consylion" 
-              title="The Difference Is Structural." 
-              centered={true}
-              light={true}
-            />
-            <p className="text-white/60 font-body text-center mt-6 leading-relaxed">
-              Organizations choose Consylion for the underlying infrastructure, technical precision,<br /> and absolute corporate governance we deliver across every movement.
-            </p>
-          </div>
-          
-          
-        </div>
-
-        {/* Bottom Segment: Controlled Component Accordion Stack */}
-        <div className="max-w-4xl mx-auto border-t border-white/10">
-          <Accordion type="single" collapsible defaultValue="item-0" className="w-full divide-y divide-white/10">
-            {items.map((item, idx) => (
-              <AccordionItem 
-                key={idx} 
-                value={`item-${idx}`}
-                className="border-none group transition-colors duration-500 hover:bg-white/[0.01]"
-              >
-                {/* Trigger header manages its own open/close state transitions internally */}
-                <AccordionTrigger className="w-full py-8 flex items-center justify-between text-left px-4 hover:no-underline [&_svg]:hidden">
-                  <div className="flex items-center gap-8">
-                    {/* Monospaced Blueprint Index Indicator */}
-
-                    <h3 className="text-white font-heading text-lg md:text-xl font-bold uppercase tracking-wider group-data-[state=open]:text-gold group-hover:text-gold transition-colors duration-300">
-                      {item.title}
-                    </h3>
-                  </div>
-                  
-                  {/* Premium Cross-Mechanical Icon Customization */}
-                  <div className="relative w-6 h-6 flex items-center justify-center border border-white/10 group-data-[state=open]:border-gold/40 group-hover:border-gold/40 transition-colors duration-300 shrink-0">
-                    <div className="absolute w-3 h-[1px] bg-white/60 group-data-[state=open]:bg-gold group-hover:bg-gold transition-colors duration-300" />
-                    <div className="absolute w-[1px] h-3 bg-white/60 group-data-[state=open]:scale-y-0 group-hover:bg-gold transition-all duration-300 ease-in-out" />
-                  </div>
-                </AccordionTrigger>
-
-                {/* Content containment utilizing internal state-driven max-height transitions */}
-                <AccordionContent className="pb-8 pt-0 px-4 border-none">
-                  <div className="pl-16 md:pl-20 pr-4 md:pr-12">
-                    <p className="text-white/60 font-body text-sm md:text-base leading-relaxed max-w-2xl">
-                      {item.desc}
-                    </p>
-                  </div>
-                </AccordionContent>
-              </AccordionItem>
-            ))}
-          </Accordion>
-          <div className="lg:col-span-5 w-full text-center mt-6">
-            <div className="relative pl-6 border-l-2 border-gold/70 py-3 bg-white/[0.02] pr-4 border-y border-r border-white/5">
-              <p className="text-xl md:text-2xl font-normal italic tracking-wide text-gold font-serif leading-relaxed">
-                "This is logistics infrastructure."
-              </p>
-            </div>
-          </div>
-        </div>
-
-      </div>
-    </section>
+    
+    <StructuralDifferenceSlider />
+    
     {/* FINAL FOOTER CTA */}
      <section className="relative h-[80vh] flex items-center justify-center text-center">
       <img src={pic2} alt="Lanes" className="absolute inset-0 w-full h-full object-cover" />

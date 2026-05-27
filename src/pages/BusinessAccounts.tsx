@@ -83,7 +83,7 @@ const onboarding = [
 const BusinessAccounts = () => (
   <Layout>
     {/* 01. CINEMATIC HERO */}
-    <section className="relative h-[80vh] flex items-center overflow-hidden">
+    <section className="relative h-auto flex items-center overflow-hidden">
       <img src={heroImg} alt="Institutional logistics" className="absolute inset-0 w-full h-full object-cover grayscale-[30%]" />
       <div className="absolute inset-0 bg-gradient-to-r from-navy via-navy/90 to-transparent" />
       
@@ -125,23 +125,43 @@ const BusinessAccounts = () => (
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-1">
           {features.map((f, i) => (
             <motion.div 
-              key={i}
-              initial={{ opacity: 0 }}
-              whileInView={{ opacity: 1 }}
-              viewport={{ once: true }}
-              className="group relative h-[400px] overflow-hidden bg-navy"
-            >
-              <img src={f.img} alt={f.title} className="absolute inset-0 w-full h-full object-cover opacity-40 grayscale transition-all duration-700 group-hover:scale-110 group-hover:grayscale-0 group-hover:opacity-60" />
-              <div className="absolute inset-0 bg-gradient-to-t from-navy via-transparent to-transparent" />
-              
-              <div className="absolute inset-0 p-10 flex flex-col justify-end z-10">
-                <h3 className="font-heading text-lg font-bold text-white uppercase tracking-widest mb-4 group-hover:text-gold transition-colors">{f.title}</h3>
-                <div className="h-px w-8 bg-gold mb-4 group-hover:w-full transition-all duration-700" />
-                <p className="font-body text-white/60 text-xs leading-relaxed opacity-0 group-hover:opacity-100 translate-y-4 group-hover:translate-y-0 transition-all duration-500">
-                  {f.desc}
-                </p>
-              </div>
-            </motion.div>
+  key={i}
+  initial={{ opacity: 0 }}
+  whileInView={{ opacity: 1 }}
+  viewport={{ once: true }}
+  className="group relative h-[400px] overflow-hidden bg-navy"
+>
+  <img 
+    src={f.img} 
+    alt={f.title} 
+    className="absolute inset-0 w-full h-full object-cover opacity-40 grayscale transition-all duration-700 group-hover:scale-110 group-hover:grayscale-0 group-hover:opacity-60" 
+  />
+  <div className="absolute inset-0 bg-gradient-to-t from-navy via-transparent to-transparent" />
+  
+  {/* FIX: Changed from justify-end to justify-start, and positioned this container 
+    explicitly from the bottom area using top-[260px] (adjust this value to shift the unit up or down)
+  */}
+  <div className="absolute inset-x-0 top-[240px] px-10 bottom-0 flex flex-col justify-start z-10">
+    
+    {/* By using standard top-down layout flow, the first line of the h3 will 
+      ALWAYS start at exactly the same vertical pixel point across all cards.
+    */}
+    <div className="w-full">
+      <h3 className="font-heading text-lg font-bold text-white uppercase tracking-widest mb-4 group-hover:text-gold transition-colors min-h-[56px] line-clamp-2">
+        {f.title}
+      </h3>
+      <div className="h-px w-8 bg-gold mb-4 group-hover:w-full transition-all duration-700" />
+    </div>
+    
+    {/* Lower Wrapper: Captures the description paragraph securely */}
+    <div className="relative min-h-[60px] flex items-start">
+      <p className="font-body text-white/60 text-xs leading-relaxed opacity-0 group-hover:opacity-100 translate-y-4 group-hover:translate-y-0 transition-all duration-500 absolute top-0 left-0 right-0">
+        {f.desc}
+      </p>
+    </div>
+
+  </div>
+</motion.div>
           ))}
         </div>
       </div>
@@ -206,7 +226,6 @@ const BusinessAccounts = () => (
               {/* Text Segment */}
               <div className="w-full md:w-2/3 bg-white p-10 flex flex-col justify-center transition-colors group-hover:bg-navy">
                 <div className="flex items-center gap-6">
-                  <span className="font-heading text-4xl font-bold text-gold/20 group-hover:text-gold/40">0{i+1}</span>
                   <div>
                     <h3 className="font-heading text-xl font-bold text-navy group-hover:text-gold transition-colors mb-2">{o.stage}</h3>
                     <p className="font-body text-charcoal/60 group-hover:text-white/60 text-sm leading-relaxed max-w-lg">{o.desc}</p>

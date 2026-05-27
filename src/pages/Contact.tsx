@@ -166,13 +166,13 @@ Whether you are initiating your first shipment, evaluating a new logistics partn
                   exit={{ opacity: 0, y: -15 }}
                   transition={{ duration: 0.5 }}
                 >
-                  <h2 className="font-heading text-3xl font-bold text-navy mb-8">Submit Official Manifest</h2>
+                  <h2 className="font-heading text-3xl font-bold text-navy mb-8">Make an Inquiry</h2>
 
                   <form className="space-y-8" onSubmit={handleSubmit}>
 
                     {/* CORE IDENTITY MATRIX */}
                     <div className="bg-white p-6 md:p-8 border border-divider space-y-6 shadow-xs">
-                      <h4 className="font-heading text-xs font-bold text-navy uppercase tracking-widest border-b border-divider pb-3">01 // Identity Context</h4>
+                      <h4 className="font-heading text-xs font-bold text-navy uppercase tracking-widest border-b border-divider pb-3">Identity Context</h4>
                       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                         <div className="space-y-2">
                           <label className="text-[10px] uppercase font-bold text-navy/50 tracking-widest">Full Name *</label>
@@ -309,7 +309,7 @@ Whether you are initiating your first shipment, evaluating a new logistics partn
 
                     {/* CORE CONTEXTUAL TEXTAREAS */}
                     <div className="bg-white p-6 md:p-8 border border-divider space-y-6 shadow-xs">
-                      <h4 className="font-heading text-xs font-bold text-navy uppercase tracking-widest border-b border-divider pb-3">04 // Operational Descriptions</h4>
+                      <h4 className="font-heading text-xs font-bold text-navy uppercase tracking-widest border-b border-divider pb-3">Operational Descriptions</h4>
                       <div className="space-y-2">
                         <label className="text-[10px] uppercase font-bold text-navy/50 tracking-widest">Cargo or Infrastructure Details</label>
                         <input className="w-full bg-ivory/40 border border-divider px-4 py-3 font-body text-sm text-navy focus:outline-none focus:border-gold" value={formData.cargo} onChange={e => setFormData({...formData, cargo: e.target.value})} />
@@ -424,25 +424,45 @@ Whether you are initiating your first shipment, evaluating a new logistics partn
               { title: "Operational Insights", desc: "Direct access to the real-time operational data managing your movement.", img: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&q=80&w=800" },
             ].map((prop, i) => (
               <motion.div
-                key={i}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: i * 0.1 }}
-                className="group relative h-[450px] overflow-hidden bg-navy"
-              >
-                <img src={prop.img} alt={prop.title} className="absolute inset-0 w-full h-full object-cover grayscale transition-all duration-700 group-hover:scale-110 group-hover:grayscale-0 opacity-40 group-hover:opacity-60" />
-                <div className="absolute inset-0 bg-gradient-to-t from-navy via-navy/20 to-transparent" />
-                <div className="absolute inset-0 p-8 flex flex-col justify-between z-10">
-                  <span className="font-heading text-4xl font-bold text-gold/20 group-hover:text-gold/40 transition-colors">0{i + 1}</span>
-                  <div>
-                    <h3 className="font-heading text-lg font-bold text-white uppercase tracking-widest mb-4 leading-tight group-hover:text-gold transition-colors">{prop.title}</h3>
-                    <div className="h-px w-8 bg-gold mb-4 group-hover:w-full transition-all duration-700" />
-                    <p className="font-body text-white/60 text-xs leading-relaxed opacity-0 group-hover:opacity-100 translate-y-4 group-hover:translate-y-0 transition-all duration-500">{prop.desc}</p>
-                  </div>
-                </div>
-                <div className="absolute bottom-0 left-0 w-full h-1 bg-gold scale-x-0 group-hover:scale-x-100 transition-transform duration-700 origin-left" />
-              </motion.div>
+  key={i}
+  initial={{ opacity: 0, y: 20 }}
+  whileInView={{ opacity: 1, y: 0 }}
+  viewport={{ once: true }}
+  transition={{ delay: i * 0.1 }}
+  className="group relative h-[450px] overflow-hidden bg-navy"
+>
+  <img 
+    src={prop.img} 
+    alt={prop.title} 
+    className="absolute inset-0 w-full h-full object-cover grayscale transition-all duration-700 group-hover:scale-110 group-hover:grayscale-0 opacity-40 group-hover:opacity-60" 
+  />
+  <div className="absolute inset-0 bg-gradient-to-t from-navy via-navy/20 to-transparent" />
+  
+  {/* The Core Alignment Fix: flex flex-col justify-end h-full */}
+  <div className="absolute inset-0 p-8 flex flex-col justify-end z-10 h-full">
+    {/* Explicit layout container mapping out content distribution */}
+    <div className="flex flex-col justify-between h-auto">
+      
+      {/* Upper Zone: Houses Title and Line Divider at a fixed baseline alignment */}
+      <div className="mb-4">
+        <h3 className="font-heading text-lg font-bold text-white uppercase tracking-widest mb-4 leading-tight group-hover:text-gold transition-colors">
+          {prop.title}
+        </h3>
+        <div className="h-px w-8 bg-gold group-hover:w-full transition-all duration-700" />
+      </div>
+      
+      {/* Lower Zone: Absolute isolated height or fixed margin containment */}
+      <div className="relative min-h-[60px] flex items-start">
+        <p className="font-body text-white/60 text-xs leading-relaxed opacity-0 group-hover:opacity-100 translate-y-4 group-hover:translate-y-0 transition-all duration-500 absolute top-0 left-0 right-0">
+          {prop.desc}
+        </p>
+      </div>
+
+    </div>
+  </div>
+  
+  <div className="absolute bottom-0 left-0 w-full h-1 bg-gold scale-x-0 group-hover:scale-x-100 transition-transform duration-700 origin-left" />
+</motion.div>
             ))}
           </div>
         </div>

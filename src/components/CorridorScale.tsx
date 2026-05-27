@@ -100,50 +100,56 @@ const CorridorScale = () => {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3 border border-navy/10 bg-cream/20">
           {modules.map((mod, idx) => (
             <motion.div
-              key={idx}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5, delay: idx * 0.05 }}
-              className="group relative h-[520px] overflow-hidden bg-navy border border-navy/5"
-            >
-              {/* Asset Layer */}
-              <img 
-                src={mod.img} 
-                className="absolute inset-0 w-full h-full object-cover opacity-40 grayscale group-hover:grayscale-0 group-hover:scale-110 transition-all duration-1000" 
-                alt={mod.label} 
-              />
-              
-              {/* Deep Premium Gradient Shield */}
-              <div className="absolute inset-0 bg-gradient-to-t from-navy via-navy/50 to-transparent opacity-95 group-hover:opacity-85 transition-opacity" />
-              
-              {/* Context Block Layer */}
-              <div className="absolute inset-0 p-10 flex flex-col justify-end translate-y-16 group-hover:translate-y-0 transition-transform duration-500">
-                
-                {/* Micro Tech Branding Badge */}
-                <div className="w-10 h-10 bg-gold/10 flex items-center justify-center mb-6 border border-gold/30">
-                  <div className="text-gold">
-                    {mod.icon}
-                  </div>
-                </div>
-                
-                {/* Structural Heading */}
-                <h3 className="text-white font-heading text-2xl font-bold mb-4 uppercase tracking-wider">{mod.label}</h3>
-                
-                {/* Narrative Parameters */}
-                <p className="text-white/0 group-hover:text-white/80 font-body text-sm leading-relaxed transition-opacity duration-500 delay-100">
-                  {mod.value}
-                </p>
-                
-                {/* Operational Standard Label */}
-                <div className="mt-6 pt-4 border-t border-white/10 opacity-0 group-hover:opacity-100 transition-opacity duration-500 delay-150">
-                  <p className="font-mono italic text-gold/90 text-xs leading-relaxed">
-                    {mod.standard}
-                  </p>
-                </div>
+  key={idx}
+  initial={{ opacity: 0, y: 20 }}
+  whileInView={{ opacity: 1, y: 0 }}
+  viewport={{ once: true }}
+  transition={{ duration: 0.5, delay: idx * 0.05 }}
+  className="group relative h-[520px] overflow-hidden bg-navy border border-navy/5"
+>
+  {/* Asset Layer */}
+  <img 
+    src={mod.img} 
+    className="absolute inset-0 w-full h-full object-cover opacity-40 grayscale group-hover:grayscale-0 group-hover:scale-110 transition-all duration-1000" 
+    alt={mod.label} 
+  />
+  
+  {/* Deep Premium Gradient Shield */}
+  <div className="absolute inset-0 bg-gradient-to-t from-navy via-navy/50 to-transparent opacity-95 group-hover:opacity-85 transition-opacity" />
+  
+  {/* Context Block Layer */}
+  <div className="absolute inset-0 p-10 flex flex-col justify-end translate-y-16 group-hover:translate-y-0 transition-transform duration-500">
+    
+    {/* Micro Tech Branding Badge */}
+    <div className="w-10 h-10 bg-gold/10 flex items-center justify-center mb-6 border border-gold/30 shrink-0">
+      <div className="text-gold">
+        {mod.icon}
+      </div>
+    </div>
+    
+    {/* FIX: Title block forced to a strict 2-line vertical envelope at text-2xl scale */}
+    <div className="w-full min-h-[64px] flex flex-col justify-start mb-4">
+      <h3 className="text-white font-heading text-2xl font-bold uppercase tracking-wider line-clamp-2 leading-snug">
+        {mod.label}
+      </h3>
+    </div>
+    
+    {/* FIX: Set a safe minimum bounding height to handle description variations cleanly */}
+    <div className="relative min-h-[80px] w-full">
+      <p className="text-white/0 group-hover:text-white/80 font-body text-sm leading-relaxed transition-opacity duration-500 delay-100 absolute top-0 left-0 right-0">
+        {mod.value}
+      </p>
+    </div>
+    
+    {/* Operational Standard Label */}
+    <div className="mt-6 pt-4 border-t border-white/10 opacity-0 group-hover:opacity-100 transition-opacity duration-500 delay-150 shrink-0">
+      <p className="font-mono italic text-gold/90 text-xs leading-relaxed">
+        {mod.standard}
+      </p>
+    </div>
 
-              </div>
-            </motion.div>
+  </div>
+</motion.div>
           ))}
         </div>
 

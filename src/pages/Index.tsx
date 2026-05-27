@@ -234,39 +234,46 @@ GLOBAL TRADE. DIGITALLY ORCHESTRATED.
           }
         ].map((item, i) => (
           <div key={i} className="group relative h-[450px] overflow-hidden bg-navy">
-            {/* Background Storyboard Image */}
-            <img 
-              src={item.img} 
-              className="absolute inset-0 w-full h-full object-cover opacity-40 group-hover:opacity-20 group-hover:scale-105 transition-all duration-700 grayscale" 
-              alt={item.title} 
-            />
-            
-            {/* Cinematic High-Contrast Gradient */}
-            <div className="absolute inset-0 bg-gradient-to-t from-navy via-navy/60 to-transparent opacity-90" />
-            
-            {/* Content Container (Title + Description) tucked to the left */}
-            <div className="absolute inset-0 p-8 flex flex-col justify-end translate-y-6 group-hover:translate-y-0 transition-transform duration-500">
-              <div className="pr-24"> {/* Prevents text from overlapping the right-aligned metric */}
-                <h3 className="text-white font-heading text-lg font-bold mb-3 uppercase tracking-wider">
-                  {item.title}
-                </h3>
-                
-                <p className="text-white/0 group-hover:text-white/70 font-body text-xs leading-relaxed transition-opacity duration-500 delay-75">
-                  {item.desc}
-                </p>
-              </div>
-              
-              {/* Architecture Accent Line */}
-              <div className="h-[2px] w-12 bg-gold mt-4 scale-x-0 group-hover:scale-x-100 transition-transform origin-left duration-500" />
-            </div>
+  {/* Background Storyboard Image */}
+  <img 
+    src={item.img} 
+    className="absolute inset-0 w-full h-full object-cover opacity-40 group-hover:opacity-20 group-hover:scale-105 transition-all duration-700 grayscale" 
+    alt={item.title} 
+  />
+  
+  {/* Cinematic High-Contrast Gradient */}
+  <div className="absolute inset-0 bg-gradient-to-t from-navy via-navy/60 to-transparent opacity-90" />
+  
+  {/* Content Container (Title + Description) tucked to the left */}
+  <div className="absolute inset-0 p-8 flex flex-col justify-end translate-y-6 group-hover:translate-y-0 transition-transform duration-500">
+    <div className="pr-24"> {/* Prevents text from overlapping the right-aligned metric */}
+      
+      {/* FIX: Title block explicitly forced to an isolated, 2-line layout footprint */}
+      <div className="w-full min-h-[56px] flex flex-col justify-start mb-3">
+        <h3 className="text-white font-heading text-lg font-bold uppercase tracking-wider line-clamp-2 leading-snug">
+          {item.title}
+        </h3>
+      </div>
+      
+      {/* FIX: Bound varying description lengths safely outside document flex tree flow */}
+      <div className="relative min-h-[65px]">
+        <p className="text-white/0 group-hover:text-white/70 font-body text-xs leading-relaxed transition-opacity duration-500 delay-75 absolute top-0 left-0 right-0">
+          {item.desc}
+        </p>
+      </div>
+    </div>
+    
+    {/* Architecture Accent Line */}
+    <div className="h-[2px] w-12 bg-gold mt-4 scale-x-0 group-hover:scale-x-100 transition-transform origin-left duration-500" />
+  </div>
 
-            {/* Metric Badge: Shifted to bottom-right, clean monospaced font, small and integrated */}
-            <div className="absolute bottom-8 right-8 z-20">
-              <span className="font-mono text-xs font-bold uppercase tracking-[0.2em] text-gold border-b border-gold/30 pb-1">
-                {item.metric}
-              </span>
-            </div>
-          </div>
+  {/* Metric Badge: Shifted to bottom-right, clean monospaced font, small and integrated */}
+  <div className="absolute bottom-8 right-8 z-20">
+    <span className="font-mono text-xs font-bold uppercase tracking-[0.2em] text-gold border-b border-gold/30 pb-1">
+      {item.metric}
+    </span>
+  </div>
+</div>
         ))}
       </div>
     </div>
@@ -307,21 +314,35 @@ GLOBAL TRADE. DIGITALLY ORCHESTRATED.
             desc: "From port clearance to final delivery — national carrier network, cold chain continuity, proof of delivery capture, and full shipment archive in one platform record." 
           },
         ].map((item, i) => (
-          <div key={i} className="group relative h-[500px] overflow-hidden bg-navy">
-            <img 
-              src={item.img} 
-              className="absolute inset-0 w-full h-full object-cover opacity-60 group-hover:opacity-30 group-hover:scale-105 transition-all duration-700 grayscale" 
-              alt={item.title} 
-            />
-            <div className="absolute inset-0 bg-gradient-to-t from-navy via-navy/40 to-transparent" />
-            <div className="absolute inset-0 p-8 flex flex-col justify-end translate-y-6 group-hover:translate-y-0 transition-transform duration-500">
-              <h3 className="text-white font-heading text-2xl font-bold mb-4 uppercase tracking-tight">{item.title}</h3>
-              <p className="text-white/0 group-hover:text-white/80 font-body text-xs leading-relaxed transition-opacity duration-500">
-                {item.desc}
-              </p>
-              <div className="h-1 w-8 bg-gold mt-4 scale-x-0 group-hover:scale-x-100 transition-transform origin-left" />
-            </div>
-          </div>
+          <motion.div key={i} className="group relative h-[500px] overflow-hidden bg-navy">
+  <img 
+    src={item.img} 
+    className="absolute inset-0 w-full h-full object-cover opacity-60 group-hover:opacity-30 group-hover:scale-105 transition-all duration-700 grayscale" 
+    alt={item.title} 
+  />
+  <div className="absolute inset-0 bg-gradient-to-t from-navy via-navy/40 to-transparent" />
+  
+  {/* Interactive Dynamic Slide-Up Content Container */}
+  <div className="absolute inset-0 p-8 flex flex-col justify-end translate-y-6 group-hover:translate-y-0 transition-transform duration-500">
+    
+    {/* FIX: Title block envelope locked to 2 lines at text-2xl scale to guarantee baseline consistency */}
+    <div className="w-full min-h-[64px] flex flex-col justify-start mb-4">
+      <h3 className="text-white font-heading text-2xl font-bold uppercase tracking-tight line-clamp-2 leading-snug">
+        {item.title}
+      </h3>
+    </div>
+    
+    {/* FIX: Absolute text isolation wrapper shields the flex tree from shifting description block heights */}
+    <div className="relative min-h-[65px] w-full">
+      <p className="text-white/0 group-hover:text-white/80 font-body text-xs leading-relaxed transition-opacity duration-500 absolute top-0 left-0 right-0">
+        {item.desc}
+      </p>
+    </div>
+    
+    {/* Architecture Accent Line */}
+    <div className="h-1 w-8 bg-gold mt-4 scale-x-0 group-hover:scale-x-100 transition-transform origin-left duration-500" />
+  </div>
+</motion.div>
         ))}
       </div>
     </section>
@@ -349,24 +370,44 @@ GLOBAL TRADE. DIGITALLY ORCHESTRATED.
             { name: "Connect™", img: "https://images.unsplash.com/photo-1545987796-200677ee1011?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D", d: "Enterprise Resource Planning and Warehouse Management System integrations handled through unified Application Programming Interfaces and event webhooks. Includes pre-built software modules and a developer sandbox." },
             { name: "Billing™", img: "https://images.unsplash.com/photo-1649209979970-f01d950cc5ed?q=80&w=1041&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D", d: "Consolidated invoicing management structured by cost centre, shipping period, or transit mode. Built-in dispute tracking mechanisms and automated Application Programming Interface ledger reconciliation." },
           ].map((m, idx) => (
-            <div key={idx} className="group relative h-[500px] overflow-hidden bg-navy border border-white/5">
-              <img src={m.img} className="absolute inset-0 w-full h-full object-cover opacity-50 grayscale group-hover:grayscale-0 group-hover:scale-110 transition-all duration-1000" alt={m.name} />
-              <div className="absolute inset-0 bg-gradient-to-t from-navy via-navy/40 to-transparent opacity-90 group-hover:opacity-70 transition-opacity" />
-              <div className="absolute inset-0 p-10 flex flex-col justify-end translate-y-12 group-hover:translate-y-0 transition-transform duration-500">
-                <div className="w-10 h-10 bg-gold/10 flex items-center justify-center mb-6 border border-gold/30">
-                  <Cpu className="text-gold" size={20} />
-                </div>
-                <h3 className="text-white font-heading text-3xl font-bold mb-4">{m.name}</h3>
-                <p className="text-white/0 group-hover:text-white/80 font-body text-sm leading-relaxed transition-opacity duration-500 delay-100">
-                  {m.d}
-                </p>
-                <div className="mt-8 opacity-0 group-hover:opacity-100 transition-opacity duration-500">
-                   <Link to="/platform" className="text-gold text-xs font-bold uppercase tracking-[0.2em] flex items-center gap-2">
-                     Deploy Module <ArrowRight size={14} />
-                   </Link>
-                </div>
-              </div>
-            </div>
+            <motion.div key={idx} className="group relative h-[500px] overflow-hidden bg-navy border border-white/5">
+  <img 
+    src={m.img} 
+    className="absolute inset-0 w-full h-full object-cover opacity-50 grayscale group-hover:grayscale-0 group-hover:scale-110 transition-all duration-1000" 
+    alt={m.name} 
+  />
+  <div className="absolute inset-0 bg-gradient-to-t from-navy via-navy/40 to-transparent opacity-90 group-hover:opacity-70 transition-opacity" />
+  
+  {/* Interactive Dynamic Slide-Up Content Container */}
+  <div className="absolute inset-0 p-10 flex flex-col justify-end translate-y-12 group-hover:translate-y-0 transition-transform duration-500">
+    
+    {/* Micro Tech Branding Badge */}
+    <div className="w-10 h-10 bg-gold/10 flex items-center justify-center mb-6 border border-gold/30 shrink-0">
+      <Cpu className="text-gold" size={20} />
+    </div>
+    
+    {/* FIX: Title block forced to a strict 2-line envelope at text-3xl scale */}
+    <div className="w-full min-h-[76px] flex flex-col justify-start mb-4">
+      <h3 className="text-white font-heading text-3xl font-bold line-clamp-2 leading-snug">
+        {m.name}
+      </h3>
+    </div>
+    
+    {/* FIX: Absolute text isolation wrapper prevents variable description lengths from changing tree flow */}
+    <div className="relative min-h-[80px] w-full">
+      <p className="text-white/0 group-hover:text-white/80 font-body text-sm leading-relaxed transition-opacity duration-500 delay-100 absolute top-0 left-0 right-0">
+        {m.d}
+      </p>
+    </div>
+    
+    {/* Footer CTA Trigger Block */}
+    <div className="mt-8 opacity-0 group-hover:opacity-100 transition-opacity duration-500 shrink-0">
+       <Link to="/platform" className="text-gold text-xs font-bold uppercase tracking-[0.2em] flex items-center gap-2">
+         Deploy Module <ArrowRight size={14} />
+       </Link>
+    </div>
+  </div>
+</motion.div>
           ))}
         </div>
 
@@ -404,106 +445,124 @@ GLOBAL TRADE. DIGITALLY ORCHESTRATED.
           { img: pic20, title: "Last-Mile", label: "Final Delivery", desc: "National coverage; cold-chain options; proof of delivery archived in Docs™ for institutional accountability." },
         ].map((item, i) => (
           <Link to="/services" key={i} className="group relative h-[450px] overflow-hidden bg-navy">
-            <img 
-              src={item.img} 
-              className="absolute inset-0 w-full h-full object-cover opacity-70 group-hover:opacity-40 group-hover:scale-110 transition-all duration-700 grayscale group-hover:grayscale-0" 
-              alt={item.title} 
-            />
-            <div className="absolute inset-0 bg-gradient-to-t from-navy via-navy/20 to-transparent" />
-            <div className="absolute inset-0 p-8 flex flex-col justify-end translate-y-8 group-hover:translate-y-0 transition-transform duration-500">
-              <p className="text-gold font-bold text-xs uppercase tracking-widest mb-2">{item.label}</p>
-              <h3 className="text-white font-heading text-2xl font-bold mb-3">{item.title}</h3>
-              <p className="text-white/0 group-hover:text-white/80 font-body text-xs leading-relaxed transition-opacity duration-500">
-                {item.desc}
-              </p>
-              <div className="mt-4 opacity-0 group-hover:opacity-100 transition-opacity">
-                <span className="text-gold text-xs font-bold uppercase tracking-widest flex items-center gap-2">
-                  Explore <ArrowRight size={14} />
-                </span>
-              </div>
-            </div>
-          </Link>
+  <img 
+    src={item.img} 
+    className="absolute inset-0 w-full h-full object-cover opacity-70 group-hover:opacity-40 group-hover:scale-110 transition-all duration-700 grayscale group-hover:grayscale-0" 
+    alt={item.title} 
+  />
+  <div className="absolute inset-0 bg-gradient-to-t from-navy via-navy/20 to-transparent" />
+  
+  {/* Interactive Dynamic Slide-Up Content Container */}
+  <div className="absolute inset-0 p-8 flex flex-col justify-end translate-y-8 group-hover:translate-y-0 transition-transform duration-500">
+    
+    {/* FIX: Heading envelope captures both Label + Title to shield the vertical alignment plane */}
+    <div className="w-full min-h-[96px] flex flex-col justify-start mb-3">
+      <p className="text-gold font-bold text-xs uppercase tracking-widest mb-2 shrink-0">
+        {item.label}
+      </p>
+      <h3 className="text-white font-heading text-2xl font-bold line-clamp-2 leading-snug">
+        {item.title}
+      </h3>
+    </div>
+    
+    {/* FIX: Absolute text isolation wrapper shields varying descriptions from displacing the layout tree */}
+    <div className="relative min-h-[65px] w-full">
+      <p className="text-white/0 group-hover:text-white/80 font-body text-xs leading-relaxed transition-opacity duration-500 absolute top-0 left-0 right-0">
+        {item.desc}
+      </p>
+    </div>
+    
+    {/* Footer CTA Trigger Block */}
+    <div className="mt-4 opacity-0 group-hover:opacity-100 transition-opacity shrink-0">
+      <span className="text-gold text-xs font-bold uppercase tracking-widest flex items-center gap-2">
+        Explore <ArrowRight size={14} />
+      </span>
+    </div>
+  </div>
+</Link>
         ))}
       </div>
     </section>
 
     {/* SECTION 8: WHY CONSYLION (STORYBOARD PATTERN) */}
     <section className="py-24 bg-white">
-      <div className="container-wide mb-12">
-        <SectionHeading 
-          eyebrow="Why Consylion" 
-          title="A Different Standard of Logistics Execution."
-          centered={false}
+  <div className="container-wide mb-12">
+    <SectionHeading 
+      eyebrow="Why Consylion" 
+      title="A Different Standard of Logistics Execution."
+      centered={false}
+    />
+  </div>
+  <div className="flex flex-wrap justify-center gap-1 bg-white/5 p-1 border border-white/10">
+    {[
+      { 
+        title: "Infrastructure Model", 
+        desc: "We operate logistics infrastructure. The platform, the protocol, the coordination model, and the governance operate as one engineered system.",
+        img: "https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?q=80&w=600&auto=format&fit=crop",
+        icon: <Building size={20} />
+      },
+      { 
+        title: "Digital-Physical Integration", 
+        desc: "Platform intelligence and human coordination operate as one layer. Exceptions are managed in real time. Clients see what our team sees.",
+        img: "https://images.unsplash.com/photo-1551434678-e076c223a692?q=80&w=600&auto=format&fit=crop",
+        icon: <Cpu size={20} />
+      },
+      { 
+        title: "Institutional Accountability", 
+        desc: "Named account managers. Audit-ready documentation. Service Level Agreement-grade response standards. Structured pricing. Consolidated billing. No opaque fees.",
+        img: "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?q=80&w=600&auto=format&fit=crop",
+        icon: <Users size={20} />
+      },
+      { 
+        title: "Intelligence Layer", 
+        desc: "Every shipment generates structured data: clearance timelines, temperature compliance, carrier performance. This intelligence refines corridor execution continuously.",
+        img: "https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?q=80&w=600&auto=format&fit=crop",
+        icon: <Zap size={20} />
+      },
+      { 
+        title: "Holdings-Grade Governance", 
+        desc: "Operating as a division of Consylion Holdings Inc. provides institutional oversight and long-term capital direction. This framework ensures absolute operational stability and permanence across all registered global entities.",
+        img: "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?q=80&w=600&auto=format&fit=crop",
+        icon: <Shield size={20} />
+      }
+    ].map((item, idx) => (
+      <motion.div 
+        key={idx} 
+        initial={{ opacity: 0, y: 20 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true }}
+        transition={{ duration: 0.5, delay: idx * 0.05 }}
+        className="group relative h-[480px] overflow-hidden bg-navy border border-white/5 w-full md:w-[calc(50%-4px)] lg:w-[calc(33.333%-6px)]"
+      >
+        <img 
+          src={item.img} 
+          className="absolute inset-0 w-full h-full object-cover opacity-40 group-hover:opacity-25 group-hover:scale-105 transition-all duration-700 grayscale" 
+          alt={item.title} 
         />
-      </div>
-      <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-5 gap-1 bg-white/5 p-1 border border-white/10">
-  {[
-  { 
-    title: "Infrastructure Model", 
-    desc: "We operate logistics infrastructure. The platform, the protocol, the coordination model, and the governance operate as one engineered system.",
-    img: "https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?q=80&w=600&auto=format&fit=crop",
-    icon: <Building size={20} />
-  },
-  { 
-    title: "Digital-Physical Integration", 
-    desc: "Platform intelligence and human coordination operate as one layer. Exceptions are managed in real time. Clients see what our team sees.",
-    img: "https://images.unsplash.com/photo-1551434678-e076c223a692?q=80&w=600&auto=format&fit=crop",
-    icon: <Cpu size={20} />
-  },
-  { 
-    title: "Institutional Accountability", 
-    desc: "Named account managers. Audit-ready documentation. Service Level Agreement-grade response standards. Structured pricing. Consolidated billing. No opaque fees.",
-    img: "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?q=80&w=600&auto=format&fit=crop",
-    icon: <Users size={20} />
-  },
-  { 
-    title: "Intelligence Layer", 
-    desc: "Every shipment generates structured data: clearance timelines, temperature compliance, carrier performance. This intelligence refines corridor execution continuously.",
-    img: "https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?q=80&w=600&auto=format&fit=crop",
-    icon: <Zap size={20} />
-  },
-  { 
-    title: "Holdings-Grade Governance", 
-    desc: "Consylion Global Logistics Inc. operates as a division of Consylion Holdings Inc. — a structure that provides institutional governance, long-term capital orientation, and corporate permanence across all registered entities, including Consylion Global Logistics Ltd. in Nigeria.",
-    img: "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?q=80&w=600&auto=format&fit=crop",
-    icon: <Shield size={20} />
-  }
-].map((item, idx) => (
-    <div key={idx} className="group relative h-[480px] overflow-hidden bg-navy border border-white/5">
-      {/* Background Storyboard Image */}
-      <img 
-        src={item.img} 
-        className="absolute inset-0 w-full h-full object-cover opacity-40 group-hover:opacity-25 group-hover:scale-105 transition-all duration-700 grayscale" 
-        alt={item.title} 
-      />
-      
-      {/* Heavy Cinematic Gradient for perfect text contrast */}
-      <div className="absolute inset-0 bg-gradient-to-t from-navy via-navy/75 to-transparent opacity-95 group-hover:opacity-100 transition-opacity duration-500" />
-      
-      {/* Gold Ambient Border Flash on Hover */}
-      <div className="absolute inset-0 border border-gold/0 group-hover:border-gold/30 transition-colors duration-500 pointer-events-none z-20" />
+        <div className="absolute inset-0 bg-gradient-to-t from-navy via-navy/75 to-transparent opacity-95 group-hover:opacity-100 transition-opacity duration-500" />
+        <div className="absolute inset-0 border border-gold/0 group-hover:border-gold/30 transition-colors duration-500 pointer-events-none z-20" />
 
-      {/* Structural Ghost Tracking Number instead of Icon Box */}
-      <div className="absolute top-8 right-8 z-10 font-mono text-xs font-bold tracking-widest text-gold/40 group-hover:text-gold transition-colors duration-500">
-        {item.icon}
-      </div>
+        <div className="absolute top-8 right-8 z-10 font-mono text-xs font-bold tracking-widest text-gold/40 group-hover:text-gold transition-colors duration-500">
+          {item.icon}
+        </div>
 
-      {/* Dynamic Slide-Up Content Block */}
-      <div className="absolute inset-0 p-8 flex flex-col justify-end translate-y-8 group-hover:translate-y-0 transition-transform duration-500 z-10">
-        <h4 className="font-heading text-md font-bold text-white uppercase tracking-wider mb-4 leading-snug">
-          {item.title}
-        </h4>
-        
-        <p className="text-white/0 group-hover:text-white/70 font-body text-xs leading-relaxed transition-opacity duration-500 delay-75">
-          {item.desc}
-        </p>
-        {/* Minimal Architecture Accent Line */}
-        <div className="h-[2px] w-8 bg-gold mt-4 scale-x-0 group-hover:scale-x-100 transition-transform origin-left duration-500" />
-      </div>
-    </div>
-  ))}
-</div>
-    </section>
+        <div className="absolute inset-0 p-8 flex flex-col justify-end translate-y-8 group-hover:translate-y-0 transition-transform duration-500 z-10">
+          <div className="w-full min-h-[44px] flex flex-col justify-start mb-2">
+            <h4 className="font-heading text-md font-bold text-white uppercase tracking-wider line-clamp-2 leading-snug">
+              {item.title}
+            </h4>
+          </div>
+          <div className="w-full">
+            <p className="text-white/0 group-hover:text-white/70 font-body text-xs leading-relaxed transition-opacity duration-500 delay-75">
+              {item.desc}
+            </p>
+          </div>
+          <div className="h-[2px] w-8 bg-gold mt-4 scale-x-0 group-hover:scale-x-100 transition-transform origin-left duration-500 shrink-0" />
+        </div>
+      </motion.div>
+    ))}
+  </div>
+</section>
 
     {/* SECTION 7: OPERATIONAL VISIBILITY (VIDEO) */}
     {/* SECTION 7: OPERATIONAL VISIBILITY (VIDEO) */}
@@ -541,9 +600,7 @@ GLOBAL TRADE. DIGITALLY ORCHESTRATED.
           </div>
 
           {/* Monospaced Metadata Label */}
-          <div className="absolute bottom-6 left-6 font-mono text-[9px] text-white/40 uppercase tracking-widest bg-navy/80 px-2 py-1 border border-white/5">
-            Stream // Continuous_Execution
-          </div>
+          
         </div>
 
       </div>

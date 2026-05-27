@@ -170,7 +170,6 @@ const Insights = () => {
                 {/* Text Segment */}
                 <div className="w-full md:w-2/3 bg-white p-10 flex flex-col justify-center transition-colors group-hover:bg-navy">
                   <div className="flex items-center gap-6">
-                    <span className="font-heading text-4xl font-bold text-gold/20 group-hover:text-gold/40">0{i+1}</span>
                     <div className="flex-1 flex flex-col md:flex-row md:items-center justify-between gap-4">
                       <div>
                         <h3 className="font-heading text-xl font-bold text-navy group-hover:text-gold transition-colors mb-2">

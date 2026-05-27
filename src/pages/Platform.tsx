@@ -44,7 +44,7 @@ const modules = [
     ] 
   },
   { 
-    img: "https://www.gavi.org/sites/default/files/thumbnail/RS13795_GMB-Akash_bn_h2.jpg", 
+    img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRi3dvOTUnqPlsgSOVd6XPibhEmyhuqKdxmCtDCan-brg&s=10", 
     name: "ColdChain™", 
     tagline: "Temperature Integrity, Documented to Regulatory Standard.", 
     desc: "ColdChain™ is not monitoring. It is temperature governance. ColdChain™ is engineered for industries where temperature control is not optional — food, pharmaceuticals, perishables, and regulated cargo. It captures, verifies, and archives temperature data across the entire movement, generating compliance documentation automatically.", 
