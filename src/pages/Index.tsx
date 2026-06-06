@@ -41,7 +41,7 @@ const fadeInUp = {
 const Index = () => (
   <Layout>
     {/* SECTION 1: HERO SECTION */}
-    <section className="relative h-screen flex items-center justify-start overflow-hidden">
+    <section className="relative h-[auto] py-20 flex items-center justify-start overflow-hidden">
       <img 
         src={heroImg} 
         alt="Terminal Execution Infrastructure" 
@@ -233,29 +233,35 @@ GLOBAL TRADE. DIGITALLY ORCHESTRATED.
             img: "https://images.unsplash.com/photo-1518770660439-4636190af475?q=80&w=600&auto=format&fit=crop" 
           }
         ].map((item, i) => (
-          <div key={i} className="group relative h-[450px] overflow-hidden bg-navy">
+          <div key={i} className="group relative h-[450px] overflow-hidden bg-navy border border-white/5">
   {/* Background Storyboard Image */}
   <img 
     src={item.img} 
     className="absolute inset-0 w-full h-full object-cover opacity-40 group-hover:opacity-20 group-hover:scale-105 transition-all duration-700 grayscale" 
-    alt={item.title} 
-  />
+    alt={item.title} />
   
   {/* Cinematic High-Contrast Gradient */}
   <div className="absolute inset-0 bg-gradient-to-t from-navy via-navy/60 to-transparent opacity-90" />
   
+  {/* NEW: Prominent, visible PlayStation-style geometric ring.
+      It sits permanently in the background field, completely independent of the text hover transitions. */}
+  <div className="absolute top-10 right-8 w-20 h-20 rounded-full border-4 border-gold group-hover:translate-x-3 transition-all duration-1000 ease-in-out flex items-center justify-center pointer-events-none z-10">
+    {/* Micro-dot center focus to maintain the blueprint/technical look */}
+    <div className="w-1.5 h-1.5 bg-gold rounded-full" />
+  </div>
+
   {/* Content Container (Title + Description) tucked to the left */}
-  <div className="absolute inset-0 p-8 flex flex-col justify-end translate-y-6 group-hover:translate-y-0 transition-transform duration-500">
+  <div className="absolute inset-0 p-8 flex flex-col justify-end translate-y-6 group-hover:translate-y-0 transition-transform duration-500 z-20">
     <div className="pr-24"> {/* Prevents text from overlapping the right-aligned metric */}
       
-      {/* FIX: Title block explicitly forced to an isolated, 2-line layout footprint */}
+      {/* Title block explicitly forced to an isolated, 2-line layout footprint */}
       <div className="w-full min-h-[56px] flex flex-col justify-start mb-3">
         <h3 className="text-white font-heading text-lg font-bold uppercase tracking-wider line-clamp-2 leading-snug">
           {item.title}
         </h3>
       </div>
       
-      {/* FIX: Bound varying description lengths safely outside document flex tree flow */}
+      {/* Bound varying description lengths safely outside document flex tree flow */}
       <div className="relative min-h-[65px]">
         <p className="text-white/0 group-hover:text-white/70 font-body text-xs leading-relaxed transition-opacity duration-500 delay-75 absolute top-0 left-0 right-0">
           {item.desc}
@@ -592,14 +598,7 @@ GLOBAL TRADE. DIGITALLY ORCHESTRATED.
             <source src={vid1} type="video/mp4" />
           </video>
 
-          {/* Play Action Layer */}
-          <div className="absolute inset-0 flex items-center justify-center bg-navy/10 group-hover:bg-transparent transition-colors duration-500">
-            <div className="w-16 h-16 border border-gold/40 rounded-full flex items-center justify-center backdrop-blur-md group-hover:scale-110 group-hover:border-gold transition-all duration-500 cursor-pointer shadow-lg bg-navy/40">
-              <Play className="text-gold fill-gold ml-1" size={24} />
-            </div>
-          </div>
-
-          {/* Monospaced Metadata Label */}
+          
           
         </div>
 

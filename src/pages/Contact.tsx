@@ -217,7 +217,7 @@ Whether you are initiating your first shipment, evaluating a new logistics partn
                           {/* PHYSICAL DIMENSION PROFILES */}
                           <div className="bg-white p-6 md:p-8 border border-divider space-y-6 shadow-xs">
                             <h4 className="font-heading text-xs font-bold text-navy uppercase tracking-widest border-b border-divider pb-3 flex items-center gap-2">
-                              <Box size={14} className="text-gold" /> 02 // Dimensional Physical Metrics
+                              <Box size={14} className="text-gold" /> Dimensional Physical Metrics
                             </h4>
 
                             <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
@@ -256,7 +256,7 @@ Whether you are initiating your first shipment, evaluating a new logistics partn
                           {/* FREIGHT HANDOFF INTERFACES */}
                           <div className="bg-white p-6 md:p-8 border border-divider space-y-6 shadow-xs">
                             <h4 className="font-heading text-xs font-bold text-navy uppercase tracking-widest border-b border-divider pb-3 flex items-center gap-2">
-                              <MapPin size={14} className="text-gold" /> 03 // Logistics Routing Parameters
+                              <MapPin size={14} className="text-gold" /> Logistics Routing Parameters
                             </h4>
 
                             <div className="grid grid-cols-2 gap-4 border border-divider p-1 bg-ivory/40">
