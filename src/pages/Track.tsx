@@ -141,30 +141,14 @@ const Track = () => {
                 ))}
               </div>
 
-              {/* INSTITUTIONAL VERIFICATION FOOTER */}
-              <div className="mt-12 pt-8 border-t border-white/5 flex flex-wrap gap-8 justify-between items-center opacity-40">
-                 <div className="flex gap-4">
-                   <span className="font-body text-[9px] uppercase font-bold tracking-widest text-white italic">Verified Architecture</span>
-                   <span className="font-body text-[9px] uppercase font-bold tracking-widest text-white italic">256-Bit Encryption</span>
-                 </div>
-                 <p className="font-body text-[9px] uppercase font-bold tracking-widest text-gold">
-                   Ref: TRACK_OS_v1.0
-                 </p>
-              </div>
+              
             </div>
 
           </div>
         </div>
       </section>
 
-      {/* 03. FOOTER LOGO BAR */}
-      <section className="py-12 bg-white border-t border-divider">
-        <div className="container-wide text-center">
-          <p className="font-body text-[10px] uppercase tracking-[0.5em] text-navy/40 font-bold">
-            The Consylion Logistics OS™ // Infrastructure for Trade
-          </p>
-        </div>
-      </section>
+     
 
       {/* COMING SOON MODAL BACKDROP AND WINDOW */}
       <AnimatePresence>

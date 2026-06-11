@@ -43,7 +43,7 @@ const Navbar = () => {
 
       {/* 2. MAIN NAVIGATION (Sticky & Translucent) */}
       <nav className="bg-card/95 backdrop-blur-md border-b border-divider sticky top-0 z-50 h-[72px] lg:h-[80px]">
-        <div className="container-wide flex items-center justify-between h-full">
+        <div className="container-wide flex items-center justify-between h-full border ">
           
           {/* Logo Section */}
           <Link to="/" className="flex items-center gap-3 group">
@@ -75,14 +75,8 @@ const Navbar = () => {
 
           {/* Desktop CTAs */}
           <div className="hidden lg:flex items-center gap-6">
-            <Link
-              to="/track"
-              className="text-xs font-body font-edium capitalise tracking-wide text-navy hover:text-gold transition-colors"
-            >
-              Track
-            </Link>
             <Button variant="nav" size="default" asChild>
-              <Link to="/contact">Get a Quote</Link>
+              <Link to="/track">Track</Link>
             </Button>
           </div>
 

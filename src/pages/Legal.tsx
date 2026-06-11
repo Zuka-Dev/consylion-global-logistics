@@ -194,9 +194,7 @@ const Legal = () => {
                     <h2 className="font-heading text-3xl font-bold text-navy">
                       {legalSections.find(s => s.id === activeTab)?.title}
                     </h2>
-                    <span className="font-body text-[10px] uppercase tracking-widest text-gold font-bold">
-                      Institutional Record // 2026.0
-                    </span>
+
                   </div>
 
                   {legalSections.find(s => s.id === activeTab)?.content}

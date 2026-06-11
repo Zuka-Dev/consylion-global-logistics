@@ -3,7 +3,8 @@ import { motion, AnimatePresence } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import Layout from "@/components/layout/Layout";
 import { ArrowRight, Clock, Scale, Maximize2, Box, MapPin, CheckCircle, FileText, MoveRight, Layers } from "lucide-react";
-import aboutHero from "@/assets/about-hero.jpg";
+import aboutHero from "@/assets/global-routes.jpg";
+import { Link } from "react-router-dom";
 
 // ─── Google Apps Script endpoint (set in .env as VITE_APPS_SCRIPT_URL) ───────
 const APPS_SCRIPT_URL = import.meta.env.VITE_APPS_SCRIPT_URL as string;
@@ -398,9 +399,11 @@ Whether you are initiating your first shipment, evaluating a new logistics partn
               <div className="relative z-10">
                 <h4 className="font-heading text-lg font-bold text-gold mb-4">Operational Urgency?</h4>
                 <p className="font-body text-white/60 text-sm mb-6">Active Business Accounts have direct access to 24/7 coordination channels within the Logistics OS™.</p>
+                <Link to="/contact">
                 <Button variant="outline" className="border-white/20 text-white hover:bg-gold hover:text-navy hover:border-gold transition-all w-full rounded-none uppercase tracking-widest text-[10px] font-bold h-12">
                   Access Platform
-                </Button>
+                  </Button>
+                  </Link>
               </div>
               <div className="absolute top-0 right-0 w-32 h-32 bg-gold/5 rounded-full -translate-y-1/2 translate-x-1/2" />
             </div>

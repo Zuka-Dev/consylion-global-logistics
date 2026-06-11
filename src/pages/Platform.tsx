@@ -191,7 +191,7 @@ const Platform = () => (
     {/* Modules */}
     <section className="section-padding bg-background py-24">
       <div className="container-wide">
-        <p className="eyebrow text-center mb-4 text-gold font-bold uppercase tracking-widest text-xs">SIX PLATFORM MODULES</p>
+        <p className="eyebrow text-center mb-4 text-gold font-bold uppercase tracking-widest text-xs">The Consylion Platform Standard</p>
         <h2 className="font-heading text-3xl md:text-4xl font-bold text-foreground text-center mb-24">
           Six Modules. One System. One Standard.
         </h2>

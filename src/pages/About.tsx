@@ -3,10 +3,9 @@ import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import Layout from "@/components/layout/Layout";
 import { ShieldCheck, Globe, Scale, Fingerprint, Zap, Landmark, ArrowRight, Eye, Activity, Layers } from "lucide-react";
-
+import vid1 from "@/assets/aboutvid.mp4"
 // Asset Imports
 import aboutHero from "@/assets/about-hero.jpg";
-import globalRoutes from "@/assets/global-routes.jpg";
 import pic1 from "@/assets/pic1.png"; // Used for Canadian Governance
 import pic2 from "@/assets/pic2.png"; // Used for Nigerian Operations
 import pic17 from "@/assets/pic17.png";
@@ -40,15 +39,15 @@ const items = [
 const pillars = [
   { 
     name: "Platform Architecture", 
-    desc: "The Consylion Logistics OS™ is the backbone — connecting quoting, booking, customs, cold chain, documentation, and billing into one intelligent workflow." 
+    desc: "The Consylion Logistics OS™ is the backbone of every shipment — connecting quoting, booking, customs, cold chain monitoring, documentation, and billing into a single, intelligent workflow." 
   },
   { 
     name: "Operational Coordination", 
-    desc: "Our coordination teams operate in real time, managing exceptions, validating milestones, and ensuring institutional standards." 
+    desc: "Our coordination teams operate in real time, managing exceptions, validating milestones, and ensuring that every movement adheres to institutional standards." 
   },
   { 
     name: "Governance and Accountability", 
-    desc: "Every business account has a named logistics professional. Every shipment has a complete audit trail. Every document is version-controlled." 
+    desc: "Every business account has a named logistics professional responsible for its supply chain. Every shipment has a complete audit trail. Every document is version-controlled. Every temperature log is archived.." 
   },
 ];
 
@@ -93,7 +92,35 @@ Consylion Global Logistics™ is the trade execution infrastructure company buil
         </motion.div>
       </div>
     </section>
+ <section className="relative py-32 bg-navy overflow-hidden">
+     
 
+      <div className="container-wide relative z-10 flex items-center justify-center">
+        
+        {/* Full-Width Video Housing (No Side Copy, Maximized Display Architecture) */}
+        <div className="w-full max-w-6xl relative flex items-center justify-center bg-black/40 border border-white/10 p-2 shadow-2xl group min-h-[400px] md:min-h-[550px]">
+          
+          {/* Subtle Tech Sight-lines Framing the Video */}
+          <div className="absolute top-0 left-0 border-t border-l border-gold/30 w-8 h-8 pointer-events-none m-4" />
+          <div className="absolute bottom-0 right-0 border-b border-r border-gold/30 w-8 h-8 pointer-events-none m-4" />
+          
+          {/* object-contain completely stops the asset from cropping */}
+          <video 
+            autoPlay 
+            muted 
+            loop 
+            playsInline 
+            className="w-full h-full max-h-[600px] object-contain opacity-70 group-hover:opacity-95 transition-opacity duration-700"
+          >
+            <source src={vid1} type="video/mp4" />
+          </video>
+
+          
+          
+        </div>
+
+      </div>
+    </section>
     {/* WHO WE ARE */}
     <section className="py-24 bg-white">
       <div className="container-wide">
@@ -103,7 +130,7 @@ Consylion Global Logistics™ is the trade execution infrastructure company buil
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
           >
-            <p className="eyebrow text-gold mb-4">Infrastructure, Not Improvisation</p>
+            <p className="eyebrow text-gold mb-4">Who We Are</p>
             <h2 className="font-heading text-3xl md:text-5xl font-bold text-navy mb-6">
               A Global Logistics Infrastructure Company.
             </h2>
@@ -145,7 +172,7 @@ We are the operating system of trade.
         </div>
       </div>
     </section>
-
+  
     {/* PURPOSE BANNER */}
     <section className="relative py-32 bg-navy text-white overflow-hidden border-t border-divider">
       <div className="container-wide relative z-10">
@@ -267,7 +294,7 @@ We are the operating system of trade.
           </h2>
         </div>
 
-        <div className="grid md:grid-cols-3 gap-12 items-stretch">
+        <div className="grid md:grid-cols-3 gap-9 items-stretch">
           {pillars.map((p, i) => (
             <motion.div
               key={i}
@@ -298,7 +325,7 @@ We are the operating system of trade.
 
                 {/* 3. CONTENT */}
                 <div className="relative z-10">
-                  <h3 className="font-heading text-xl font-bold text-navy group-hover:text-gold transition-colors mb-6 leading-tight">
+                  <h3 className="font-heading text-[1.16rem]  font-bold text-navy group-hover:text-gold transition-colors mb-6 leading-tight">
                     {p.name}
                   </h3>
                   
@@ -564,9 +591,6 @@ If your organization requires precision, compliance, and complete visibility —
           </Button>
           <Button variant="outline" size="lg" className="border-white/20 text-white hover:bg-white hover:text-navy rounded-none px-12 h-16 font-bold" asChild>
             <Link to="/business-accounts">Open Business Account</Link>
-          </Button>
-          <Button variant="outline" size="lg" className="border-white/20 text-white hover:bg-white hover:text-navy rounded-none px-12 h-16 font-bold" asChild>
-            <Link to="/contact">Contact Our Team</Link>
           </Button>
         </div>
       </div>

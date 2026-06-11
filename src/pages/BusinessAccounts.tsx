@@ -2,7 +2,6 @@ import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import Layout from "@/components/layout/Layout";
-import heroImg from "@/assets/hero-terminal.jpg";
 
 const features = [
   { 
@@ -84,7 +83,8 @@ const BusinessAccounts = () => (
   <Layout>
     {/* 01. CINEMATIC HERO */}
     <section className="relative h-auto flex items-center overflow-hidden">
-      <img src={heroImg} alt="Institutional logistics" className="absolute inset-0 w-full h-full object-cover grayscale-[30%]" />
+      <img        src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
+ alt="Institutional logistics" className="absolute inset-0 w-full h-full object-cover " />
       <div className="absolute inset-0 bg-gradient-to-r from-navy via-navy/90 to-transparent" />
       
       <div className="relative z-10 container-wide py-20 w-full">
@@ -134,7 +134,7 @@ const BusinessAccounts = () => (
   <img 
     src={f.img} 
     alt={f.title} 
-    className="absolute inset-0 w-full h-full object-cover opacity-40 grayscale transition-all duration-700 group-hover:scale-110 group-hover:grayscale-0 group-hover:opacity-60" 
+    className="absolute inset-0 w-full h-full object-cover opacity-40  transition-all duration-700 group-hover:scale-110 group-hover:grayscale-0 group-hover:opacity-60" 
   />
   <div className="absolute inset-0 bg-gradient-to-t from-navy via-transparent to-transparent" />
   
@@ -182,7 +182,7 @@ const BusinessAccounts = () => (
                 <img 
                   src={p.img} 
                   alt={p.title} 
-                  className="w-full h-full object-cover grayscale group-hover:grayscale-0 group-hover:scale-105 transition-all duration-500"
+                  className="w-full h-full object-cover  group-hover:grayscale-0 group-hover:scale-105 transition-all duration-500"
                 />
                 <div className="absolute inset-0 bg-navy/10 group-hover:bg-transparent transition-colors" />
               </div>
@@ -219,7 +219,7 @@ const BusinessAccounts = () => (
             >
               {/* Image Segment */}
               <div className="w-full md:w-1/3 relative overflow-hidden h-48 md:h-full">
-                <img src={o.img} alt={o.stage} className="absolute inset-0 w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-700" />
+                <img src={o.img} alt={o.stage} className="absolute inset-0 w-full h-full object-cover  group-hover:grayscale-0 transition-all duration-700" />
                 <div className="absolute inset-0 bg-navy/20 group-hover:bg-transparent transition-colors" />
               </div>
 

@@ -116,7 +116,7 @@ const CaseStudies = () => (
 
           <div className="flex flex-wrap gap-4 mt-8">
             <Button className="bg-navy text-white hover:bg-gold hover:text-navy rounded-none px-8 h-14 font-bold uppercase tracking-widest text-[10px]" asChild>
-              <Link to="/contact" className="flex items-center gap-2">
+              <Link to="#" className="flex items-center gap-2">
                 Read Full Case Study <ArrowRight size={14} />
               </Link>
             </Button>
@@ -149,7 +149,7 @@ const CaseStudies = () => (
                 <p className="font-heading text-lg md:text-xl font-bold text-gold">
                   {stat.val === "0" ? "Zero" : stat.val === "100%" && idx !== 4 ? "First-pass" : stat.val === "100%" ? "100%" : <Counter value={stat.val} />}
                 </p>
-                <p className="font-body text-[8px] uppercase tracking-wider text-white/50 mt-1 line-clamp-2 h-6">{stat.label}</p>
+                <p className="font-body text-[8px] uppercase tracking-wider text-white/50 mt-1  h-6">{stat.label}</p>
               </div>
             ))}
           </div>

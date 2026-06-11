@@ -4,6 +4,7 @@ import Layout from "@/components/layout/Layout";
 import { Button } from "@/components/ui/button";
 import { ArrowRight, Search, Filter } from "lucide-react";
 import globalRoutes from "@/assets/last-mile.jpg";
+import { Link } from "react-router-dom";
 
 const categories = [
   { 
@@ -217,9 +218,6 @@ const Insights = () => {
                 </button>
               ))}
             </div>
-            <div className="hidden lg:flex items-center gap-2 text-navy/40 text-[10px] uppercase font-bold tracking-tighter">
-              <Search size={14} /> Search Intelligence
-            </div>
           </div>
         </div>
       </section>
@@ -300,19 +298,18 @@ const Insights = () => {
           <h2 className="font-heading text-3xl text-white md:text-4xl font-bold mb-8">
             Get Intelligence Updates Delivered Directly to Your Team.
           </h2>
-          <div className="flex flex-col sm:flex-row gap-4 mt-10">
-            <input 
-              type="email" 
-              placeholder="Institutional Email Address" 
-              className="bg-white/5 border border-white/10 px-6 py-4 flex-grow font-body text-sm focus:outline-none focus:border-gold transition-colors"
-            />
+          <div className="flex flex-col sm:flex-row gap-4 mt-10 justify-center ">
+            <Link to="/contact">
             <Button className="bg-gold text-navy hover:bg-white rounded-none px-10 h-14 font-bold uppercase tracking-widest text-[10px]">
-              Subscribe
+               View All Articles    
             </Button>
+            </Link>
+            <Link to="/contact">
+            <Button className="bg-navy text-gold border border-gold hover:bg-white rounded-none px-10 h-14 font-bold uppercase tracking-widest text-[10px]">
+                Subscribe to Updates   
+            </Button>
+            </Link>
           </div>
-          <p className="text-white/40 text-[10px] mt-6 font-body uppercase tracking-tighter">
-            By subscribing, you agree to receive trade updates and operational reports.
-          </p>
         </div>
       </section>
     </Layout>
