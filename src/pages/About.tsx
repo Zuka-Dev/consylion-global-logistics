@@ -92,25 +92,23 @@ Consylion Global Logistics™ is the trade execution infrastructure company buil
         </motion.div>
       </div>
     </section>
- <section className="relative py-32 bg-navy overflow-hidden">
-     
+ <section className="relative py-32 bg-gold/50 overflow-hidden">
+     <img src={pic2} alt="Lanes" className="absolute inset-0 w-full h-full object-cover" />
+      <div className="absolute inset-0 bg-gold/70 backdrop-blur-sm" />
 
       <div className="container-wide relative z-10 flex items-center justify-center">
         
         {/* Full-Width Video Housing (No Side Copy, Maximized Display Architecture) */}
-        <div className="w-full max-w-6xl relative flex items-center justify-center bg-black/40 border border-white/10 p-2 shadow-2xl group min-h-[400px] md:min-h-[550px]">
+        <div className="w-full max-w-6xl relative flex items-center justify-center bg-transparent border border-gold/10 p-2 shadow-2xl group min-h-[400px] md:min-h-[550px]">
           
-          {/* Subtle Tech Sight-lines Framing the Video */}
-          <div className="absolute top-0 left-0 border-t border-l border-gold/30 w-8 h-8 pointer-events-none m-4" />
-          <div className="absolute bottom-0 right-0 border-b border-r border-gold/30 w-8 h-8 pointer-events-none m-4" />
-          
+      
           {/* object-contain completely stops the asset from cropping */}
           <video 
             autoPlay 
             muted 
             loop 
             playsInline 
-            className="w-full h-full max-h-[600px] object-contain opacity-70 group-hover:opacity-95 transition-opacity duration-700"
+            className="w-full h-full max-h-[600px] object-contain opacity-70 group-hover:opacity-100 transition-opacity duration-700"
           >
             <source src={vid1} type="video/mp4" />
           </video>
@@ -576,12 +574,12 @@ Consylion Global Logistics Inc. is federally incorporated under the Canada Busin
     {/* FINAL FOOTER CTA */}
      <section className="relative h-[80vh] flex items-center justify-center text-center">
       <img src={pic2} alt="Lanes" className="absolute inset-0 w-full h-full object-cover" />
-      <div className="absolute inset-0 bg-navy/90 backdrop-blur-sm" />
+      <div className="absolute inset-0 bg-gold/70 backdrop-blur-sm" />
       <div className="relative z-10 max-w-3xl px-6">
-        <p className="font-heading text-xs font-bold uppercase tracking-[0.5em] text-gold mb-6">The Infrastructure is Ready</p>
+        <p className=" text-xs font-mono font-bold uppercase tracking-[0.3em] text-navy mb-6">The Infrastructure is Ready</p>
 <h2 className="text-white font-heading text-4xl md:text-6xl font-bold mb-8">          The Infrastructure of Global Trade.
         </h2>
-        <p className="font-body text-white/60 mb-12 text-lg">
+        <p className="font-body text-white/80 mb-12 text-lg">
          Consylion is the institution behind the operating system that moves global supply chains.
 If your organization requires precision, compliance, and complete visibility — the infrastructure is ready.
 </p>

@@ -1,7 +1,23 @@
+import React from 'react';
 import SectionHeading from './SectionHeading';
 import logo from "@/assets/consylogo.svg";
 import { File, Radar, Server, Shield, Snowflake, User2 } from 'lucide-react';
-import React from 'react';
+
+// ─── SVG Coordinate Space Config ──────────────────────────────────────────────
+// Expanded canvas boundaries to handle larger cards and wider radial spacing
+const TOTAL = 6;
+const CX = 410; // Re-centered anchor for the 820x820 workspace
+const CY = 410;
+const R = 290;  // Increased radius for enhanced breathing room
+
+function getCardPosition(index: number) {
+  const angleDeg = (index * (360 / TOTAL) + 270) % 360;
+  const rad = (angleDeg * Math.PI) / 180;
+  return {
+    x: CX + Math.cos(rad) * R,
+    y: CY + Math.sin(rad) * R,
+  };
+}
 
 export default function ConsylionStandardSection() {
   const metricsData = [
@@ -54,9 +70,8 @@ export default function ConsylionStandardSection() {
       {/* Subtle Architectural Dot Matrix Background */}
       <div className="absolute inset-0 bg-[radial-gradient(#ffffff08_1px,transparent_1px)] [background-size:16px_16px] pointer-events-none" />
       
-      {/* Structural Orbital Accent Ring Backgrounds — Perfectly aligned with new card radius metrics */}
-      <div className="absolute top-1/2 left-[70%] -translate-x-[70%] -translate-y-1/2 w-[660px] h-[660px] border-2 border-gold rounded-full hidden xl:block pointer-events-none" />
-      <div className="absolute top-1/2 left-[70%] -translate-x-1/2 -translate-y-1/2 w-[900px] h-[900px] border border-gold/5 rounded-full hidden xl:block pointer-events-none animate-[spin_240s_linear_infinite]" />
+      {/* Background Rotating Outer Accent Ring */}
+      <div className="absolute top-1/2 left-[70%] -translate-x-1/2 -translate-y-1/2 w-[1000px] h-[1000px] border border-gold/5 rounded-full hidden xl:block pointer-events-none animate-[spin_240s_linear_infinite]" />
 
       <div className="container mx-auto px-6 relative z-10 w-full">
         <div className="grid grid-cols-1 xl:grid-cols-12 gap-16 items-center">
@@ -82,90 +97,180 @@ export default function ConsylionStandardSection() {
           {/* ========================================================= */}
           {/* RIGHT COLUMN: RE-CENTERED ORBIT MECHANICS CONTAINER       */}
           {/* ========================================================= */}
-          <div className="xl:col-span-8 relative flex items-center justify-center min-h-[600px] xl:h-[750px] w-full">
+          <div className="xl:col-span-8 relative flex items-center justify-center min-h-[650px] xl:h-[820px] xl:w-[820px] mx-auto xl:mr-0">
             
-            {/* CENTRAL EMBEDDED LOGO DIV ANCHOR USING IMPORTED BRAND SVG */}
-            <div className="hidden xl:flex absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-44 h-44 rounded-full bg-gradient-to-br from-[#E6C667] via-[#C59B27] to-[#967009] p-[2px] shadow-[0_0_40px_rgba(197,155,39,0.2)] z-30 items-center justify-center">
-              <div className="w-full h-full rounded-full bg-navy flex items-center justify-center p-8 relative group overflow-hidden">
-                <div className="absolute inset-0 bg-gradient-to-br from-gold via-gold to-[#967009] opacity-80" />
-                <div className="w-24 h-24 relative z-10 transition-transform duration-700 group-hover:scale-105 flex items-center justify-center">
-                  <img 
-                    src={logo} 
-                    alt="Consylion Logo" 
-                    className="w-full h-full object-contain filter drop-shadow-[0_2px_8px_rgba(212,175,55,0.3)]"
-                  />
+            {/* ── RESPONSIVE COMPONENT SWITCHBOARD ── */}
+            {/* MOBILE / TABLET GRID VIEW (hidden on xl) */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 xl:hidden w-full">
+              {metricsData.map((item, i) => (
+                <div
+                  key={i}
+                  className="group relative min-h-[220px] overflow-hidden rounded-xl border border-[rgba(197,155,39,0.3)] hover:border-gold transition-all duration-300 flex flex-col justify-center items-center p-6 text-center cursor-pointer bg-gradient-to-br from-navy to-navy/90"
+                >
+                  <img src={item.img} alt={item.title} className="absolute inset-0 w-full h-full object-cover opacity-35 group-hover:opacity-10 transition-opacity duration-500 pointer-events-none" />
+                  <div className="absolute inset-0 bg-navy/40 group-hover:bg-navy/95 transition-colors duration-500" />
+
+                  <div className="relative z-10 flex flex-col items-center gap-2 group-hover:opacity-0 group-hover:-translate-y-2 transition-all duration-300">
+                    <div className="text-gold">
+                      {React.isValidElement(item.iconPath) && React.cloneElement(item.iconPath, { className: "w-8 h-8 stroke-[1.5]" })}
+                    </div>
+                    <span className="font-heading font-black text-base bg-gradient-to-r from-[#E6C667] to-[#C59B27] bg-clip-text text-transparent">{item.metric}</span>
+                    <h4 className="text-[11px] font-semibold uppercase tracking-widest text-white/70">{item.title}</h4>
+                  </div>
+
+                  <div className="absolute inset-0 z-20 flex flex-col items-center justify-center px-5 opacity-0 group-hover:opacity-100 transition-opacity duration-300 bg-navy/95">
+                    <p className="text-white/85 text-xs leading-relaxed text-center">{item.desc}</p>
+                    <span className="block mt-3 h-[2px] w-8 rounded-full" style={{ background: "linear-gradient(90deg,#E6C667,#C59B27)" }} />
+                  </div>
                 </div>
-              </div>
+              ))}
             </div>
 
-            {/* ORBITAL CARDS RESPONSIVE WRAPPER */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 xl:block w-full h-full relative">
+            {/* DESKTOP ORBITAL STAGE (hidden on mobile/tablet) */}
+            <div className="hidden xl:block relative w-[820px] h-[820px]">
+              
+              {/* 1. SVG INFRASTRUCTURE LAYER */}
+              <svg
+                width="820"
+                height="820"
+                viewBox="0 0 820 820"
+                className="absolute inset-0 pointer-events-none overflow-visible"
+                aria-hidden="true"
+              >
+                <defs>
+                  {/* Gold Connector Gradients */}
+                  {metricsData.map((_, i) => {
+                    const { x, y } = getCardPosition(i);
+                    return (
+                      <linearGradient
+                        key={i}
+                        id={`line-gold-${i}`}
+                        x1={CX} y1={CY} x2={x} y2={y}
+                        gradientUnits="userSpaceOnUse"
+                      >
+                        <stop offset="0%" stopColor="#C59B27" stopOpacity=".85" />
+                        <stop offset="100%" stopColor="#E6C667" stopOpacity=".15" />
+                      </linearGradient>
+                    );
+                  })}
+                </defs>
+
+                {/* Concentric Orbit Paths */}
+                <circle cx={CX} cy={CY} r={R} fill="none" stroke="rgba(197,155,39,0.08)" strokeWidth="1" strokeDasharray="6 10" />
+                <circle cx={CX} cy={CY} r={R + 14} fill="none" stroke="rgba(197,155,39,0.03)" strokeWidth="6" />
+
+                {/* Vector Connector Lines */}
+                {metricsData.map((_, i) => {
+                  const { x, y } = getCardPosition(i);
+                  return (
+                    <g key={i}>
+                      <line
+                        x1={CX} y1={CY} x2={x} y2={y}
+                        stroke={`url(#line-gold-${i})`}
+                        strokeWidth="1.2"
+                        strokeLinecap="round"
+                        style={{
+                          strokeDasharray: '450',
+                          strokeDashoffset: '450',
+                          animation: `drawOrbitLine 0.9s ease-out ${0.1 + i * 0.1}s forwards`,
+                        }}
+                      />
+                      <circle cx={x} cy={y} r={3} fill="#C59B27" opacity=".6" />
+                    </g>
+                  );
+                })}
+              </svg>
+
+              {/* 2. CENTRAL EMBEDDED LOGO INTERSECT ANCHOR */}
+              <div 
+                className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-44 h-44 rounded-full bg-gradient-to-br from-[#E6C667] via-[#C59B27] to-[#967009] p-[2px] shadow-[0_0_50px_rgba(197,155,39,0.15)] z-30 items-center justify-center flex"
+                style={{ left: `${(CX / 820) * 100}%`, top: `${(CY / 820) * 100}%` }}
+              >
+                <div className="w-full h-full rounded-full bg-navy flex items-center justify-center p-6 relative group overflow-hidden border border-white/5">
+<div className="absolute inset-0 bg-gradient-to-br from-[#FFF0A0] via-[#C59B27] to-[#7A5400] opacity-90" />
+                  <div className="w-24 h-24 relative z-10  transition-transform duration-700 group-hover:scale-105 flex items-center justify-center">
+                    <img 
+                      src={logo} 
+                      alt="Consylion Logo" 
+                      className="w-full h-full object-contain filter drop-shadow-[0_2px_8px_rgba(212,175,55,0.3)]"
+                    />
+                  </div>
+                </div>
+              </div>
+
+              {/* 3. CLIPPED GEOMETRIC ORBITAL CARDS */}
               {metricsData.map((item, i) => {
-                // Expanded Radius parameter to provide beautiful horizontal breathing space and line synchronization
-                const totalItems = 6;
-                const angle = (i * (360 / totalItems) + 270) % 360;
-                const radius = 330; 
-                
-                const xPos = Math.cos((angle * Math.PI) / 180) * radius;
-                const yPos = Math.sin((angle * Math.PI) / 180) * radius;
+                const { x, y } = getCardPosition(i);
+                const leftPct = (x / 820) * 100;
+                const topPct = (y / 820) * 100;
 
                 return (
-                  <div 
-                    key={i} 
-                    className="group relative min-h-[200px] xl:h-[160px] xl:w-[250px] overflow-hidden bg-navy-light/10 border border-white/10 backdrop-blur-md rounded-lg transition-all duration-500 hover:border-gold flex flex-col justify-center items-center p-6 text-center shadow-brand-xl xl:absolute"
+                  <div
+                    key={i}
+                    className="group"
                     style={{
-                      '--xl-left': `calc(50% + ${xPos}px)`,
-                      '--xl-top': `calc(50% + ${yPos}px)`,
-                    } as React.CSSProperties}
-                    data-orbit-item={i}
+                      position: "absolute",
+                      left: `${leftPct}%`,
+                      top: `${topPct}%`,
+                      transform: "translate(-50%, -50%)",
+                      width: 260,  // Increased width
+                      height: 160, // Increased height
+                      zIndex: 2,
+                    }}
                   >
-                    {/* Background Asset with Increased Default Visibility */}
-                    <img 
-                      src={item.img} 
-                      className="absolute inset-0 w-full h-full object-cover opacity-90 group-hover:opacity-10 group-hover:scale-105 transition-all duration-700 pointer-events-none" 
-                      alt={item.title} 
+                    {/* Layered Structural Under-Card */}
+                    <div 
+                      className="absolute inset-0 bg-navy/40 border border-white/5 transition-all duration-500 ease-out translate-x-2 translate-y-2 pointer-events-none -z-10 group-hover:translate-x-1 group-hover:translate-y-1 group-hover:border-gold/20"
+                      style={{
+                        clipPath: 'polygon(16px 0%, 100% 0%, 100% calc(100% - 16px), calc(100% - 16px) 100%, 0% 100%, 0% 16px)'
+                      }}
                     />
-                    
-                    {/* Protective Visual Vignette Mask Layer */}
-                    <div className="absolute inset-0 bg-navy/60 group-hover:bg-navy/95 transition-colors duration-500 z-0" />
-                    
-                    {/* ========================================================= */}
-                    {/* DEFAULT VIEW STATE LAYER                                  */}
-                    {/* ========================================================= */}
-                    <div className="relative z-10 flex flex-col justify-center items-center w-full h-full transition-all duration-500 group-hover:opacity-0 group-hover:scale-95 group-hover:pointer-events-none">
-                      
-                      {/* Dynamic Clone Injector to flawlessly upscale Lucide component vectors */}
-                      <div className="text-gold mb-4 text-center flex items-center justify-center">
-                        {React.isValidElement(item.iconPath) && 
-                          React.cloneElement(item.iconPath as React.ReactElement<any>, { 
-                            className: "w-9 h-9 stroke-[1.5]",
-                          })
-                        }
+
+                    {/* Main Foreground Card Canvas */}
+                    <div
+                      className="relative w-full h-full overflow-hidden cursor-pointer border border-[rgba(197,155,39,0.25)] transition-all duration-500 hover:-translate-y-1 hover:-translate-x-0.5"
+                      style={{ 
+                        background: "linear-gradient(135deg, #0A1424 0%, #12223B 100%)", // Explicit dark corporate navy spectrums
+                        clipPath: 'polygon(16px 0%, 100% 0%, 100% calc(100% - 16px), calc(100% - 16px) 100%, 0% 100%, 0% 16px)'
+                      }}
+                    >
+                      {/* Background Visual Specimen with enhanced baseline visibility */}
+                      <img
+                        src={item.img}
+                        alt={item.title}
+                        className="absolute inset-0 w-full h-full object-cover opacity-35 group-hover:opacity-10 group-hover:scale-105 transition-all duration-700 pointer-events-none"
+                      />
+
+                      {/* Protective Ambient Veil Layer */}
+                      <div className="absolute inset-0 bg-navy/30 group-hover:bg-navy/95 transition-colors duration-500" />
+
+                      {/* Default View State Container */}
+                      <div className="absolute inset-0 z-10 flex flex-col items-center justify-center gap-2 px-4 text-center transition-all duration-400 group-hover:opacity-0 group-hover:-translate-y-2 group-hover:pointer-events-none">
+                        <div className="text-gold mb-0.5">
+                          {React.isValidElement(item.iconPath) &&
+                            React.cloneElement(item.iconPath as React.ReactElement<any>, {
+                              className: "w-7 h-7 stroke-[1.3]",
+                            })}
+                        </div>
+                        <h4 className="text-[10px] font-heading font-black uppercase tracking-[0.15em] text-white/90 max-w-[210px] leading-snug">
+                          {item.title}
+                        </h4>
+                        <span className="font-heading text-xs font-extrabold tracking-wide bg-gradient-to-r from-[#E6C667] to-[#C59B27] bg-clip-text text-transparent mt-0.5">
+                          {item.metric}
+                        </span>
                       </div>
 
-                      {/* Title: Unclipped, full sizing output parameters */}
-                      <h4 className="text-white font-heading text-xs md:text-sm font-bold uppercase tracking-wider mb-2 px-1">
-                        {item.title}
-                      </h4>
+                      {/* Hover Structural Insight Container */}
+                      <div className="absolute inset-0 z-20 flex flex-col items-center justify-center px-6 opacity-0 translate-y-2 pointer-events-none transition-all duration-400 group-hover:opacity-100 group-hover:translate-y-0 group-hover:pointer-events-auto bg-navy/95">
+                        <p className="text-white/85 text-[11px] font-body leading-relaxed text-center">
+                          {item.desc}
+                        </p>
+                        <span className="block mt-3 h-[1px] w-8 bg-gradient-to-r from-[#E6C667] to-[#C59B27] rounded-full" />
+                      </div>
 
-                      {/* Metric: Aligned center below title in brushed gold gradient style */}
-                      <span className="font-heading text-sm md:text-base font-black tracking-wide bg-gradient-to-r from-[#E6C667] to-[#C59B27] bg-clip-text text-transparent">
-                        {item.metric}
-                      </span>
+                      {/* Micro Edge Laser Sweep */}
+                      <div className="absolute top-0 left-0 h-[2px] w-0 bg-[#C59B27] transition-all duration-500 group-hover:w-full" />
                     </div>
-
-                    {/* ========================================================= */}
-                    {/* HOVER REVEAL DESC LAYER                                   */}
-                    {/* ========================================================= */}
-                    <div className="absolute inset-0 p-5 flex flex-col justify-center items-center bg-navy/95 z-20 opacity-0 group-hover:opacity-100 transition-all duration-500 scale-105 group-hover:scale-100 pointer-events-none group-hover:pointer-events-auto">
-                      <p className="text-white/90 font-body text-xs leading-relaxed text-center">
-                        {item.desc}
-                      </p>
-                      <div className="w-8 h-px bg-gold mt-3" />
-                    </div>
-
-                    {/* Linear Micro Border Edge Reveal on Hover */}
-                    <div className="absolute top-0 left-0 w-0 h-[2px] bg-gold transition-all duration-500 group-hover:w-full" />
                   </div>
                 );
               })}
@@ -175,17 +280,15 @@ export default function ConsylionStandardSection() {
         </div>
       </div>
 
-      {/* Stylesheet override mechanism handles responsive matrix mechanics cleanly */}
+      {/* Embedded Animation System Controls */}
       <style>{`
+        @keyframes drawOrbitLine {
+          from { stroke-dashoffset: 450; }
+          to   { stroke-dashoffset: 0;   }
+        }
         @media (min-width: 1280px) {
-          [data-orbit-item] {
-            left: var(--xl-left) !important;
-            top: var(--xl-top) !important;
-            transform: translate(-50%, -50%) !important;
-          }
-          [data-orbit-item]:hover {
-            transform: translate(-50%, -54%) scale(1.04) !important;
-            box-shadow: 0 30px 60px rgba(0,0,0,0.7), 0 0 30px rgba(197,155,39,0.2) !important;
+          .group:hover {
+            z-index: 40 !important;
           }
         }
       `}</style>

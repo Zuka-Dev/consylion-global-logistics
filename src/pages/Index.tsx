@@ -732,12 +732,8 @@ GLOBAL TRADE. DIGITALLY ORCHESTRATED.
       <div className="container-wide relative z-10 flex items-center justify-center">
         
         {/* Full-Width Video Housing (No Side Copy, Maximized Display Architecture) */}
-        <div className="w-full max-w-6xl relative flex items-center justify-center bg-black/40 border border-white/10 p-2 shadow-2xl group min-h-[400px] md:min-h-[550px]">
-          
-          {/* Subtle Tech Sight-lines Framing the Video */}
-          <div className="absolute top-0 left-0 border-t border-l border-gold/30 w-8 h-8 pointer-events-none m-4" />
-          <div className="absolute bottom-0 right-0 border-b border-r border-gold/30 w-8 h-8 pointer-events-none m-4" />
-          
+        <div className="w-full max-w-6xl relative flex items-center justify-center bg-transparent border border-gold/10 p-2 shadow-2xl group min-h-[400px] md:min-h-[550px]">
+     
           {/* object-contain completely stops the asset from cropping */}
           <video 
             autoPlay 

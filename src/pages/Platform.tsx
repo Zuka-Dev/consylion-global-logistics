@@ -13,7 +13,7 @@ import {
   Archive, 
   ArrowRight 
 } from "lucide-react";
-
+import pic2 from "@/assets/industrial.jpg"
 const modules = [
   { 
     img: "https://images.unsplash.com/photo-1578575437130-527eed3abbec?q=80&w=1170&auto=format&fit=crop", 
@@ -309,7 +309,10 @@ const Platform = () => (
     </section>
 
     {/* Footer CTA */}
-    <section className="py-24 bg-navy text-white text-center relative overflow-hidden">
+    <section className="py-24 text-white text-center relative overflow-hidden">
+           <img src={pic2} alt="Lanes" className="absolute inset-0 w-full h-full object-cover" />
+      <div className="absolute inset-0 bg-navy/70 backdrop-blur-sm" />
+
       <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[1000px] h-[1000px] bg-gold/5 rounded-full blur-[120px] pointer-events-none" />
       <div className="container-wide relative z-10">
         <h2 className="font-heading text-4xl md:text-6xl font-bold mb-8 italic text-gold">The Operating System of Trade is Ready</h2>
