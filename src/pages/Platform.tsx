@@ -311,12 +311,12 @@ const Platform = () => (
     {/* Footer CTA */}
     <section className="py-24 text-white text-center relative overflow-hidden">
            <img src={pic2} alt="Lanes" className="absolute inset-0 w-full h-full object-cover" />
-      <div className="absolute inset-0 bg-navy/70 backdrop-blur-sm" />
+      <div className="absolute inset-0 bg-cream opacity-90 backdrop-blur-sm" />
 
       <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[1000px] h-[1000px] bg-gold/5 rounded-full blur-[120px] pointer-events-none" />
       <div className="container-wide relative z-10">
         <h2 className="font-heading text-4xl md:text-6xl font-bold mb-8 italic text-gold">The Operating System of Trade is Ready</h2>
-        <p className="font-body text-white/60 text-lg max-w-2xl mx-auto mb-12">
+        <p className="font-body text-navy/90 text-lg max-w-2xl mx-auto mb-12">
           Consylion Logistics OS™ is the infrastructure beneath every shipment we manage — engineered for organizations that require precision, compliance, and complete visibility.
         </p>
         <div className="flex flex-wrap justify-center gap-4">
@@ -326,7 +326,7 @@ const Platform = () => (
               <ArrowRight className="group-hover:translate-x-2 transition-transform" size={20} />
             </Link>
           </Button>
-          <Button size="lg" variant="outline" className="border-white/20 text-white hover:bg-white hover:text-navy rounded-none px-12 h-16 font-bold" asChild>
+          <Button size="lg" variant="outline" className="border-navy text-navy hover:bg-white hover:text-navy rounded-none px-12 h-16 font-bold" asChild>
             <Link to="/contact">Book a Demonstration</Link>
           </Button>
         </div>

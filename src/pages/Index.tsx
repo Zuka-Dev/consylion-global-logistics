@@ -872,7 +872,7 @@ Consylion executed the full operation — certified origin pickup, continuous Co
     {/* SECTION 14: FINAL CALL TO ACTION */}
     <section className="relative h-[85vh] flex items-center justify-center text-center">
       <img src={pic1} alt="Lanes Execution Map" className="absolute inset-0 w-full h-full object-cover" />
-      <div className="absolute inset-0 bg-navy/95 backdrop-blur-sm" />
+      <div className="absolute inset-0 bg-navy/60 backdrop-blur-sm" />
       <div className="relative z-10 max-w-4xl px-6">
         <p className="font-heading text-xs font-bold uppercase tracking-[0.5em] text-gold mb-6">READY TO MOVE</p>
         <h2 className="text-white font-heading text-4xl md:text-6xl font-bold mb-6">The infrastructure is ready. Is your supply chain using it?</h2>

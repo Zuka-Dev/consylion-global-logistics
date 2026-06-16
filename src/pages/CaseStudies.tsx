@@ -8,6 +8,7 @@ import { ArrowRight, BarChart3, ShieldCheck, Thermometer } from "lucide-react";
 // Asset Imports
 import coldChain from "@/assets/cold-chain.jpg";
 import pic7 from "@/assets/pic7.png";
+import pic9 from "@/assets/pic9.png";
 
 // --- REUSABLE COUNTER COMPONENT ---
 const Counter = ({ value, duration = 2 }: { value: string; duration?: number }) => {
@@ -252,30 +253,32 @@ const CaseStudies = () => (
     </section>
 
     {/* 04. FINAL CTA - THE PROVEN SYSTEM */}
-    <section className="py-24 bg-navy text-white text-center relative overflow-hidden">
-      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[1000px] h-[1000px] bg-gold/5 rounded-full blur-[120px] pointer-events-none" />
-      
-      <div className="container-wide relative z-10">
-        <h2 className="font-heading text-4xl md:text-6xl font-bold mb-8 text-white">
+
+    <section className="py-24 text-white text-center relative overflow-hidden">
+               <img src={pic9} alt="Lanes" className="absolute inset-0 w-full h-full object-cover" />
+          <div className="absolute inset-0 bg-cream opacity-90 backdrop-blur-sm" />
+    
+          <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[1000px] h-[1000px] bg-gold/5 rounded-full blur-[120px] pointer-events-none" />
+          <div className="container-wide relative z-10">
+<h2 className="font-heading text-4xl md:text-6xl font-bold mb-8 text-navy">
           The Infrastructure is proven. <br />
           <span className="italic text-gold">Your Supply Chain can run on it.</span>
-        </h2>
-        <p className="font-body text-white/60 text-lg max-w-2xl mx-auto mb-12">
+        </h2>            <p className="font-body text-navy/90 text-lg max-w-2xl mx-auto mb-12">
           Consylion delivers documented, repeatable, institutional-grade logistics execution across industries and corridors.
-        </p>
-        <div className="flex flex-wrap justify-center gap-4">
+            </p>
+            <div className="flex flex-wrap justify-center gap-4">
           <Button size="lg" className="bg-gold text-navy hover:bg-white rounded-none px-12 h-16 font-bold uppercase tracking-wider text-xs" asChild>
             <Link to="/contact">Start Your Shipment</Link>
           </Button>
-          <Button size="lg" variant="outline" className="border-white/20 text-white hover:bg-white hover:text-navy rounded-none px-12 h-16 font-bold uppercase tracking-wider text-xs" asChild>
+          <Button size="lg" variant="outline" className="border-navy text-navy hover:bg-white hover:text-navy rounded-none px-12 h-16 font-bold uppercase tracking-wider text-xs" asChild>
             <Link to="/business-accounts">Open a Business Account</Link>
           </Button>
-          <Button size="lg" variant="outline" className="border-white/20 text-white hover:bg-white hover:text-navy rounded-none px-12 h-16 font-bold uppercase tracking-wider text-xs" asChild>
+          <Button size="lg" variant="outline" className="border-navy text-navy hover:bg-white hover:text-navy rounded-none px-12 h-16 font-bold uppercase tracking-wider text-xs" asChild>
             <Link to="/platform">Explore the Platform</Link>
           </Button>
         </div>
-      </div>
-    </section>
+          </div>
+        </section>
   </Layout>
 );
 

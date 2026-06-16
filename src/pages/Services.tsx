@@ -195,7 +195,7 @@ Clients do not coordinate between vendors. They operate within a single, orchest
     {/* CTA */}
     <section className="relative h-[80vh] flex items-center justify-center text-center">
       <img src={pic2} alt="Lanes" className="absolute inset-0 w-full h-full object-cover" />
-      <div className="absolute inset-0 bg-navy/90 backdrop-blur-sm" />
+      <div className="absolute inset-0 bg-navy/55 backdrop-blur-sm" />
       <div className="relative z-10 max-w-3xl px-6">
 <p className="font-heading text-xs font-bold uppercase tracking-[0.5em] text-gold mb-6">The Infrastructure is Ready</p>
         <h2 className="text-white font-heading text-4xl md:text-6xl font-bold mb-8">One Infrastrcture. Six capabilities. Global execution.

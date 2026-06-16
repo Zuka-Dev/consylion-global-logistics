@@ -5,7 +5,7 @@ import { Button } from "@/components/ui/button";
 import { ArrowRight, Search, Filter } from "lucide-react";
 import globalRoutes from "@/assets/last-mile.jpg";
 import { Link } from "react-router-dom";
-
+import pic9 from "@/assets/pic18.png"
 const categories = [
   { 
     name: "All", 
@@ -292,26 +292,27 @@ const Insights = () => {
       </section>
 
       {/* 05. NEWSLETTER / FOOTER CTA */}
-      <section id="subscribe-section" className="py-24 bg-navy text-white text-center border-t border-gold/20">
-        <div className="container-wide max-w-2xl">
-          <p className="font-body text-gold text-xs font-bold uppercase tracking-widest mb-6">Stay Informed</p>
-          <h2 className="font-heading text-3xl text-white md:text-4xl font-bold mb-8">
-            Get Intelligence Updates Delivered Directly to Your Team.
-          </h2>
-          <div className="flex flex-col sm:flex-row gap-4 mt-10 justify-center ">
-            <Link to="/contact">
-            <Button className="bg-gold text-navy hover:bg-white rounded-none px-10 h-14 font-bold uppercase tracking-widest text-[10px]">
-               View All Articles    
-            </Button>
-            </Link>
-            <Link to="/contact">
-            <Button className="bg-navy text-gold border border-gold hover:bg-white rounded-none px-10 h-14 font-bold uppercase tracking-widest text-[10px]">
-                Subscribe to Updates   
-            </Button>
-            </Link>
-          </div>
+
+      <section id="subscribe-section" className="py-24 text-white text-center relative overflow-hidden">
+               <img src={pic9} alt="Lanes" className="absolute inset-0 w-full h-full object-cover" />
+          <div className="absolute inset-0 bg-cream opacity-90 backdrop-blur-sm" />
+    
+          <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[1000px] h-[1000px] bg-gold/5 rounded-full blur-[120px] pointer-events-none" />
+        <div className="container-wide relative z-10">
+                    <p className="font-body text-gold text-xs font-bold uppercase tracking-widest mb-6">Stay Informed</p>
+<h2 className="font-heading text-4xl md:text-6xl font-bold mb-8 text-navy">
+                      Get Intelligence Updates Delivered Directly to Your Team.
+  </h2>            
+            <div className="flex flex-wrap justify-center gap-4">
+          <Button size="lg" className="bg-gold text-navy hover:bg-white rounded-none px-12 h-16 font-bold uppercase tracking-wider text-xs" asChild>
+            <Link to="/contact">               View All Articles    </Link>
+          </Button>
+          <Button size="lg" variant="outline" className="border-navy text-navy hover:bg-white hover:text-navy rounded-none px-12 h-16 font-bold uppercase tracking-wider text-xs" asChild>
+            <Link to="/contact">Subscribe to Updates  </Link>
+          </Button>
         </div>
-      </section>
+          </div>
+        </section>
     </Layout>
   );
 };

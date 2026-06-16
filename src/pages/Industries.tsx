@@ -3,7 +3,7 @@ import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import Layout from "@/components/layout/Layout";
 import { ArrowRight } from "lucide-react";
-
+import pic2 from "@/assets/hero-terminal.jpg"
 // Asset Imports
 import coldChain from "@/assets/cold-chain.jpg";
 import foodPerishables from "@/assets/food-perishables.jpg";
@@ -174,23 +174,40 @@ const Industries = () => (
     })}
 
     {/* FINAL CTA SECTION */}
-    <section className="py-24 bg-gold text-navy text-center overflow-hidden">
-      <motion.div 
-        initial={{ opacity: 0, scale: 0.9 }}
-        whileInView={{ opacity: 1, scale: 1 }}
-        viewport={{ once: true }}
-        className="container-wide"
+ <section className="py-28 text-white text-center relative overflow-hidden flex items-center justify-center min-h-[400px]">
+  {/* Background Visual Asset */}
+  <img 
+    src={pic2} 
+    alt="Lanes" 
+    className="absolute inset-0 w-full h-full object-cover backdrop-blur-sm  select-none pointer-events-none" 
+  />
+  
+  {/* Deep Navy Corporate Overlay to ensure pure white text readability */}
+  <div className="absolute inset-0 bg-cream opacity-80" />
+  
+  {/* Interactive Structural Content Wrapper */}
+  <motion.div 
+    initial={{ opacity: 0, y: 20 }}
+    whileInView={{ opacity: 1, y: 0 }}
+    viewport={{ once: true }}
+    transition={{ duration: 0.6, ease: "easeOut" }}
+    className="container-wide relative z-10 px-6 max-w-4xl mx-auto"
+  >
+    <h2 className="font-heading text-4xl md:text-5xl lg:text-6xl font-black tracking-tight mb-8 leading-tight">
+      Ready to scale your sector operations?
+    </h2>
+    
+    <div className="flex flex-col sm:flex-row justify-center items-center gap-6">
+      <Button 
+        size="lg" 
+        className="bg-gold hover:text-white hover:to-white rounded-none px-12 h-16 font-bold tracking-wider uppercase text-xs transition-all duration-300 shadow-xl"
+        asChild
       >
-        <h2 className="font-heading text-4xl md:text-5xl font-bold mb-8">
-          Ready to scale your sector operations?
-        </h2>
-        <div className="flex justify-center gap-6">
-          <Button size="lg" className="bg-navy text-white hover:bg-white hover:text-navy rounded-none px-12 h-16 font-bold" asChild>
-            <Link to="/contact">Get Started</Link>
-          </Button>
-        </div>
-      </motion.div>
-    </section>
+        <Link to="/contact">Get Started</Link>
+      </Button>
+    </div>
+  </motion.div>
+</section>
   </Layout>
 );
 

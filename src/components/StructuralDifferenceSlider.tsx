@@ -59,7 +59,7 @@ export default function StructuralDifferenceSlider() {
           className="w-full h-full object-cover object-center opacity-70 select-none"
         />
         {/* Multiplying corporate navy base filters across the asset texture */}
-        <div className="absolute inset-0 bg-navy mix-blend-multiply opacity-90" />
+        <div className="absolute inset-0 bg-navy mix-blend-multiply opacity-50" />
         {/* Deep vignette edge-shading to frame component boundaries */}
         <div className="absolute inset-0 bg-gradient-to-b from-navy via-transparent to-navy" />
       </div>

@@ -94,7 +94,7 @@ Consylion Global Logistics™ is the trade execution infrastructure company buil
     </section>
  <section className="relative py-32 bg-gold/50 overflow-hidden">
      <img src={pic2} alt="Lanes" className="absolute inset-0 w-full h-full object-cover" />
-      <div className="absolute inset-0 bg-gold/70 backdrop-blur-sm" />
+      <div className="absolute inset-0 bg-cream opacity-80 backdrop-blur-sm" />
 
       <div className="container-wide relative z-10 flex items-center justify-center">
         
@@ -108,7 +108,7 @@ Consylion Global Logistics™ is the trade execution infrastructure company buil
             muted 
             loop 
             playsInline 
-            className="w-full h-full max-h-[600px] object-contain opacity-70 group-hover:opacity-100 transition-opacity duration-700"
+            className="w-full h-full max-h-[600px] object-contain group-hover:scale-105 transition-scale duration-700"
           >
             <source src={vid1} type="video/mp4" />
           </video>
@@ -574,12 +574,12 @@ Consylion Global Logistics Inc. is federally incorporated under the Canada Busin
     {/* FINAL FOOTER CTA */}
      <section className="relative h-[80vh] flex items-center justify-center text-center">
       <img src={pic2} alt="Lanes" className="absolute inset-0 w-full h-full object-cover" />
-      <div className="absolute inset-0 bg-gold/70 backdrop-blur-sm" />
+      <div className="absolute inset-0 bg-cream opacity-95 backdrop-blur-sm" />
       <div className="relative z-10 max-w-3xl px-6">
-        <p className=" text-xs font-mono font-bold uppercase tracking-[0.3em] text-navy mb-6">The Infrastructure is Ready</p>
-<h2 className="text-white font-heading text-4xl md:text-6xl font-bold mb-8">          The Infrastructure of Global Trade.
+        <p className=" text-xs font-mono font-bold uppercase tracking-[0.3em] text-gold mb-6">The Infrastructure is Ready</p>
+<h2 className="text-navy font-heading text-4xl md:text-6xl font-bold mb-8">          The Infrastructure of Global Trade.
         </h2>
-        <p className="font-body text-white/80 mb-12 text-lg">
+        <p className="font-body text-navy/90 mb-12 text-lg">
          Consylion is the institution behind the operating system that moves global supply chains.
 If your organization requires precision, compliance, and complete visibility — the infrastructure is ready.
 </p>
@@ -587,7 +587,7 @@ If your organization requires precision, compliance, and complete visibility —
           <Button size="lg" className="bg-gold text-navy hover:bg-white rounded-none px-12 h-16 font-bold flex items-center gap-2" asChild>
             <Link to="/track">Contact Our Team <ArrowRight size={18}/></Link>
           </Button>
-          <Button variant="outline" size="lg" className="border-white/20 text-white hover:bg-white hover:text-navy rounded-none px-12 h-16 font-bold" asChild>
+          <Button variant="outline" size="lg" className="border-navy text-navy hover:bg-gold hover:text-navy rounded-none px-12 h-16 font-bold" asChild>
             <Link to="/business-accounts">Open Business Account</Link>
           </Button>
         </div>
