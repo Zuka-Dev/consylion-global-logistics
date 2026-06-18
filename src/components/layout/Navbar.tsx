@@ -76,7 +76,7 @@ const Navbar = () => {
           {/* Desktop CTAs */}
           <div className="hidden lg:flex items-center gap-6">
             <Button variant="nav" size="default" asChild>
-              <Link to="/track">Track</Link>
+              <Link to="/contact">Get A Quote</Link>
             </Button>
           </div>
 
