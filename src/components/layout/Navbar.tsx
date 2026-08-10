@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Link, useLocation } from "react-router-dom";
-import { Menu, X, ChevronDown } from "lucide-react";
+import { Menu, X } from "lucide-react";
 import logo from "../../assets/minilogo.png";
 import { Button } from "../ui/button";
 
@@ -10,6 +10,7 @@ const navLinks = [
   { label: "Services", href: "/services" },
   { label: "Industries", href: "/industries" },
   { label: "Enterprise", href: "/business-accounts" },
+  { label: "Careers", href: "/careers" },
   { label: "Case Studies", href: "/case-studies" },
   { label: "Insights", href: "/insights" },
   { label: "Contact", href: "/contact" },
@@ -43,7 +44,7 @@ const Navbar = () => {
 
       {/* 2. MAIN NAVIGATION (Sticky & Translucent) */}
       <nav className="bg-card/95 backdrop-blur-md border-b border-divider sticky top-0 z-50 h-[72px] lg:h-[80px]">
-        <div className="container-wide flex items-center justify-between h-full border ">
+        <div className="container-wide flex items-center justify-between h-full  ">
           
           {/* Logo Section */}
           <Link to="/" className="flex items-center gap-3 group">
@@ -64,7 +65,7 @@ const Navbar = () => {
               <Link
                 key={l.href}
                 to={l.href}
-                className={`relative text-sm font-body font-medium capitalise tracking-wide transition-colors hover:text-gold ${
+                className={`relative text-xs font-body font-medium capitalise tracking-wide transition-colors hover:text-gold ${
                   location.pathname === l.href ? "text-gold" : "text-navy"
                 } after:absolute after:bottom-[-4px] after:left-0 after:h-0.5 after:w-0 after:bg-gold after:transition-all after:duration-300 hover:after:w-full`}
               >

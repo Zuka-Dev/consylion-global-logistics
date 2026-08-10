@@ -23,6 +23,7 @@ import ProtectedRoute from "./components/ProtectedRoute.tsx";
 import Shipments from "./pages/app/Shipments.tsx";
 import ShipmentDetails from "./pages/app/ShipmentDetails.tsx";
 import TrackShipment from "./pages/app/TrackShipment.tsx";
+import Careers from "./pages/Careers.tsx";
 
 const queryClient = new QueryClient();
 
@@ -47,6 +48,7 @@ const App = () => (
           <Route path="/contact" element={<Contact />} />
           <Route path="/track" element={<Track />} />
           <Route path="/legal" element={<Legal />} />
+          <Route path="/careers" element={<Careers />} />
           <Route path="*" element={<NotFound />} />
           {/* Application */}
           <Route path="/app/auth" element={<Auth />} />
