@@ -275,11 +275,11 @@ jOB OPENING              </span>
   </p>
 
   <p className="text-white/80 text-sm md:text-base font-medium">
-    Send an email to <span className="text-gold font-semibold underline underline-offset-4 decoration-gold/50">hr@consylionholdings.com</span> with subject <span className="italic text-gold/90 font-medium">"Application: Business Development Manager — International Freight Forwarding"</span>
+    Send an email to <span className="text-gold font-semibold underline underline-offset-4 decoration-gold/50">hr@consyliongloballogistics.com</span> with subject <span className="italic text-gold/90 font-medium">"Application: Business Development Manager — International Freight Forwarding"</span>
   </p>
 
   <div className="pt-3">
-    <a href="mailto:hr@consylionholdings.com?subject=Application:%20Business%20Development%20Manager%20%E2%80%94%20International%20Freight%20Forwarding">
+    <a href="mailto:hr@consyliongloballogistics.com?subject=Application:%20Business%20Development%20Manager%20%E2%80%94%20International%20Freight%20Forwarding">
       <Button className="bg-gold hover:bg-gold/90 text-navy font-black text-sm md:text-base uppercase tracking-wider px-8 py-3 h-auto shadow-md transition-all transform hover:-translate-y-0.5">
         Apply Direct via Email <ArrowRight size={18} className="ml-2.5 inline-block" />
       </Button>
