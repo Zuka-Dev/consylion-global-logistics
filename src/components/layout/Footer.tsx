@@ -90,6 +90,7 @@ const Footer = () => {
                 { name: "Case Studies", path: "/case-studies" },
                 { name: "Insights", path: "/insights" },
                 { name: "Contact", path: "/contact" },
+                { name: "Career", path: "/careers" },
                 { name: "Business Accounts", path: "/business-accounts" },
                 { name: "Track Shipment", path: "/track" },
               ].map((item) => (
