@@ -1,3 +1,6 @@
+# Backend API lives in its own separate repository — never track it here.
+/consylion-logistics-api/
+
 # Logs
 logs
 *.log
@@ -22,6 +25,5 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
-
 
 .env
