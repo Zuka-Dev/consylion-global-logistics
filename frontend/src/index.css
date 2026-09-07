@@ -1,0 +1,140 @@
+@import url('https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Consylion Brand Identity - HSL */
+    --background: 50 20% 97.3%; /* Ivory Silk */
+    --foreground: 0 0% 17.3%; /* Dark Charcoal */
+
+    --card: 0 0% 100%;
+    --card-foreground: 0 0% 17.3%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 0 0% 17.3%;
+
+    --primary: 213 100% 13.7%; /* Oxford Navy */
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 213 52% 24.5%; /* Deep Slate Blue */
+    --secondary-foreground: 0 0% 100%;
+
+    --muted: 0 0% 90.2%; /* Soft Gray */
+    --muted-foreground: 0 0% 40%;
+
+    --accent: 38 41% 56.1%; /* Horizon Gold */
+    --accent-foreground: 213 100% 13.7%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 0 0% 90.2%;
+    --input: 0 0% 90.2%;
+    --ring: 213 100% 13.7%;
+
+    --radius: 0.25rem;
+
+    /* Semantic Brand Tokens */
+    --navy: 213 100% 13.7%;
+    --slate-blue: 213 52% 24.5%;
+    --gold: 38 41% 56.1%;
+    --gold-light: 38 50% 70%;
+    --ivory: 50 20% 97.3%;
+    --charcoal: 0 0% 17.3%;
+    --divider: 0 0% 90.2%;
+    --cream: 42 33% 93%;
+
+    /* Brand Shadows */
+    --shadow-sm: 0 1px 3px 0 hsl(213 100% 13.7% / 0.06);
+    --shadow-md: 0 4px 12px -2px hsl(213 100% 13.7% / 0.08);
+    --shadow-lg: 0 10px 30px -6px hsl(213 100% 13.7% / 0.12);
+    --shadow-xl: 0 20px 50px -10px hsl(213 100% 13.7% / 0.18);
+    --shadow-gold: 0 4px 20px -4px hsl(38 41% 56.1% / 0.3);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: 'Inter', sans-serif;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Libre Baskerville', serif;
+    @apply text-navy;
+  }
+}
+
+@layer components {
+  /* Layout & Typography */
+  .eyebrow {
+    @apply text-xs font-bold uppercase tracking-[0.3em] text-gold;
+  }
+  .section-padding {
+    @apply py-20 md:py-28 lg:py-32;
+  }
+  .container-wide {
+    @apply max-w-7xl mx-auto px-6 lg:px-8;
+  }
+  
+  /* Cinematic Elements */
+  .hero-overlay {
+    @apply absolute inset-0 bg-gradient-to-r from-navy via-navy/80 to-transparent;
+  }
+  .hero-overlay-full {
+    @apply absolute inset-0 bg-navy/85 mix-blend-multiply;
+  }
+  .card-institutional {
+    @apply bg-card border border-divider rounded-sm p-8 transition-all duration-500 hover:shadow-brand-xl hover:border-gold;
+  }
+  .img-cinematic {
+    @apply w-full h-full object-cover transition-transform duration-1000;
+  }
+
+  /* Animations */
+  .fade-in-up {
+    animation: fadeInUp 0.8s ease-out forwards;
+    opacity: 0;
+  }
+}
+
+@layer utilities {
+  /* Brand Color Extensions */
+  .text-navy { color: hsl(var(--navy)); }
+  .text-gold { color: hsl(var(--gold)); }
+  .bg-navy { background-color: hsl(var(--navy)); }
+  .bg-ivory { background-color: hsl(var(--ivory)); }
+  .bg-cream { background-color: hsl(var(--cream)); }
+  .border-divider { border-color: hsl(var(--divider)); }
+
+  /* Brand Shadows */
+  .shadow-brand-sm { box-shadow: var(--shadow-sm); }
+  .shadow-brand-md { box-shadow: var(--shadow-md); }
+  .shadow-brand-lg { box-shadow: var(--shadow-lg); }
+  .shadow-brand-xl { box-shadow: var(--shadow-xl); }
+
+  /* Utility Classes */
+  .text-balance { text-wrap: balance; }
+  .font-serif-italic { font-family: 'Libre Baskerville', serif; font-style: italic; }
+  
+  /* Animations */
+  @keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes slideInLeft {
+    from { opacity: 0; transform: translateX(-30px); }
+    to { opacity: 1; transform: translateX(0); }
+  }
+  @keyframes countUp {
+    from { opacity: 0; transform: scale(0.95); }
+    to { opacity: 1; transform: scale(1); }
+  }
+  .animate-slide-in-left { animation: slideInLeft 0.5s ease-out forwards; }
+  .animate-count-up { animation: countUp 0.6s ease-out forwards; }
+}
