@@ -23,7 +23,7 @@ const Sidebar = () => {
   };
 
   return (
-    <div className="w-72 h-screen bg-navy text-white flex flex-col border-r border-white/5">
+    <div className="w-72 h-full flex-shrink-0 bg-navy text-white flex flex-col border-r border-white/5 overflow-y-auto">
       {/* BRANDING */}
       <div className="p-8 border-b border-white/5 flex items-center justify-start gap-3">
               <Link to="/" className="flex items-center gap-3 group">

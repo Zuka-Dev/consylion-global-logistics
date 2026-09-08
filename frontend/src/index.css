@@ -42,6 +42,10 @@
     --slate-blue: 213 52% 24.5%;
     --gold: 38 41% 56.1%;
     --gold-light: 38 50% 70%;
+    /* Darker gold for small text on light backgrounds (app UI only) — the
+       base --gold fails contrast at small sizes; this keeps the same hue
+       while staying readable. */
+    --gold-dark: 38 62% 34%;
     --ivory: 50 20% 97.3%;
     --charcoal: 0 0% 17.3%;
     --divider: 0 0% 90.2%;
@@ -107,6 +111,7 @@
   /* Brand Color Extensions */
   .text-navy { color: hsl(var(--navy)); }
   .text-gold { color: hsl(var(--gold)); }
+  .text-gold-dark { color: hsl(var(--gold-dark)); }
   .bg-navy { background-color: hsl(var(--navy)); }
   .bg-ivory { background-color: hsl(var(--ivory)); }
   .bg-cream { background-color: hsl(var(--cream)); }

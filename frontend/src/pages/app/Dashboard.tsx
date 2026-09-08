@@ -34,7 +34,7 @@ const Dashboard = () => {
     return (
       <AppLayout>
         <div className="h-[80vh] flex items-center justify-center">
-          <div className="animate-pulse font-heading text-[10px] uppercase tracking-[0.5em] text-navy/40">
+          <div className="animate-pulse font-heading text-[10px] uppercase tracking-[0.5em] text-navy/70">
             Initializing Intelligence Layer...
           </div>
         </div>
@@ -55,7 +55,7 @@ const Dashboard = () => {
         {/* HEADER SECTION */}
         <header className="flex justify-between items-end border-b border-divider pb-8">
           <div>
-            <p className="font-body text-[10px] font-bold uppercase tracking-[0.4em] text-gold mb-2">
+            <p className="font-body text-[10px] font-bold uppercase tracking-[0.4em] text-gold-dark mb-2">
               Consylion Logistics OS™ // Welcome
             </p>
             <h1 className="font-heading text-4xl font-bold text-navy uppercase tracking-tight">
@@ -91,7 +91,7 @@ const Dashboard = () => {
         <div className="space-y-6">
           <div className="flex justify-between items-center">
             <h2 className="font-heading text-sm font-bold uppercase tracking-widest text-navy">Live Shipment Registry</h2>
-                      <button className="text-[10px] font-bold uppercase tracking-widest text-gold hover:text-navy transition-colors flex items-center gap-2"
+                      <button className="text-[10px] font-bold uppercase tracking-widest text-gold-dark hover:text-navy transition-colors flex items-center gap-2"
                       onClick={()=>navigate("/app/shipments")}>
               View All Registry <ArrowUpRight size={14} />
             </button>
@@ -101,9 +101,9 @@ const Dashboard = () => {
             <table className="w-full text-left border-collapse">
               <thead>
                 <tr className="bg-ivory/50 border-b border-divider">
-                  <th className="p-6 font-heading text-[10px] uppercase tracking-widest text-navy/40">Tracking ID</th>
-                  <th className="p-6 font-heading text-[10px] uppercase tracking-widest text-navy/40">Status</th>
-                  <th className="p-6 font-heading text-[10px] uppercase tracking-widest text-navy/40">Manifest Date</th>
+                  <th className="p-6 font-heading text-[10px] uppercase tracking-widest text-navy/70">Tracking ID</th>
+                  <th className="p-6 font-heading text-[10px] uppercase tracking-widest text-navy/70">Status</th>
+                  <th className="p-6 font-heading text-[10px] uppercase tracking-widest text-navy/70">Manifest Date</th>
                   <th className="p-6"></th>
                 </tr>
               </thead>
@@ -115,7 +115,7 @@ const Dashboard = () => {
                     </td>
                     <td className="p-6">
                       <span className={`px-3 py-1 text-[9px] font-bold uppercase tracking-widest border ${
-                        shipment.status === "DELIVERED" ? "border-green-200 text-green-700 bg-green-50" : "border-gold/30 text-gold bg-gold/5"
+                        shipment.status === "DELIVERED" ? "border-green-200 text-green-700 bg-green-50" : "border-gold/30 text-gold-dark bg-gold/5"
                       }`}>
                         {shipment.status}
                       </span>

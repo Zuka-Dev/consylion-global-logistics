@@ -11,14 +11,6 @@ export default defineConfig(({ mode }) => ({
     hmr: {
       overlay: false,
     },
-    proxy: {
-  '/tomtom-proxy': { // This MUST match the beginning of your URL
-    target: 'https://api.tomtom.com',
-    changeOrigin: true,
-    rewrite: (path) => path.replace(/^\/tomtom-proxy/, ''),
-    secure: true,
-  },
-}, // This closing brace was missing
   },
   plugins: [
     react(), 

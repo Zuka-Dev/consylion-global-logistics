@@ -56,10 +56,10 @@ const Quote = () => {
 
   return (
     <AppLayout>
-      <div className="max-w-6xl mx-auto py-12 px-6">
+      <div className="max-w-6xl mx-auto py-12 px-6 min-w-0 overflow-x-hidden">
         {/* HEADER */}
         <div className="text-center mb-16">
-          <p className="font-body text-[10px] font-bold uppercase tracking-[0.5em] text-gold mb-4">
+          <p className="font-body text-[10px] font-bold uppercase tracking-[0.5em] text-gold-dark mb-4">
             Instant Rate Engine
           </p>
           <h1 className="font-heading text-4xl font-bold text-navy uppercase tracking-tighter flex items-center justify-center gap-4">
@@ -73,7 +73,7 @@ const Quote = () => {
           {loading && (
             <div className="h-48 flex flex-col items-center justify-center gap-4">
               <Radar className="text-gold animate-spin" size={32} />
-              <p className="font-heading text-[10px] tracking-[0.5em] text-navy/30">
+              <p className="font-heading text-[10px] tracking-[0.5em] text-navy/60">
                 CALCULATING RATES ACROSS THE NETWORK...
               </p>
             </div>
@@ -90,7 +90,7 @@ const Quote = () => {
                   <p className="font-heading text-xs font-bold uppercase tracking-[0.2em] text-navy">
                     {result.originZoneCode} <span className="text-gold">&rarr;</span> {result.destinationZoneCode}
                   </p>
-                  <p className="text-[9px] font-bold text-navy/30 uppercase tracking-widest">
+                  <p className="text-[9px] font-bold text-navy/60 uppercase tracking-widest">
                     {result.quotes.length} Service Options
                   </p>
                 </div>
@@ -102,9 +102,9 @@ const Quote = () => {
           {!loading && !result && !error && (
             <div className="border-t border-divider pt-12 text-center">
               <div className="inline-block p-4 bg-ivory/50 border border-divider mb-4">
-                <Calculator className="text-navy/10" size={32} />
+                <Calculator className="text-navy/40" size={32} />
               </div>
-              <p className="font-heading text-[10px] uppercase tracking-[0.4em] text-navy/20">
+              <p className="font-heading text-[10px] uppercase tracking-[0.4em] text-navy/50">
                 Enter shipment details above to compare live rates.
               </p>
             </div>

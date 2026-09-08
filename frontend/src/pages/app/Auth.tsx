@@ -179,7 +179,7 @@ const handleAuthAction = async (e: React.FormEvent) => {
               <form onSubmit={handleAuthAction} className="space-y-5">
                 {view === "register" && (
                   <div className="space-y-2">
-                    <Label className="text-[10px] uppercase font-bold tracking-widest text-navy/40">Full Name</Label>
+                    <Label className="text-[10px] uppercase font-bold tracking-widest text-navy/70">Full Name</Label>
                     <Input 
                       className="rounded-none border-divider focus:border-gold" 
                       placeholder="John Doe" 
@@ -193,7 +193,7 @@ const handleAuthAction = async (e: React.FormEvent) => {
                 {(view === "login" || view === "register") && (
                   <>
                     <div className="space-y-2">
-                      <Label className="text-[10px] uppercase font-bold tracking-widest text-navy/40">Email Address</Label>
+                      <Label className="text-[10px] uppercase font-bold tracking-widest text-navy/70">Email Address</Label>
                       <Input 
                         type="email" 
                         className="rounded-none border-divider focus:border-gold" 
@@ -205,10 +205,10 @@ const handleAuthAction = async (e: React.FormEvent) => {
                     </div>
                     <div className="space-y-2">
                       <div className="flex justify-between items-center">
-                        <Label className="text-[10px] uppercase font-bold tracking-widest text-navy/40">Password</Label>
+                        <Label className="text-[10px] uppercase font-bold tracking-widest text-navy/70">Password</Label>
                         {view === "login" && <button
                                                 type="button"
-                                                className="text-[9px] text-gold uppercase font-bold tracking-widest"
+                                                className="text-[9px] text-gold-dark uppercase font-bold tracking-widest"
                                                 onClick={() => setView("forgot")}
                                               >
                                                 Forgot?
@@ -232,7 +232,7 @@ const handleAuthAction = async (e: React.FormEvent) => {
                       <div className="inline-flex items-center justify-center w-12 h-12 bg-ivory border border-divider mb-4">
                         <Mail className="text-gold" size={20} />
                       </div>
-                      <Label className="text-[10px] uppercase font-bold tracking-[0.3em] text-navy/40 block">
+                      <Label className="text-[10px] uppercase font-bold tracking-[0.3em] text-navy/70 block">
                         Institutional Verification Code
                       </Label>
                     </div>
@@ -289,7 +289,7 @@ const handleAuthAction = async (e: React.FormEvent) => {
                 )}
                 {view === "forgot" && (
                   <div className="space-y-2">
-                    <Label className="text-[10px] uppercase font-bold tracking-widest text-navy/40">
+                    <Label className="text-[10px] uppercase font-bold tracking-widest text-navy/70">
                       Email Address
                     </Label>
                     <Input
@@ -304,7 +304,7 @@ const handleAuthAction = async (e: React.FormEvent) => {
                 )}
                 {view === "reset" && (
                   <div className="space-y-4">
-                    <Label className="text-[10px] uppercase font-bold tracking-widest text-navy/40">
+                    <Label className="text-[10px] uppercase font-bold tracking-widest text-navy/70">
                       New Password
                     </Label>
                     <Input

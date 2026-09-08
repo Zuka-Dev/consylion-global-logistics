@@ -32,7 +32,7 @@ const LocationFields = ({ label, icon, country, region, city, onChange }: Locati
 
   return (
     <div className="space-y-4">
-      <label className="text-[10px] font-bold text-navy/40 uppercase tracking-widest flex items-center gap-2">
+      <label className="text-[10px] font-bold text-navy/70 uppercase tracking-widest flex items-center gap-2">
         {icon} {label}
       </label>
 
@@ -150,7 +150,7 @@ const QuoteCalculatorForm = ({ onSubmit, loading }: QuoteCalculatorFormProps) =>
           <h3 className="font-heading text-xs font-bold uppercase tracking-[0.2em] text-navy flex items-center gap-2">
             <Package size={14} /> Package Specifications
           </h3>
-          <button type="button" onClick={addPackage} className="text-gold text-[10px] font-bold uppercase tracking-widest flex items-center gap-2 hover:underline">
+          <button type="button" onClick={addPackage} className="text-gold-dark text-[10px] font-bold uppercase tracking-widest flex items-center gap-2 hover:underline">
             <Plus size={14} /> Add Package
           </button>
         </div>
@@ -158,10 +158,10 @@ const QuoteCalculatorForm = ({ onSubmit, loading }: QuoteCalculatorFormProps) =>
         <div className="space-y-4">
           {packages.map((pkg, idx) => (
             <div key={idx} className="flex items-center gap-4 bg-ivory/30 p-4 border border-divider">
-              <div className="flex-1 grid grid-cols-2 md:grid-cols-5 gap-4">
+              <div className="flex-1 min-w-0 grid grid-cols-2 md:grid-cols-5 gap-4">
                 {(["weight", "length", "width", "height", "quantity"] as const).map((field) => (
                   <div key={field} className="space-y-1">
-                    <p className="text-[8px] font-bold text-navy/40 uppercase">
+                    <p className="text-[8px] font-bold text-navy/70 uppercase">
                       {field === "weight" ? "Weight (kg)" : field === "quantity" ? "Qty" : `${field} (cm)`}
                     </p>
                     <input
@@ -175,7 +175,7 @@ const QuoteCalculatorForm = ({ onSubmit, loading }: QuoteCalculatorFormProps) =>
                 ))}
               </div>
               {idx > 0 && (
-                <button type="button" onClick={() => removePackage(idx)} className="text-navy/20 hover:text-red-500 transition-colors">
+                <button type="button" onClick={() => removePackage(idx)} className="text-navy/50 hover:text-red-500 transition-colors">
                   <Trash2 size={16} />
                 </button>
               )}
@@ -186,7 +186,7 @@ const QuoteCalculatorForm = ({ onSubmit, loading }: QuoteCalculatorFormProps) =>
 
       {/* INSURANCE */}
       <div className="max-w-xs space-y-1">
-        <p className="text-[8px] font-bold text-navy/40 uppercase">Declared Value for Insurance (optional)</p>
+        <p className="text-[8px] font-bold text-navy/70 uppercase">Declared Value for Insurance (optional)</p>
         <input
           type="number"
           min={0}

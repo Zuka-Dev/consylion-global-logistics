@@ -44,13 +44,18 @@ export const shipmentService = {
   getMy: () => api.get("/shipment/my"),
   getAll: (params?: any) => api.get("/shipment", { params }),
   getByTracking: (trackingNumber: string) =>
-    api.get(`/admin/tracking/${trackingNumber}`),
+    api.get(`/shipment/tracking/${trackingNumber}`),
   getById:(id: string) =>
     api.get(`/shipment/${id}`),
 };
 
 export const quoteService = {
   calculate: (data: any) => api.post("/quote/calculate", data),
+};
+
+export const geocodeService = {
+  search: (query: string, countrySet?: string) =>
+    api.get("/geocode/search", { params: { q: query, countrySet } }),
 };
 
 export const addressService = {

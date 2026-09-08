@@ -58,28 +58,28 @@ const RateComparisonCards = ({ quotes, onBookNow }: RateComparisonCardsProps) =>
               <p className="font-heading text-3xl font-bold text-navy mb-1">
                 {formatCurrency(quote.totalPrice)}
               </p>
-              <p className="text-[9px] font-bold text-navy/30 uppercase tracking-widest mb-8">
+              <p className="text-[9px] font-bold text-navy/60 uppercase tracking-widest mb-8">
                 Estimated Total
               </p>
 
               <div className="space-y-3 mb-8 border-t border-divider pt-6">
                 <div className="flex justify-between text-xs">
-                  <span className="text-navy/40 uppercase tracking-widest text-[9px] font-bold">Transit Time</span>
+                  <span className="text-navy/70 uppercase tracking-widest text-[9px] font-bold">Transit Time</span>
                   <span className="font-mono font-bold text-navy">
                     {quote.estimatedTransitDaysMin}-{quote.estimatedTransitDaysMax} days
                   </span>
                 </div>
                 <div className="flex justify-between text-xs">
-                  <span className="text-navy/40 uppercase tracking-widest text-[9px] font-bold">Freight Charge</span>
+                  <span className="text-navy/70 uppercase tracking-widest text-[9px] font-bold">Freight Charge</span>
                   <span className="font-mono font-bold text-navy">{formatCurrency(quote.baseRate)}</span>
                 </div>
                 <div className="flex justify-between text-xs">
-                  <span className="text-navy/40 uppercase tracking-widest text-[9px] font-bold">Fuel Surcharge</span>
+                  <span className="text-navy/70 uppercase tracking-widest text-[9px] font-bold">Fuel Surcharge</span>
                   <span className="font-mono font-bold text-navy">{formatCurrency(quote.fuelSurcharge)}</span>
                 </div>
                 {quote.insuranceCost > 0 && (
                   <div className="flex justify-between text-xs">
-                    <span className="text-navy/40 uppercase tracking-widest text-[9px] font-bold">Insurance</span>
+                    <span className="text-navy/70 uppercase tracking-widest text-[9px] font-bold">Insurance</span>
                     <span className="font-mono font-bold text-navy">{formatCurrency(quote.insuranceCost)}</span>
                   </div>
                 )}

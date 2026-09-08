@@ -1,8 +1,7 @@
 import { useState, useEffect } from "react";
-import { addressService } from "@/lib/api";
+import { addressService, geocodeService } from "@/lib/api";
 import { motion, AnimatePresence } from "framer-motion";
 import { X, Navigation, Globe, Search, MapPin, Loader2 } from "lucide-react";
-import axios from "axios";
 
 const AddressModal = ({ onClose, onCreated }: any) => {
   const [query, setQuery] = useState("");
@@ -26,27 +25,10 @@ const AddressModal = ({ onClose, onCreated }: any) => {
       if (query.length > 2 && !form.street) {
         setIsSearching(true);
         try {
-          const API_KEY = import.meta.env.VITE_TOMTOM_API_KEY;
-          
-          /**
-           * UPDATED ENDPOINT: 
-           * Switched from 'fuzzySearch' to 'search' to match working test.
-           * Added 'countrySet=NG' to prioritize local results for your utility projects.
-           */
-          const url = `/tomtom-proxy/search/2/search/${encodeURIComponent(query)}.json`;
-          
-          const res = await axios.get(url, {
-            params: {
-              key: API_KEY,
-              typeahead: true,
-              limit: 5,
-              countrySet: 'NG' // Prioritize Nigeria for your energy monitoring nodes
-            }
-          });
-
-          setSuggestions(res.data.results || []);
+          const res = await geocodeService.search(query);
+          setSuggestions(res.data?.data || res.data?.results || []);
         } catch (err) {
-          console.error("Search failure. Ensure Vite proxy is configured and restarted:", err);
+          console.error("Address search failed:", err);
         } finally {
           setIsSearching(false);
         }
@@ -101,7 +83,7 @@ const AddressModal = ({ onClose, onCreated }: any) => {
       >
         <div className="p-6 border-b border-divider flex justify-between items-center bg-ivory/30">
           <div>
-            <p className="text-[10px] font-bold text-gold uppercase tracking-[0.3em] mb-1">Node Registry</p>
+            <p className="text-[10px] font-bold text-gold-dark uppercase tracking-[0.3em] mb-1">Node Registry</p>
             <h2 className="font-heading text-xl font-bold text-navy uppercase">Identify Address</h2>
           </div>
           <button onClick={onClose} className="p-2 hover:bg-navy hover:text-white transition-colors">
@@ -111,7 +93,7 @@ const AddressModal = ({ onClose, onCreated }: any) => {
 
         <div className="p-8 space-y-6">
           <div className="space-y-2 relative">
-            <label className="text-[10px] font-bold text-navy/40 uppercase tracking-widest flex items-center gap-2">
+            <label className="text-[10px] font-bold text-navy/70 uppercase tracking-widest flex items-center gap-2">
               <Navigation size={12} /> Global Geo-Spatial Search
             </label>
             <div className="relative">
@@ -125,7 +107,7 @@ const AddressModal = ({ onClose, onCreated }: any) => {
                 className="w-full bg-ivory/50 border border-divider p-4 font-heading text-xs uppercase tracking-widest focus:border-gold outline-none pr-12 text-navy"
               />
               <div className="absolute right-4 top-1/2 -translate-y-1/2">
-                {isSearching ? <Loader2 size={16} className="animate-spin text-gold" /> : <Search size={16} className="text-navy/20" />}
+                {isSearching ? <Loader2 size={16} className="animate-spin text-gold" /> : <Search size={16} className="text-navy/50" />}
               </div>
             </div>
 
@@ -146,7 +128,7 @@ const AddressModal = ({ onClose, onCreated }: any) => {
                         <p className="font-heading text-[10px] font-bold text-navy uppercase tracking-wider">
                           {s.address.freeformAddress}
                         </p>
-                        <p className="text-[9px] text-navy/40 uppercase">
+                        <p className="text-[9px] text-navy/70 uppercase">
                           {s.address.municipality || s.address.city}, {s.address.country}
                         </p>
                       </div>
@@ -159,11 +141,11 @@ const AddressModal = ({ onClose, onCreated }: any) => {
 
           <div className="grid grid-cols-2 gap-4 pt-4 border-t border-divider">
             <div className="space-y-1">
-              <p className="text-[9px] font-bold text-navy/30 uppercase">City/Region</p>
+              <p className="text-[9px] font-bold text-navy/60 uppercase">City/Region</p>
               <p className="text-xs font-bold text-navy uppercase h-5 truncate">{form.city || "—"}</p>
             </div>
             <div className="space-y-1">
-              <p className="text-[9px] font-bold text-navy/30 uppercase">Country</p>
+              <p className="text-[9px] font-bold text-navy/60 uppercase">Country</p>
               <p className="text-xs font-bold text-navy uppercase h-5 truncate">{form.country || "—"}</p>
             </div>
           </div>

@@ -35,7 +35,7 @@ const TrackShipment = () => {
         
         {/* HEADER */}
         <div className="text-center mb-16">
-          <p className="font-body text-[10px] font-bold uppercase tracking-[0.5em] text-gold mb-4">
+          <p className="font-body text-[10px] font-bold uppercase tracking-[0.5em] text-gold-dark mb-4">
             Global Tracking System
           </p>
           <h1 className="font-heading text-4xl font-bold text-navy uppercase tracking-tighter">
@@ -49,7 +49,7 @@ const TrackShipment = () => {
             {loading ? (
               <Loader2 className="text-gold animate-spin" size={20} />
             ) : (
-              <Radar className="text-navy/20 group-focus-within:text-gold transition-colors" size={20} />
+              <Radar className="text-navy/50 group-focus-within:text-gold transition-colors" size={20} />
             )}
           </div>
           <input
@@ -57,7 +57,7 @@ const TrackShipment = () => {
             value={tracking}
             onChange={(e) => setTracking(e.target.value)}
             placeholder="ENTER UNIT TRACKING REFERENCE (E.G. CSN-XXXXX)..."
-            className="w-full bg-white border-2 border-divider p-8 pl-16 font-mono text-lg uppercase tracking-widest text-navy focus:border-gold outline-none transition-all placeholder:text-navy/10 placeholder:font-heading placeholder:text-sm"
+            className="w-full bg-white border-2 border-divider p-8 pl-16 font-mono text-lg uppercase tracking-widest text-navy focus:border-gold outline-none transition-all placeholder:text-navy/40 placeholder:font-heading placeholder:text-sm"
           />
           <button 
             type="submit"
@@ -94,7 +94,7 @@ const TrackShipment = () => {
               <div className="p-10 space-y-12">
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-12">
                   <div>
-                    <p className="text-[9px] font-bold text-navy/30 uppercase tracking-widest mb-2">Current Coordinates</p>
+                    <p className="text-[9px] font-bold text-navy/60 uppercase tracking-widest mb-2">Current Coordinates</p>
                     <div className="flex items-start gap-3">
                       <MapPin className="text-gold mt-1" size={16} />
                       <div>
@@ -109,7 +109,7 @@ const TrackShipment = () => {
                   </div>
 
                   <div className="md:text-right">
-                    <p className="text-[9px] font-bold text-navy/30 uppercase tracking-widest mb-2">Technical Description</p>
+                    <p className="text-[9px] font-bold text-navy/60 uppercase tracking-widest mb-2">Technical Description</p>
                     <p className="font-body text-sm text-charcoal leading-relaxed">
                       {result.latestEvent?.description || "Package is moving through the primary distribution network. No anomalies detected."}
                     </p>
@@ -137,9 +137,9 @@ const TrackShipment = () => {
         {!result && !loading && (
           <div className="mt-20 border-t border-divider pt-12 text-center">
             <div className="inline-block p-4 bg-ivory/50 border border-divider mb-4">
-              <Radar className="text-navy/10" size={32} />
+              <Radar className="text-navy/40" size={32} />
             </div>
-            <p className="font-heading text-[10px] uppercase tracking-[0.4em] text-navy/20">
+            <p className="font-heading text-[10px] uppercase tracking-[0.4em] text-navy/50">
               System idling. Awaiting valid reference ID.
             </p>
           </div>

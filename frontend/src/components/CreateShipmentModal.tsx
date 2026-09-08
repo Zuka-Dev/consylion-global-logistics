@@ -106,7 +106,7 @@ const fetchAddresses = async () => {
         <motion.div initial={{ scale: 0.95, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} className="relative bg-white w-full max-w-2xl border border-divider overflow-hidden shadow-2xl">
           <div className="p-8 border-b border-divider flex justify-between items-center">
             <div>
-              <p className="text-gold text-[10px] font-bold uppercase tracking-[0.4em] mb-1">Operations</p>
+              <p className="text-gold-dark text-[10px] font-bold uppercase tracking-[0.4em] mb-1">Operations</p>
               <h2 className="font-heading text-2xl font-bold text-navy uppercase">Initialize Manifest</h2>
             </div>
             <button onClick={onClose} className="hover:rotate-90 transition-transform"><X size={24} /></button>
@@ -125,7 +125,7 @@ const fetchAddresses = async () => {
             <div className="flex justify-end">
               <button 
                 onClick={() => setShowAddressModal(true)}
-                className="text-[9px] font-bold text-gold uppercase tracking-widest flex items-center gap-2 hover:bg-gold/10 p-2 transition-colors"
+                className="text-[9px] font-bold text-gold-dark uppercase tracking-widest flex items-center gap-2 hover:bg-gold/10 p-2 transition-colors"
               >
                 <MapPinPlus size={14} /> Register New Address Node
               </button>
@@ -138,7 +138,7 @@ const fetchAddresses = async () => {
               </div>
 
               <div className="space-y-4">
-                <label className="text-[10px] font-bold text-navy/40 uppercase tracking-widest flex items-center gap-2">
+                <label className="text-[10px] font-bold text-navy/70 uppercase tracking-widest flex items-center gap-2">
                   <Truck size={12} /> Origin Node
                 </label>
                 <select 
@@ -152,7 +152,7 @@ const fetchAddresses = async () => {
               </div>
 
               <div className="space-y-4">
-                <label className="text-[10px] font-bold text-navy/40 uppercase tracking-widest flex items-center gap-2">
+                <label className="text-[10px] font-bold text-navy/70 uppercase tracking-widest flex items-center gap-2">
                   <Package size={12} /> Destination Node
                 </label>
                 <select 
@@ -170,7 +170,7 @@ const fetchAddresses = async () => {
             <section>
               <div className="flex justify-between items-center mb-6">
                 <h3 className="font-heading text-xs font-bold uppercase tracking-[0.2em] text-navy">Cargo Specifications</h3>
-                <button onClick={addPackage} className="text-gold text-[10px] font-bold uppercase tracking-widest flex items-center gap-2 hover:underline">
+                <button onClick={addPackage} className="text-gold-dark text-[10px] font-bold uppercase tracking-widest flex items-center gap-2 hover:underline">
                   <Plus size={14} /> Add Unit
                 </button>
               </div>
@@ -181,7 +181,7 @@ const fetchAddresses = async () => {
                     <div className="flex-1 grid grid-cols-2 md:grid-cols-5 gap-4">
                       {(["weight", "length", "width", "height", "quantity"] as const).map((field) => (
                         <div key={field} className="space-y-1">
-                          <p className="text-[8px] font-bold text-navy/40 uppercase">
+                          <p className="text-[8px] font-bold text-navy/70 uppercase">
                             {field === "weight" ? "Weight (KG)" : field === "quantity" ? "Qty" : `${field} (cm)`}
                           </p>
                           <input
@@ -194,7 +194,7 @@ const fetchAddresses = async () => {
                       ))}
                     </div>
                     {idx > 0 && (
-                      <button onClick={() => removePackage(idx)} className="text-navy/20 hover:text-red-500 transition-colors">
+                      <button onClick={() => removePackage(idx)} className="text-navy/50 hover:text-red-500 transition-colors">
                         <Trash2 size={16} />
                       </button>
                     )}
