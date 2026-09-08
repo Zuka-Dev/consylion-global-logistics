@@ -63,4 +63,5 @@ export const addressService = {
   update: (id: string, data: any) =>
     api.patch(`/user/address/${id}`, data),
   get: (id: string) => api.get(`/user/address/${id}`),
+  getAll: () => api.get("/user/address"),
 };

@@ -113,7 +113,7 @@ const handleAuthAction = async (e: React.FormEvent) => {
 };
 
   return (
-    <div className="flex min-h-screen bg-white">
+    <div className="app-shell flex min-h-screen bg-white">
       {/* LEFT SIDE: INSTITUTIONAL IMAGE */}
       <div className="hidden lg:flex lg:w-1/2 relative bg-navy overflow-hidden">
         <img 

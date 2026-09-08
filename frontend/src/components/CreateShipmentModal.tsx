@@ -1,4 +1,4 @@
-import { addressService, shipmentService, userService } from "@/lib/api";
+import { addressService, shipmentService } from "@/lib/api";
 import { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { X, Package, ArrowRight, Truck, Plus, Trash2, MapPinPlus } from "lucide-react";
@@ -41,26 +41,8 @@ const CreateShipmentModal = ({ onClose, onCreated, draftQuote }: { onClose: () =
 
 const fetchAddresses = async () => {
   try {
-    const res = await userService.getProfile();
-    const profile = res.data?.data?.profile || res.data?.profile;
-
-    if (!profile) return;
-
-    // Filter IDs that actually exist in the profile
-    const addressIds = [
-      profile.defaultPickupAddressId,
-      profile.billingAddressId
-    ].filter(Boolean);
-
-    const addressResponses = await Promise.all(
-      addressIds.map((id) => addressService.get(id))
-    );
-
-    const fullAddresses = addressResponses.map(
-      (r) => r.data?.data || r.data
-    );
-
-    setAddresses(fullAddresses);
+    const res = await addressService.getAll();
+    setAddresses(res.data?.data || res.data || []);
   } catch (err) {
     console.error("Address registry sync failed:", err);
   }
