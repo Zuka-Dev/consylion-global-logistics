@@ -72,7 +72,17 @@ export const adminService = {
   updateTracking: (data: any) => api.post("/admin/tracking/update", data),
   getAnalyticsOverview: () => api.get("/admin/analytics/overview"),
   getRateCards: () => api.get("/admin/rate-cards"),
+  createRateCard: (data: any) => api.post("/admin/rate-cards", data),
   updateRateCard: (id: string, data: any) => api.patch(`/admin/rate-cards/${id}`, data),
+  getZones: () => api.get("/admin/zones"),
+  downloadImportTemplate: () => api.get("/admin/shipments/import-template", { responseType: "blob" }),
+  importShipments: (file: File) => {
+    const formData = new FormData();
+    formData.append("file", file);
+    return api.post("/admin/shipments/import", formData, {
+      headers: { "Content-Type": "multipart/form-data" },
+    });
+  },
 };
 
 export const addressService = {

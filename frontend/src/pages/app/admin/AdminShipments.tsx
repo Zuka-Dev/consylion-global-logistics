@@ -1,8 +1,8 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import AppLayout from "@/components/layout/AppLayout";
 import { adminService } from "@/lib/api";
 import { motion, AnimatePresence } from "framer-motion";
-import { ClipboardList, Radar, X, Loader2 } from "lucide-react";
+import { ClipboardList, Radar, X, Loader2, Download, Upload, AlertTriangle } from "lucide-react";
 import { toast } from "sonner";
 
 const STATUS_OPTIONS = [
@@ -21,7 +21,14 @@ interface AdminShipmentRow {
   status: string;
   serviceClass: string;
   createdAt: string;
-  user?: { email: string; profile?: { fullName: string } | null };
+  user?: { email: string; profile?: { fullName: string } | null } | null;
+  pendingEmail?: string | null;
+  pendingFullName?: string | null;
+}
+
+interface ImportResult {
+  imported: number;
+  failed: { row: number; reason: string }[];
 }
 
 const StatusUpdateModal = ({
@@ -119,10 +126,47 @@ const StatusUpdateModal = ({
   );
 };
 
+const ImportResultsModal = ({ result, onClose }: { result: ImportResult; onClose: () => void }) => (
+  <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
+    <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} onClick={onClose} className="absolute inset-0 bg-navy/90 backdrop-blur-md" />
+    <motion.div initial={{ scale: 0.95, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} className="relative bg-white w-full max-w-lg border border-divider shadow-2xl">
+      <div className="p-6 border-b border-divider flex justify-between items-center">
+        <div>
+          <p className="text-gold-dark text-[10px] font-bold uppercase tracking-[0.3em] mb-1">Import Complete</p>
+          <h2 className="font-heading text-xl font-bold text-navy uppercase">Results</h2>
+        </div>
+        <button onClick={onClose}><X size={20} /></button>
+      </div>
+      <div className="p-6 space-y-4 max-h-[60vh] overflow-y-auto">
+        <p className="font-heading text-sm font-bold text-navy">
+          {result.imported} shipment{result.imported === 1 ? "" : "s"} imported successfully.
+        </p>
+        {result.failed.length > 0 && (
+          <div className="space-y-2">
+            <p className="text-[10px] font-bold uppercase tracking-widest text-red-600 flex items-center gap-2">
+              <AlertTriangle size={14} /> {result.failed.length} row{result.failed.length === 1 ? "" : "s"} skipped
+            </p>
+            <div className="space-y-1">
+              {result.failed.map((f, i) => (
+                <div key={i} className="bg-red-50 border border-red-200 p-3 text-xs">
+                  <span className="font-bold">Row {f.row}:</span> {f.reason}
+                </div>
+              ))}
+            </div>
+          </div>
+        )}
+      </div>
+    </motion.div>
+  </div>
+);
+
 const AdminShipments = () => {
   const [shipments, setShipments] = useState<AdminShipmentRow[]>([]);
   const [loading, setLoading] = useState(true);
   const [selected, setSelected] = useState<AdminShipmentRow | null>(null);
+  const [importing, setImporting] = useState(false);
+  const [importResult, setImportResult] = useState<ImportResult | null>(null);
+  const fileInputRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
     fetchShipments();
@@ -141,14 +185,75 @@ const AdminShipments = () => {
     }
   };
 
+  const handleDownloadTemplate = async () => {
+    try {
+      const res = await adminService.downloadImportTemplate();
+      const blobUrl = window.URL.createObjectURL(new Blob([res.data]));
+      const link = document.createElement("a");
+      link.href = blobUrl;
+      link.download = "shipment-import-template.xlsx";
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+      window.URL.revokeObjectURL(blobUrl);
+    } catch (err) {
+      console.error(err);
+      toast.error("Unable to download the template.");
+    }
+  };
+
+  const handleFileSelected = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+
+    setImporting(true);
+    try {
+      const res = await adminService.importShipments(file);
+      const result = res.data?.data || res.data;
+      setImportResult(result);
+      await fetchShipments();
+    } catch (err: any) {
+      toast.error(err?.response?.data?.message || "Unable to import the file.");
+    } finally {
+      setImporting(false);
+      if (fileInputRef.current) fileInputRef.current.value = "";
+    }
+  };
+
   return (
     <AppLayout>
       <div className="max-w-7xl mx-auto py-8 px-4 sm:px-6 lg:px-8">
-        <div className="mb-12 border-b border-divider pb-8">
-          <p className="font-body text-[10px] font-bold uppercase tracking-[0.4em] text-gold-dark mb-2">Admin Console</p>
-          <h1 className="font-heading text-4xl font-bold text-navy uppercase flex items-center gap-4">
-            <ClipboardList className="text-gold" size={32} /> All Shipments
-          </h1>
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12 border-b border-divider pb-8">
+          <div>
+            <p className="font-body text-[10px] font-bold uppercase tracking-[0.4em] text-gold-dark mb-2">Admin Console</p>
+            <h1 className="font-heading text-4xl font-bold text-navy uppercase flex items-center gap-4">
+              <ClipboardList className="text-gold" size={32} /> All Shipments
+            </h1>
+          </div>
+
+          <div className="flex flex-wrap gap-3">
+            <button
+              onClick={handleDownloadTemplate}
+              className="bg-white border border-divider text-navy px-5 py-3 font-heading text-[10px] font-bold uppercase tracking-widest hover:border-gold transition-all flex items-center gap-2"
+            >
+              <Download size={14} /> Download Template
+            </button>
+            <button
+              onClick={() => fileInputRef.current?.click()}
+              disabled={importing}
+              className="bg-navy text-white px-5 py-3 font-heading text-[10px] font-bold uppercase tracking-widest hover:bg-gold hover:text-navy transition-all flex items-center gap-2 disabled:opacity-50"
+            >
+              {importing ? <Loader2 size={14} className="animate-spin" /> : <Upload size={14} />}
+              Import Shipments
+            </button>
+            <input
+              ref={fileInputRef}
+              type="file"
+              accept=".xlsx,.xls"
+              onChange={handleFileSelected}
+              className="hidden"
+            />
+          </div>
         </div>
 
         {loading ? (
@@ -175,7 +280,16 @@ const AdminShipments = () => {
                     </div>
                     <div>
                       <p className="text-[9px] uppercase font-bold tracking-widest text-navy/60 mb-1">Customer</p>
-                      <p className="font-body text-xs text-charcoal">{s.user?.profile?.fullName || s.user?.email}</p>
+                      {s.user ? (
+                        <p className="font-body text-xs text-charcoal">{s.user.profile?.fullName || s.user.email}</p>
+                      ) : (
+                        <div>
+                          <p className="font-body text-xs text-charcoal">{s.pendingFullName || s.pendingEmail}</p>
+                          <span className="inline-block mt-1 px-2 py-0.5 text-[8px] font-bold uppercase tracking-widest border border-amber-300 text-amber-700 bg-amber-50">
+                            Pending Registration
+                          </span>
+                        </div>
+                      )}
                     </div>
                     <div>
                       <p className="text-[9px] uppercase font-bold tracking-widest text-navy/60 mb-1">Status</p>
@@ -203,6 +317,9 @@ const AdminShipments = () => {
             onClose={() => setSelected(null)}
             onUpdated={fetchShipments}
           />
+        )}
+        {importResult && (
+          <ImportResultsModal result={importResult} onClose={() => setImportResult(null)} />
         )}
       </AnimatePresence>
     </AppLayout>
