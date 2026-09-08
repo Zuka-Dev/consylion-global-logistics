@@ -58,7 +58,8 @@ export const quoteService = {
 
 export const invoiceService = {
   getMy: () => api.get("/invoice/my"),
-  download: (id: string) => api.get(`/invoice/${id}/download`, { responseType: "blob" }),
+  generate: (shipmentId: string) => api.post(`/invoice/${shipmentId}`),
+  getData: (id: string) => api.get(`/invoice/${id}/data`),
 };
 
 export const geocodeService = {

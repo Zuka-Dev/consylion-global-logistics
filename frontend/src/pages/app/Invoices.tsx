@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import AppLayout from "@/components/layout/AppLayout";
 import { invoiceService } from "@/lib/api";
+import { generateInvoicePdf } from "@/lib/generateInvoicePdf";
 import { motion } from "framer-motion";
 import { Receipt, Download, Radar, Loader2 } from "lucide-react";
 import { toast } from "sonner";
@@ -37,18 +38,12 @@ const Invoices = () => {
   const handleDownload = async (invoice: InvoiceRow) => {
     setDownloadingId(invoice.id);
     try {
-      const res = await invoiceService.download(invoice.id);
-      const blobUrl = window.URL.createObjectURL(new Blob([res.data], { type: "application/pdf" }));
-      const link = document.createElement("a");
-      link.href = blobUrl;
-      link.download = `${invoice.invoiceNumber}.pdf`;
-      document.body.appendChild(link);
-      link.click();
-      link.remove();
-      window.URL.revokeObjectURL(blobUrl);
+      const res = await invoiceService.getData(invoice.id);
+      const data = res.data?.data || res.data;
+      await generateInvoicePdf(data);
     } catch (err) {
       console.error(err);
-      toast.error("Unable to download this invoice.");
+      toast.error("Unable to generate this invoice PDF.");
     } finally {
       setDownloadingId(null);
     }

@@ -1,32 +1,57 @@
 import { useEffect, useState } from "react";
 import { useParams, Link } from "react-router-dom";
 import AppLayout from "@/components/layout/AppLayout";
-import { shipmentService } from "@/lib/api";
+import { shipmentService, invoiceService } from "@/lib/api";
+import { generateInvoicePdf } from "@/lib/generateInvoicePdf";
 import { motion } from "framer-motion";
-import { 
-  ChevronLeft, Box, Clock, ShieldCheck, MapPin, 
+import { toast } from "sonner";
+import {
+  ChevronLeft, Box, Clock, ShieldCheck, MapPin,
   Layers, CreditCard, FileText, Download, TrendingUp,
-  AlertCircle
+  AlertCircle, Loader2
 } from "lucide-react";
 
 const ShipmentDetails = () => {
   const { id } = useParams();
   const [shipment, setShipment] = useState<any>(null);
   const [loading, setLoading] = useState(true);
+  const [invoiceBusy, setInvoiceBusy] = useState(false);
 
   useEffect(() => {
-    const fetchShipment = async () => {
-      try {
-        const res = await shipmentService.getById(id!);
-        setShipment(res.data.data || res.data);
-      } catch (error) {
-        console.error("Error fetching telemetry:", error);
-      } finally {
-        setLoading(false);
-      }
-    };
     fetchShipment();
   }, [id]);
+
+  const fetchShipment = async () => {
+    try {
+      const res = await shipmentService.getById(id!);
+      setShipment(res.data.data || res.data);
+    } catch (error) {
+      console.error("Error fetching telemetry:", error);
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const handleInvoiceAction = async () => {
+    setInvoiceBusy(true);
+    try {
+      let invoiceData;
+      if (shipment.invoice) {
+        const res = await invoiceService.getData(shipment.invoice.id);
+        invoiceData = res.data?.data || res.data;
+      } else {
+        const res = await invoiceService.generate(shipment.id);
+        invoiceData = res.data?.data || res.data;
+        await fetchShipment();
+      }
+      await generateInvoicePdf(invoiceData);
+    } catch (err) {
+      console.error(err);
+      toast.error("Unable to generate the invoice.");
+    } finally {
+      setInvoiceBusy(false);
+    }
+  };
 
   if (loading || !shipment) {
     return (
@@ -161,18 +186,28 @@ const ShipmentDetails = () => {
             <section className="bg-navy p-8 text-white">
               <h3 className="font-heading text-[10px] font-bold uppercase tracking-[0.3em] mb-6 text-gold">Administrative Nodes</h3>
               <div className="space-y-4">
-                {invoice && (
-                  <a href={invoice.pdfUrl} target="_blank" className="flex items-center justify-between p-4 bg-white/5 hover:bg-white/10 border border-white/10 transition-all group">
-                    <div className="flex items-center gap-3">
-                      <FileText size={16} className="text-gold" />
-                      <div>
-                        <p className="text-[10px] font-bold uppercase">Official Invoice</p>
+                <button
+                  onClick={handleInvoiceAction}
+                  disabled={invoiceBusy}
+                  className="w-full flex items-center justify-between p-4 bg-white/5 hover:bg-white/10 border border-white/10 transition-all group disabled:opacity-50"
+                >
+                  <div className="flex items-center gap-3">
+                    <FileText size={16} className="text-gold" />
+                    <div className="text-left">
+                      <p className="text-[10px] font-bold uppercase">
+                        {invoice ? "Official Invoice" : "Generate Invoice"}
+                      </p>
+                      {invoice && (
                         <p className="text-[8px] text-white/40 font-mono uppercase">{invoice.invoiceNumber}</p>
-                      </div>
+                      )}
                     </div>
+                  </div>
+                  {invoiceBusy ? (
+                    <Loader2 size={14} className="text-gold animate-spin" />
+                  ) : (
                     <Download size={14} className="text-white/40 group-hover:text-gold" />
-                  </a>
-                )}
+                  )}
+                </button>
                 <button className="w-full flex items-center justify-between p-4 bg-white/5 border border-white/10 opacity-50 cursor-not-allowed">
                   <div className="flex items-center gap-3">
                     <AlertCircle size={16} />
