@@ -37,6 +37,9 @@ resetPassword: (email: string, otp: string, password: string) =>
 
 export const userService = {
   getProfile: () => api.get("/user"),
+  updateProfile: (data: any) => api.patch("/user", data),
+  changePassword: (currentPassword: string, newPassword: string) =>
+    api.patch("/user/change-password", { currentPassword, newPassword }),
 };
 
 export const shipmentService = {
@@ -53,9 +56,22 @@ export const quoteService = {
   calculate: (data: any) => api.post("/quote/calculate", data),
 };
 
+export const invoiceService = {
+  getMy: () => api.get("/invoice/my"),
+  download: (id: string) => api.get(`/invoice/${id}/download`, { responseType: "blob" }),
+};
+
 export const geocodeService = {
   search: (query: string, countrySet?: string) =>
     api.get("/geocode/search", { params: { q: query, countrySet } }),
+};
+
+export const adminService = {
+  getAllShipments: (params?: any) => api.get("/admin/shipments", { params }),
+  updateTracking: (data: any) => api.post("/admin/tracking/update", data),
+  getAnalyticsOverview: () => api.get("/admin/analytics/overview"),
+  getRateCards: () => api.get("/admin/rate-cards"),
+  updateRateCard: (id: string, data: any) => api.patch(`/admin/rate-cards/${id}`, data),
 };
 
 export const addressService = {

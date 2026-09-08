@@ -1,6 +1,6 @@
 import { useState } from "react";
-import { Plus, Trash2, MapPin, Flag, Package, Loader2 } from "lucide-react";
-import { ZONE_OPTIONS } from "@/lib/zoneOptions";
+import { Plus, Trash2, Package, Loader2, ArrowRight } from "lucide-react";
+import { CALGARY_LOCATION, LAGOS_LOCATION } from "@/lib/zoneOptions";
 
 export interface QuotePackageInput {
   weight: number;
@@ -17,64 +17,51 @@ export interface QuoteFormValues {
   insuranceValue: number;
 }
 
-interface LocationFieldsProps {
-  label: string;
-  icon: React.ReactNode;
-  country: string;
-  region: string;
-  city: string;
-  onChange: (next: { country: string; region: string; city: string }) => void;
+type Direction = "CA_TO_NG" | "NG_TO_CA";
+
+const DIRECTIONS: { value: Direction; fromLabel: string; toLabel: string }[] = [
+  { value: "CA_TO_NG", fromLabel: "Calgary", toLabel: "Lagos" },
+  { value: "NG_TO_CA", fromLabel: "Lagos", toLabel: "Calgary" },
+];
+
+const resolveLocations = (direction: Direction) =>
+  direction === "CA_TO_NG"
+    ? { origin: CALGARY_LOCATION, destination: LAGOS_LOCATION }
+    : { origin: LAGOS_LOCATION, destination: CALGARY_LOCATION };
+
+interface DirectionToggleProps {
+  direction: Direction;
+  onChange: (direction: Direction) => void;
 }
 
-const LocationFields = ({ label, icon, country, region, city, onChange }: LocationFieldsProps) => {
-  const countryOption = ZONE_OPTIONS.find((c) => c.code === country);
-  const regionOption = countryOption?.regions.find((r) => r.region === region);
-
-  return (
-    <div className="space-y-4">
-      <label className="text-[10px] font-bold text-navy/70 uppercase tracking-widest flex items-center gap-2">
-        {icon} {label}
-      </label>
-
-      <select
-        value={country}
-        onChange={(e) => onChange({ country: e.target.value, region: "", city: "" })}
-        className="w-full border-2 border-divider p-4 font-heading text-[10px] font-bold uppercase tracking-widest appearance-none outline-none focus:border-gold transition-colors bg-transparent"
-      >
-        <option value="">SELECT COUNTRY</option>
-        {ZONE_OPTIONS.map((c) => (
-          <option key={c.code} value={c.code}>{c.label}</option>
-        ))}
-      </select>
-
-      <select
-        value={region}
-        disabled={!countryOption}
-        onChange={(e) => onChange({ country, region: e.target.value, city: "" })}
-        className="w-full border-2 border-divider p-4 font-heading text-[10px] font-bold uppercase tracking-widest appearance-none outline-none focus:border-gold transition-colors bg-transparent disabled:opacity-30"
-      >
-        <option value="">SELECT PROVINCE / STATE</option>
-        {countryOption?.regions.map((r) => (
-          <option key={r.region} value={r.region}>{r.region}</option>
-        ))}
-      </select>
-
-      <select
-        value={city}
-        disabled={!regionOption || regionOption.cities.length === 0}
-        onChange={(e) => onChange({ country, region, city: e.target.value })}
-        className="w-full border-2 border-divider p-4 font-heading text-[10px] font-bold uppercase tracking-widest appearance-none outline-none focus:border-gold transition-colors bg-transparent disabled:opacity-30"
-      >
-        <option value="">
-          {regionOption && regionOption.cities.length > 0 ? "NO SPECIFIC CITY" : "NO CITY OPTIONS"}
-        </option>
-        {regionOption?.cities.map((cityName) => (
-          <option key={cityName} value={cityName}>{cityName}</option>
-        ))}
-      </select>
+const DirectionToggle = ({ direction, onChange }: DirectionToggleProps) => (
+  <div className="space-y-4">
+    <label className="text-[10px] font-bold text-navy/70 uppercase tracking-widest">
+      Shipment Direction
+    </label>
+    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+      {DIRECTIONS.map((d) => {
+        const isActive = direction === d.value;
+        return (
+          <button
+            key={d.value}
+            type="button"
+            onClick={() => onChange(d.value)}
+            className={`flex items-center justify-center gap-3 p-5 border-2 font-heading text-xs font-bold uppercase tracking-widest transition-colors ${
+              isActive
+                ? "border-gold bg-navy text-white"
+                : "border-divider text-navy/70 hover:border-navy/40"
+            }`}
+          >
+            <span>{d.fromLabel}</span>
+            <ArrowRight size={14} className={isActive ? "text-gold" : "text-navy/40"} />
+            <span>{d.toLabel}</span>
+          </button>
+        );
+      })}
     </div>
-  );
-};
+  </div>
+);
 
 const emptyPackage = (): QuotePackageInput => ({ weight: 1, length: 10, width: 10, height: 10, quantity: 1 });
 
@@ -84,8 +71,7 @@ interface QuoteCalculatorFormProps {
 }
 
 const QuoteCalculatorForm = ({ onSubmit, loading }: QuoteCalculatorFormProps) => {
-  const [origin, setOrigin] = useState({ country: "", region: "", city: "" });
-  const [destination, setDestination] = useState({ country: "", region: "", city: "" });
+  const [direction, setDirection] = useState<Direction>("CA_TO_NG");
   const [packages, setPackages] = useState<QuotePackageInput[]>([emptyPackage()]);
   const [insuranceValue, setInsuranceValue] = useState(0);
   const [error, setError] = useState<string | null>(null);
@@ -101,48 +87,19 @@ const QuoteCalculatorForm = ({ onSubmit, loading }: QuoteCalculatorFormProps) =>
     e.preventDefault();
     setError(null);
 
-    if (!origin.country || !origin.region) {
-      setError("Select an origin country and province/state.");
-      return;
-    }
-    if (!destination.country || !destination.region) {
-      setError("Select a destination country and province/state.");
-      return;
-    }
     if (packages.some((p) => p.weight <= 0 || p.length <= 0 || p.width <= 0 || p.height <= 0 || p.quantity <= 0)) {
       setError("Every package needs a positive weight, dimensions, and quantity.");
       return;
     }
 
-    onSubmit({
-      origin: { country: origin.country, region: origin.region, city: origin.city || undefined },
-      destination: { country: destination.country, region: destination.region, city: destination.city || undefined },
-      packages,
-      insuranceValue,
-    });
+    const { origin, destination } = resolveLocations(direction);
+    onSubmit({ origin, destination, packages, insuranceValue });
   };
 
   return (
     <form onSubmit={handleSubmit} className="bg-white border border-divider p-8 space-y-12">
-      {/* LOCATIONS */}
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-        <LocationFields
-          label="Origin"
-          icon={<Flag size={12} />}
-          country={origin.country}
-          region={origin.region}
-          city={origin.city}
-          onChange={setOrigin}
-        />
-        <LocationFields
-          label="Destination"
-          icon={<MapPin size={12} />}
-          country={destination.country}
-          region={destination.region}
-          city={destination.city}
-          onChange={setDestination}
-        />
-      </div>
+      {/* DIRECTION */}
+      <DirectionToggle direction={direction} onChange={setDirection} />
 
       {/* PACKAGES */}
       <section>

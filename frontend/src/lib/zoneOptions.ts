@@ -1,5 +1,6 @@
 // Mirrors the Zone rows seeded in consylion-logistics-api/prisma/seed.ts.
-// If the seed data changes, this list must be updated to match.
+// The active corridor is currently Calgary (Canada) <-> Lagos (Nigeria) only.
+// If more lanes go live later, this list and the seed data both need updating.
 
 export interface RegionOption {
   region: string;
@@ -16,32 +17,14 @@ export const ZONE_OPTIONS: CountryOption[] = [
   {
     code: "CA",
     label: "Canada",
-    regions: [
-      { region: "Ontario", cities: ["Toronto", "Ottawa"] },
-      { region: "British Columbia", cities: ["Vancouver"] },
-      { region: "Quebec", cities: ["Montreal"] },
-      { region: "Alberta", cities: ["Calgary"] },
-      { region: "Manitoba", cities: ["Winnipeg"] },
-      { region: "New Brunswick", cities: [] },
-      { region: "Newfoundland and Labrador", cities: [] },
-      { region: "Nova Scotia", cities: [] },
-      { region: "Prince Edward Island", cities: [] },
-      { region: "Saskatchewan", cities: [] },
-      { region: "Northwest Territories", cities: [] },
-      { region: "Nunavut", cities: [] },
-      { region: "Yukon", cities: [] },
-    ],
+    regions: [{ region: "Alberta", cities: ["Calgary"] }],
   },
   {
     code: "NG",
     label: "Nigeria",
-    regions: [
-      { region: "Lagos", cities: ["Lagos"] },
-      { region: "FCT", cities: ["Abuja"] },
-      { region: "Rivers", cities: ["Port Harcourt"] },
-      { region: "Kano", cities: ["Kano"] },
-      { region: "Oyo", cities: ["Ibadan"] },
-      { region: "Other", cities: [] },
-    ],
+    regions: [{ region: "Lagos", cities: ["Lagos"] }],
   },
 ];
+
+export const CALGARY_LOCATION = { country: "CA", region: "Alberta", city: "Calgary" } as const;
+export const LAGOS_LOCATION = { country: "NG", region: "Lagos", city: "Lagos" } as const;
