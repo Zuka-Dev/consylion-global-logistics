@@ -161,13 +161,34 @@ const JOBS: Job[] = [
       {
         heading: "What Consylion Has to Offer",
         highlights: [
-          { title: "Uncapped earnings:", desc: "Performance-based earning potential." },
-          { title: "Autonomy:", desc: "Professional autonomy within an established corporate governance framework." },
-          { title: "Network access:", desc: "Access to expanding domestic and international logistics networks." },
-          { title: "Central support:", desc: "Centralized freight coordination, customs, compliance and customer experience support." },
-          { title: "Resources:", desc: "Access to corporate technology, marketing and operational resources." },
-          { title: "Growth:", desc: "Opportunities for professional development, market expansion and leadership advancement." },
-          { title: "Culture:", desc: "An entrepreneurial, collaborative and performance-driven environment." },
+          {
+            title: "Uncapped earnings:",
+            desc: "Performance-based earning potential.",
+          },
+          {
+            title: "Autonomy:",
+            desc: "Professional autonomy within an established corporate governance framework.",
+          },
+          {
+            title: "Network access:",
+            desc: "Access to expanding domestic and international logistics networks.",
+          },
+          {
+            title: "Central support:",
+            desc: "Centralized freight coordination, customs, compliance and customer experience support.",
+          },
+          {
+            title: "Resources:",
+            desc: "Access to corporate technology, marketing and operational resources.",
+          },
+          {
+            title: "Growth:",
+            desc: "Opportunities for professional development, market expansion and leadership advancement.",
+          },
+          {
+            title: "Culture:",
+            desc: "An entrepreneurial, collaborative and performance-driven environment.",
+          },
         ],
       },
       {
@@ -202,8 +223,10 @@ const JOBS: Job[] = [
     ],
     apply: {
       heading: "Build markets. Connect businesses. Drive global growth.",
-      blurb: "Lead commercial growth and local logistics operations as Consylion expands across Canada and beyond.",
-      subject: "Application: Manager, Business Development & Logistics Operations",
+      blurb:
+        "Lead commercial growth and local logistics operations as Consylion expands across Canada and beyond.",
+      subject:
+        "Application: Manager, Business Development & Logistics Operations - Preferred Provincial Location",
     },
   },
   {
@@ -256,18 +279,35 @@ const JOBS: Job[] = [
       {
         heading: "Why Join Consylion",
         highlights: [
-          { title: "Uncapped earning potential:", desc: "Performance-based compensation designed to reward profitable customer acquisition, shipment volume, retention and growth." },
-          { title: "Build your own market:", desc: "Develop a commercial portfolio and establish long-term customer relationships within Consylion's growing Canadian network." },
-          { title: "Autonomy:", desc: "Independently manage your schedule, prospecting approach and business development activities." },
-          { title: "Operational support:", desc: "Focus on developing business while Consylion's internal teams manage pricing, onboarding and shipment execution." },
-          { title: "Growth potential:", desc: "Strong commercial performance can lead to expanded market opportunities and additional earning potential." },
+          {
+            title: "Uncapped earning potential:",
+            desc: "Performance-based compensation designed to reward profitable customer acquisition, shipment volume, retention and growth.",
+          },
+          {
+            title: "Build your own market:",
+            desc: "Develop a commercial portfolio and establish long-term customer relationships within Consylion's growing Canadian network.",
+          },
+          {
+            title: "Autonomy:",
+            desc: "Independently manage your schedule, prospecting approach and business development activities.",
+          },
+          {
+            title: "Operational support:",
+            desc: "Focus on developing business while Consylion's internal teams manage pricing, onboarding and shipment execution.",
+          },
+          {
+            title: "Growth potential:",
+            desc: "Strong commercial performance can lead to expanded market opportunities and additional earning potential.",
+          },
         ],
       },
     ],
     apply: {
       heading: "Ready to build something substantial?",
-      blurb: "Join Consylion Global Logistics and help expand our commercial network across Canada.",
-      subject: "Application: Business Development Manager — International Freight Forwarding",
+      blurb:
+        "Join Consylion Global Logistics and help expand our commercial network across Canada.",
+      subject:
+        "Application: Business Development Manager — International Freight Forwarding",
     },
   },
 ];
@@ -318,10 +358,22 @@ const Careers = () => {
   const mailto = `mailto:${HR_EMAIL}?subject=${encodeURIComponent(job.apply.subject)}`;
 
   const meta = [
-    job.department && { icon: Building2, label: "Department", value: job.department },
+    job.department && {
+      icon: Building2,
+      label: "Department",
+      value: job.department,
+    },
     { icon: MapPin, label: "Location", value: job.location },
-    job.compensation && { icon: Wallet, label: "Compensation", value: job.compensation },
-    job.availableTo && { icon: Users, label: "Available to", value: job.availableTo },
+    job.compensation && {
+      icon: Wallet,
+      label: "Compensation",
+      value: job.compensation,
+    },
+    job.availableTo && {
+      icon: Users,
+      label: "Available to",
+      value: job.availableTo,
+    },
   ].filter(Boolean) as { icon: typeof MapPin; label: string; value: string }[];
 
   return (
@@ -330,9 +382,13 @@ const Careers = () => {
       <div className="bg-slate-100 border-b border-slate-200 py-3 text-xs text-slate-600 font-body print:hidden">
         <div className="container mx-auto px-6 flex flex-wrap justify-between items-center gap-4">
           <div className="flex items-center gap-2 flex-wrap">
-            <Link to="/" className="hover:text-navy font-medium">Home</Link>
+            <Link to="/" className="hover:text-navy font-medium">
+              Home
+            </Link>
             <ChevronRight size={12} className="text-slate-400" />
-            <Link to="/careers" className="hover:text-navy font-medium">Careers</Link>
+            <Link to="/careers" className="hover:text-navy font-medium">
+              Careers
+            </Link>
             <ChevronRight size={12} className="text-slate-400" />
             <span className="text-navy font-bold">{job.shortTitle}</span>
           </div>
@@ -385,14 +441,15 @@ const Careers = () => {
       <section className="py-12 bg-slate-50 border-b border-slate-200">
         <div className="container mx-auto px-6">
           <div className="max-w-6xl mx-auto grid lg:grid-cols-12 gap-10 items-start">
-
             {/* LEFT COLUMN: FULL DOCUMENT CONTENT (8 COLS) */}
             <div className="lg:col-span-8 space-y-8 min-w-0">
-
               {/* MOBILE POSITION PICKER */}
               {JOBS.length > 1 && (
                 <div className="lg:hidden print:hidden">
-                  <label htmlFor="job-select" className="block text-xs font-bold uppercase tracking-widest text-navy mb-2">
+                  <label
+                    htmlFor="job-select"
+                    className="block text-xs font-bold uppercase tracking-widest text-navy mb-2"
+                  >
                     Open Positions ({JOBS.length})
                   </label>
                   <select
@@ -402,17 +459,24 @@ const Careers = () => {
                     className="w-full border border-slate-300 rounded-md bg-white px-3 py-2.5 text-sm text-navy font-medium focus:outline-none focus:ring-2 focus:ring-gold"
                   >
                     {JOBS.map((j) => (
-                      <option key={j.id} value={j.id}>{j.shortTitle}</option>
+                      <option key={j.id} value={j.id}>
+                        {j.shortTitle}
+                      </option>
                     ))}
                   </select>
                 </div>
               )}
 
               {/* JOB POSTING */}
-              <div id="job-posting" className="bg-white border border-slate-200 p-6 sm:p-8 shadow-sm rounded-md space-y-8 font-body text-slate-700 leading-relaxed">
+              <div
+                id="job-posting"
+                className="bg-white border border-slate-200 p-6 sm:p-8 shadow-sm rounded-md space-y-8 font-body text-slate-700 leading-relaxed"
+              >
                 <div className="space-y-6">
                   <div className="text-center sm:text-left space-y-3">
-                    <h3 className="font-heading text-xl font-bold text-navy">{job.title}</h3>
+                    <h3 className="font-heading text-xl font-bold text-navy">
+                      {job.title}
+                    </h3>
                     {meta.length === 1 ? (
                       <p className="text-sm font-medium flex items-center justify-center sm:justify-start gap-2 text-gold">
                         <MapPin /> {job.location}
@@ -420,10 +484,18 @@ const Careers = () => {
                     ) : (
                       <dl className="grid sm:grid-cols-2 gap-3 text-sm text-left">
                         {meta.map(({ icon: Icon, label, value }) => (
-                          <div key={label} className="flex items-start gap-2.5 bg-slate-50 border border-slate-200 rounded px-3 py-2.5">
-                            <Icon size={16} className="text-gold shrink-0 mt-0.5" />
+                          <div
+                            key={label}
+                            className="flex items-start gap-2.5 bg-slate-50 border border-slate-200 rounded px-3 py-2.5"
+                          >
+                            <Icon
+                              size={16}
+                              className="text-gold shrink-0 mt-0.5"
+                            />
                             <div>
-                              <dt className="text-[11px] uppercase tracking-wider text-slate-500 font-semibold">{label}</dt>
+                              <dt className="text-[11px] uppercase tracking-wider text-slate-500 font-semibold">
+                                {label}
+                              </dt>
                               <dd className="text-navy font-medium">{value}</dd>
                             </div>
                           </div>
@@ -434,15 +506,23 @@ const Careers = () => {
 
                   {job.sections.map((section) => (
                     <div key={section.heading} className="space-y-3">
-                      <h4 className="font-heading text-lg font-bold text-navy">{section.heading}</h4>
+                      <h4 className="font-heading text-lg font-bold text-navy">
+                        {section.heading}
+                      </h4>
 
-                      {section.paragraphs?.map((p, idx) => <p key={idx}>{p}</p>)}
+                      {section.paragraphs?.map((p, idx) => (
+                        <p key={idx}>{p}</p>
+                      ))}
 
-                      {section.bullets && <BulletList items={section.bullets} />}
+                      {section.bullets && (
+                        <BulletList items={section.bullets} />
+                      )}
 
                       {section.groups?.map((group) => (
                         <div key={group.heading} className="space-y-2 pt-2">
-                          <h5 className="font-heading text-base font-semibold text-navy">{group.heading}</h5>
+                          <h5 className="font-heading text-base font-semibold text-navy">
+                            {group.heading}
+                          </h5>
                           <BulletList items={group.bullets} />
                           {group.note && <Note>{group.note}</Note>}
                         </div>
@@ -452,9 +532,14 @@ const Careers = () => {
                         <div className="space-y-3">
                           {section.highlights.map((item, idx) => (
                             <div key={idx} className="flex items-start gap-3">
-                              <Sparkles size={18} className="text-gold shrink-0 mt-1" />
+                              <Sparkles
+                                size={18}
+                                className="text-gold shrink-0 mt-1"
+                              />
                               <div>
-                                <strong className="text-navy">{item.title} </strong>
+                                <strong className="text-navy">
+                                  {item.title}{" "}
+                                </strong>
                                 <span>{item.desc}</span>
                               </div>
                             </div>
@@ -466,7 +551,10 @@ const Careers = () => {
                     </div>
                   ))}
 
-                  <div id="apply" className="bg-navy text-white p-8 md:p-10 border-l-8 border-gold mt-10 rounded-r-lg shadow-xl space-y-6">
+                  <div
+                    id="apply"
+                    className="bg-navy text-white p-8 md:p-10 border-l-8 border-gold mt-10 rounded-r-lg shadow-xl space-y-6"
+                  >
                     <h3 className="font-heading text-2xl md:text-3xl font-extrabold text-gold tracking-tight">
                       {job.apply.heading}
                     </h3>
@@ -474,12 +562,23 @@ const Careers = () => {
                       {job.apply.blurb}
                     </p>
                     <p className="text-white/80 text-sm md:text-base font-medium break-words">
-                      Send an email to <span className="text-gold font-semibold underline underline-offset-4 decoration-gold/50">{HR_EMAIL}</span> with subject <span className="italic text-gold/90 font-medium">"{job.apply.subject}"</span>
+                      Send an email to{" "}
+                      <span className="text-gold font-semibold underline underline-offset-4 decoration-gold/50">
+                        {HR_EMAIL}
+                      </span>{" "}
+                      with subject{" "}
+                      <span className="italic text-gold/90 font-medium">
+                        "{job.apply.subject}"
+                      </span>
                     </p>
                     <div className="pt-3">
                       <a href={mailto}>
                         <Button className="bg-gold hover:bg-gold/90 text-navy font-black text-sm md:text-base uppercase tracking-wider px-8 py-3 h-auto shadow-md transition-all transform hover:-translate-y-0.5 whitespace-normal">
-                          Apply Direct via Email <ArrowRight size={18} className="ml-2.5 inline-block" />
+                          Apply Direct via Email{" "}
+                          <ArrowRight
+                            size={18}
+                            className="ml-2.5 inline-block"
+                          />
                         </Button>
                       </a>
                     </div>
@@ -490,7 +589,6 @@ const Careers = () => {
 
             {/* RIGHT COLUMN: NAVIGATION SIDEBAR (4 COLS) */}
             <div className="lg:col-span-4 space-y-6 sticky top-24 hidden lg:block print:hidden">
-
               {/* OPEN POSITIONS */}
               <div className="bg-white p-6 rounded-md border border-slate-200 shadow-sm space-y-4">
                 <div className="flex items-center gap-2 text-navy">
@@ -513,8 +611,12 @@ const Careers = () => {
                               : "bg-slate-50 border-slate-200 text-navy hover:border-gold"
                           }`}
                         >
-                          <span className="block text-sm font-semibold leading-snug">{j.shortTitle}</span>
-                          <span className={`flex items-center gap-1 text-xs mt-1 ${active ? "text-gold" : "text-slate-500"}`}>
+                          <span className="block text-sm font-semibold leading-snug">
+                            {j.shortTitle}
+                          </span>
+                          <span
+                            className={`flex items-center gap-1 text-xs mt-1 ${active ? "text-gold" : "text-slate-500"}`}
+                          >
                             <MapPin size={12} /> {j.location}
                           </span>
                         </button>
@@ -528,23 +630,30 @@ const Careers = () => {
               <div className="bg-navy text-white p-6 rounded-md border border-navy shadow-xs space-y-4">
                 <div className="flex items-center gap-2 text-gold">
                   <Globe2 size={18} />
-                  <span className="font-heading text-xs font-bold uppercase tracking-widest">Global Reach</span>
+                  <span className="font-heading text-xs font-bold uppercase tracking-widest">
+                    Global Reach
+                  </span>
                 </div>
                 <div>
-                  <h4 className="font-heading text-sm font-bold text-white">Consylion Holdings Inc.</h4>
+                  <h4 className="font-heading text-sm font-bold text-white">
+                    Consylion Holdings Inc.
+                  </h4>
                   <p className="text-xs text-white/70 mt-1 leading-relaxed">
-                    A Canadian enterprise operating across logistics, global trade, strategy, data systems, infrastructure and workforce solutions.
+                    A Canadian enterprise operating across logistics, global
+                    trade, strategy, data systems, infrastructure and workforce
+                    solutions.
                   </p>
                 </div>
                 <div className="pt-2 border-t border-white/10">
-                  <Link to="/about" className="text-xs text-gold hover:underline flex items-center gap-1 font-semibold">
+                  <Link
+                    to="/about"
+                    className="text-xs text-gold hover:underline flex items-center gap-1 font-semibold"
+                  >
                     Learn about our operations <ExternalLink size={12} />
                   </Link>
                 </div>
               </div>
-
             </div>
-
           </div>
         </div>
       </section>
