@@ -47,6 +47,9 @@ type Job = {
     heading: string;
     blurb: string;
     subject: string;
+    /** When set, replaces the default "Send an email to…" line */
+    instructions?: string;
+    closing?: string;
   };
 };
 
@@ -222,11 +225,14 @@ const JOBS: Job[] = [
       },
     ],
     apply: {
-      heading: "Build markets. Connect businesses. Drive global growth.",
-      blurb:
-        "Lead commercial growth and local logistics operations as Consylion expands across Canada and beyond.",
+      heading: "How to Apply",
+      blurb: "Build markets. Connect businesses. Drive global growth.",
+      instructions:
+        "Qualified candidates are invited to submit their application and current résumé to hr@consyliongloballogistics.com, specifying their preferred province of operation in the email subject line as follows:",
       subject:
-        "Application: Manager, Business Development & Logistics Operations - Preferred Provincial Location",
+        "Manager, Business Development & Logistics Operations – [Preferred Province]",
+      closing:
+        "We appreciate your interest in career opportunities with Consylion Global Logistics. Only candidates selected to advance in the recruitment process will be contacted.",
     },
   },
   {
@@ -561,16 +567,46 @@ const Careers = () => {
                     <p className="text-white/90 text-base md:text-lg leading-relaxed max-w-2xl">
                       {job.apply.blurb}
                     </p>
-                    <p className="text-white/80 text-sm md:text-base font-medium break-words">
-                      Send an email to{" "}
-                      <span className="text-gold font-semibold underline underline-offset-4 decoration-gold/50">
-                        {HR_EMAIL}
-                      </span>{" "}
-                      with subject{" "}
-                      <span className="italic text-gold/90 font-medium">
-                        "{job.apply.subject}"
-                      </span>
-                    </p>
+                    {job.apply.instructions ? (
+                      <div className="space-y-4 text-white/80 text-sm md:text-base break-words">
+                        <p>
+                          {job.apply.instructions
+                            .split(HR_EMAIL)
+                            .flatMap((part, idx) =>
+                              idx === 0
+                                ? [part]
+                                : [
+                                    <a
+                                      key={idx}
+                                      href={mailto}
+                                      className="text-gold font-semibold underline underline-offset-4 decoration-gold/50"
+                                    >
+                                      {HR_EMAIL}
+                                    </a>,
+                                    part,
+                                  ],
+                            )}
+                        </p>
+                        <p className="bg-white/5 border border-gold/30 rounded px-4 py-3 font-medium">
+                          <span className="text-white">Subject: </span>
+                          <span className="italic text-gold">{job.apply.subject}</span>
+                        </p>
+                        {job.apply.closing && (
+                          <p className="text-white/70">{job.apply.closing}</p>
+                        )}
+                      </div>
+                    ) : (
+                      <p className="text-white/80 text-sm md:text-base font-medium break-words">
+                        Send an email to{" "}
+                        <span className="text-gold font-semibold underline underline-offset-4 decoration-gold/50">
+                          {HR_EMAIL}
+                        </span>{" "}
+                        with subject{" "}
+                        <span className="italic text-gold/90 font-medium">
+                          "{job.apply.subject}"
+                        </span>
+                      </p>
+                    )}
                     <div className="pt-3">
                       <a href={mailto}>
                         <Button className="bg-gold hover:bg-gold/90 text-navy font-black text-sm md:text-base uppercase tracking-wider px-8 py-3 h-auto shadow-md transition-all transform hover:-translate-y-0.5 whitespace-normal">
